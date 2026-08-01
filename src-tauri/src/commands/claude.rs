@@ -134,13 +134,11 @@ fn find_claude_binary(app_handle: &AppHandle) -> Result<String, String> {
     crate::claude_binary::find_claude_binary(app_handle)
 }
 
-/// Gets the path to the ~/.claude directory
+/// Gets the path to the active Claude configuration directory
 fn get_claude_dir() -> Result<PathBuf> {
-    dirs::home_dir()
-        .context("Could not find home directory")?
-        .join(".claude")
+    crate::claude_config::active_dir()
         .canonicalize()
-        .context("Could not find ~/.claude directory")
+        .context("Could not find the active Claude configuration directory")
 }
 
 /// Gets the actual project path by reading the cwd from the JSONL entries
@@ -253,10 +251,16 @@ fn create_command_with_env(program: &str) -> Command {
             || key == "HOMEBREW_PREFIX"
             || key == "HOMEBREW_CELLAR"
         {
-            log::debug!("Inheriting env var: {}={}", key, value);
+            // Name only. The allowlist admits nothing secret today, but this log
+            // must not become a leak the day it widens.
+            log::debug!("Inheriting env var: {}", key);
             tokio_cmd.env(&key, &value);
         }
     }
+
+    // Set explicitly rather than inherited: the allowlist above drops this
+    // variable, and a profile chosen in the UI is not in the environment at all.
+    tokio_cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
 
     // Add NVM support if the program is in an NVM directory
     if program.contains("/.nvm/versions/node/") {
@@ -2193,6 +2197,24 @@ mod tests {
     use super::*;
     use std::io::Write;
     use tempfile::TempDir;
+
+    /// Each of the three `create_command_with_env` copies filters the child
+    /// environment through its own allowlist, and none of them let
+    /// `CLAUDE_CONFIG_DIR` through before it was set explicitly. The copies have
+    /// drifted from each other before — only `claude_binary.rs` passes the proxy
+    /// variables — so this asserts the one that backs the session flow.
+    #[test]
+    fn spawn_env_carries_the_config_dir() {
+        let cmd = create_command_with_env("/bin/echo");
+        let expected = crate::claude_config::active_dir();
+        let found = cmd.as_std().get_envs().any(|(k, v)| {
+            k.to_str() == Some("CLAUDE_CONFIG_DIR") && v == Some(expected.as_os_str())
+        });
+        assert!(
+            found,
+            "CLAUDE_CONFIG_DIR must reach the spawned claude process"
+        );
+    }
 
     /// Helper function to create a test session file
     fn create_test_session_file(

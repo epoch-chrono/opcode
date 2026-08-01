@@ -3,6 +3,7 @@
 
 mod checkpoint;
 mod claude_binary;
+mod claude_config;
 mod commands;
 mod process;
 
@@ -16,6 +17,9 @@ use commands::agents::{
     list_agent_runs, list_agent_runs_with_metrics, list_agents, list_claude_installations,
     list_running_sessions, load_agent_session_history, set_claude_binary_path,
     stream_session_output, update_agent, AgentDb,
+};
+use commands::ccs::{
+    ccs_get_active_profile, ccs_is_available, ccs_list_profiles, ccs_set_active_profile,
 };
 use commands::claude::{
     cancel_claude_execution, check_auto_checkpoint, check_claude_version, cleanup_old_checkpoints,
@@ -118,21 +122,29 @@ fn main() {
 
             // Re-open the connection for the app to manage
             let conn = init_database(&app.handle()).expect("Failed to initialize agents database");
+
+            // Resolve the configuration directory before anything reads it. The
+            // stored value is a profile name, so it is resolved through CCS here
+            // and falls back to ~/.claude if that profile is gone.
+            let stored_profile: Option<String> = conn
+                .query_row(
+                    "SELECT value FROM app_settings WHERE key = 'ccs_active_profile'",
+                    [],
+                    |row| row.get::<_, String>(0),
+                )
+                .ok();
+            let selected = stored_profile
+                .as_deref()
+                .and_then(commands::ccs::instance_path_for);
+            claude_config::init(selected.as_deref());
+
             app.manage(AgentDb(Mutex::new(conn)));
 
             // Initialize checkpoint state
             let checkpoint_state = CheckpointState::new();
 
             // Set the Claude directory path
-            if let Ok(claude_dir) = dirs::home_dir()
-                .ok_or_else(|| "Could not find home directory")
-                .and_then(|home| {
-                    let claude_path = home.join(".claude");
-                    claude_path
-                        .canonicalize()
-                        .map_err(|_| "Could not find ~/.claude directory")
-                })
-            {
+            if let Ok(claude_dir) = claude_config::active_dir().canonicalize() {
                 let state_clone = checkpoint_state.clone();
                 tauri::async_runtime::spawn(async move {
                     state_clone.set_claude_dir(claude_dir).await;
@@ -184,6 +196,11 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            // CCS profiles
+            ccs_is_available,
+            ccs_list_profiles,
+            ccs_get_active_profile,
+            ccs_set_active_profile,
             // Claude & Project Management
             list_projects,
             create_project,

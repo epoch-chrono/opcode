@@ -1,4 +1,5 @@
 pub mod agents;
+pub mod ccs;
 pub mod claude;
 pub mod mcp;
 pub mod proxy;

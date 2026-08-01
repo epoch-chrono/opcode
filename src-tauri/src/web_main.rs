@@ -2,6 +2,7 @@ use clap::Parser;
 
 mod checkpoint;
 mod claude_binary;
+mod claude_config;
 mod commands;
 mod process;
 mod web_server;
@@ -32,6 +33,12 @@ async fn main() {
     env_logger::init();
 
     let args = Args::parse();
+
+    // The web binary takes its configuration directory from the environment and
+    // nothing else — no database, no profile discovery, no selector. Letting a
+    // remote client choose a profile would let it choose which credentials to
+    // spend; see ADR-0002 and ADR-0004.
+    claude_config::init(None);
 
     println!("🚀 Starting Opcode Web Server...");
 

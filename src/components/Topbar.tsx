@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Circle, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover } from "@/components/ui/popover";
+import { CcsProfileSelector } from "@/components/CcsProfileSelector";
 import { api, type ClaudeVersionStatus } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ interface TopbarProps {
 
 /**
  * Topbar component with status indicator and navigation buttons
- * 
+ *
  * @example
  * <Topbar
  *   onClaudeClick={() => setView('editor')}
@@ -54,18 +55,18 @@ export const Topbar: React.FC<TopbarProps> = ({
 }) => {
   const [versionStatus, setVersionStatus] = useState<ClaudeVersionStatus | null>(null);
   const [checking, setChecking] = useState(true);
-  
+
   // Check Claude version on mount
   useEffect(() => {
     checkVersion();
   }, []);
-  
+
   const checkVersion = async () => {
     try {
       setChecking(true);
       const status = await api.checkClaudeVersion();
       setVersionStatus(status);
-      
+
       // If Claude is not installed and the error indicates it wasn't found
       if (!status.is_installed && status.output.includes("No such file or directory")) {
         // Emit an event that can be caught by the parent
@@ -81,7 +82,7 @@ export const Topbar: React.FC<TopbarProps> = ({
       setChecking(false);
     }
   };
-  
+
   const StatusIndicator = () => {
     if (checking) {
       return (
@@ -91,9 +92,9 @@ export const Topbar: React.FC<TopbarProps> = ({
         </div>
       );
     }
-    
+
     if (!versionStatus) return null;
-    
+
     const statusContent = (
       <Button
         variant="ghost"
@@ -105,8 +106,8 @@ export const Topbar: React.FC<TopbarProps> = ({
           <Circle
             className={cn(
               "h-3 w-3",
-              versionStatus.is_installed 
-                ? "fill-green-500 text-green-500" 
+              versionStatus.is_installed
+                ? "fill-green-500 text-green-500"
                 : "fill-red-500 text-red-500"
             )}
           />
@@ -118,7 +119,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         </div>
       </Button>
     );
-    
+
     if (!versionStatus.is_installed) {
       return (
         <Popover
@@ -154,10 +155,10 @@ export const Topbar: React.FC<TopbarProps> = ({
         />
       );
     }
-    
+
     return statusContent;
   };
-  
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}
@@ -169,10 +170,19 @@ export const Topbar: React.FC<TopbarProps> = ({
       )}
     >
       {/* Status Indicator */}
-      <StatusIndicator />
-      
+      <div className="flex items-center space-x-1">
+        <StatusIndicator />
+        {/*
+          A full reload is the honest way to re-scope every view at once.
+          Sessions, usage, agents and slash commands all read from the
+          configuration directory, and refreshing some but not others is the
+          half-state this selector exists to avoid.
+        */}
+        <CcsProfileSelector onProfileChanged={() => window.location.reload()} />
+      </div>
+
       {/* Spacer - Navigation moved to titlebar */}
       <div></div>
     </motion.div>
   );
-}; 
+};

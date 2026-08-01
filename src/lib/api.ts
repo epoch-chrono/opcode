@@ -2,7 +2,7 @@ import { apiCall } from './apiAdapter';
 import type { HooksConfiguration } from '@/types/hooks';
 
 /** Process type for tracking in ProcessRegistry */
-export type ProcessType = 
+export type ProcessType =
   | { AgentRun: { agent_id: number; agent_name: string } }
   | { ClaudeSession: { session_id: string } };
 
@@ -445,9 +445,54 @@ export interface ImportServerResult {
 }
 
 /**
+ * A CCS account profile. `instance_path` is the Claude configuration directory
+ * the profile isolates its sessions and credentials in.
+ */
+export interface CcsProfile {
+  name: string;
+  instance_path: string;
+  is_default: boolean;
+  last_used: string | null;
+}
+
+/**
  * API client for interacting with the Rust backend
  */
 export const api = {
+  /**
+   * Whether a working ccs binary is on PATH. The selector is hidden when false.
+   */
+  async ccsIsAvailable(): Promise<boolean> {
+    try {
+      return await apiCall<boolean>("ccs_is_available", {});
+    } catch (error) {
+      console.error("Failed to check for ccs:", error);
+      return false;
+    }
+  },
+
+  /**
+   * Lists CCS account profiles.
+   */
+  async ccsListProfiles(): Promise<CcsProfile[]> {
+    return apiCall<CcsProfile[]>("ccs_list_profiles", {});
+  },
+
+  /**
+   * The selected profile name, or null when the default ~/.claude is in use.
+   */
+  async ccsGetActiveProfile(): Promise<string | null> {
+    return apiCall<string | null>("ccs_get_active_profile", {});
+  },
+
+  /**
+   * Switches profile. Pass null to go back to the default ~/.claude.
+   * Rejects while a session is running.
+   */
+  async ccsSetActiveProfile(name: string | null): Promise<void> {
+    return apiCall<void>("ccs_set_active_profile", { name });
+  },
+
   /**
    * Gets the user's home directory path
    * @returns Promise resolving to the home directory path
@@ -551,13 +596,13 @@ export const api = {
     try {
       const result = await apiCall<{ data: ClaudeSettings }>("get_claude_settings");
       console.log("Raw result from get_claude_settings:", result);
-      
+
       // The Rust backend returns ClaudeSettings { data: ... }
       // We need to extract the data field
       if (result && typeof result === 'object' && 'data' in result) {
         return result.data;
       }
-      
+
       // If the result is already the settings object, return it
       return result as ClaudeSettings;
     } catch (error) {
@@ -678,7 +723,7 @@ export const api = {
   },
 
   // Agent API methods
-  
+
   /**
    * Lists all CC agents
    * @returns Promise resolving to an array of agents
@@ -703,17 +748,17 @@ export const api = {
    * @returns Promise resolving to the created agent
    */
   async createAgent(
-    name: string, 
-    icon: string, 
-    system_prompt: string, 
-    default_task?: string, 
+    name: string,
+    icon: string,
+    system_prompt: string,
+    default_task?: string,
     model?: string,
     hooks?: string
   ): Promise<Agent> {
     try {
-      return await apiCall<Agent>('create_agent', { 
-        name, 
-        icon, 
+      return await apiCall<Agent>('create_agent', {
+        name,
+        icon,
         systemPrompt: system_prompt,
         defaultTask: default_task,
         model,
@@ -737,19 +782,19 @@ export const api = {
    * @returns Promise resolving to the updated agent
    */
   async updateAgent(
-    id: number, 
-    name: string, 
-    icon: string, 
-    system_prompt: string, 
-    default_task?: string, 
+    id: number,
+    name: string,
+    icon: string,
+    system_prompt: string,
+    default_task?: string,
     model?: string,
     hooks?: string
   ): Promise<Agent> {
     try {
-      return await apiCall<Agent>('update_agent', { 
-        id, 
-        name, 
-        icon, 
+      return await apiCall<Agent>('update_agent', {
+        id,
+        name,
+        icon,
         systemPrompt: system_prompt,
         defaultTask: default_task,
         model,
@@ -1386,9 +1431,9 @@ export const api = {
    * Tracks a batch of messages for a session for checkpointing
    */
   trackSessionMessages: (
-    sessionId: string, 
-    projectId: string, 
-    projectPath: string, 
+    sessionId: string,
+    projectId: string,
+    projectPath: string,
     messages: string[]
   ): Promise<void> =>
     apiCall("track_session_messages", { sessionId, projectId, projectPath, messages }),

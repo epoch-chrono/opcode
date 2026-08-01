@@ -1,6 +1,5 @@
 use anyhow::Result;
 use chrono;
-use dirs;
 use log::{debug, error, info, warn};
 use reqwest;
 use rusqlite::{params, Connection, Result as SqliteResult};
@@ -168,10 +167,7 @@ impl AgentRunMetrics {
 
 /// Read JSONL content from a session file
 pub async fn read_session_jsonl(session_id: &str, project_path: &str) -> Result<String, String> {
-    let claude_dir = dirs::home_dir()
-        .ok_or("Failed to get home directory")?
-        .join(".claude")
-        .join("projects");
+    let claude_dir = crate::claude_config::active_dir().join("projects");
 
     // Encode project path to match Claude Code's directory naming
     let encoded_project = project_path.replace('/', "-");
@@ -311,8 +307,8 @@ pub fn init_database(app: &AppHandle) -> SqliteResult<Connection> {
 
     // Create trigger to update the updated_at timestamp
     conn.execute(
-        "CREATE TRIGGER IF NOT EXISTS update_agent_timestamp 
-         AFTER UPDATE ON agents 
+        "CREATE TRIGGER IF NOT EXISTS update_agent_timestamp
+         AFTER UPDATE ON agents
          FOR EACH ROW
          BEGIN
              UPDATE agents SET updated_at = CURRENT_TIMESTAMP WHERE id = NEW.id;
@@ -333,8 +329,8 @@ pub fn init_database(app: &AppHandle) -> SqliteResult<Connection> {
 
     // Create trigger to update the updated_at timestamp
     conn.execute(
-        "CREATE TRIGGER IF NOT EXISTS update_app_settings_timestamp 
-         AFTER UPDATE ON app_settings 
+        "CREATE TRIGGER IF NOT EXISTS update_app_settings_timestamp
+         AFTER UPDATE ON app_settings
          FOR EACH ROW
          BEGIN
              UPDATE app_settings SET updated_at = CURRENT_TIMESTAMP WHERE key = NEW.key;
@@ -571,10 +567,10 @@ pub async fn list_agent_runs(
     let conn = db.0.lock().map_err(|e| e.to_string())?;
 
     let query = if agent_id.is_some() {
-        "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at 
+        "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at
          FROM agent_runs WHERE agent_id = ?1 ORDER BY created_at DESC"
     } else {
-        "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at 
+        "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at
          FROM agent_runs ORDER BY created_at DESC"
     };
 
@@ -623,7 +619,7 @@ pub async fn get_agent_run(db: State<'_, AgentDb>, id: i64) -> Result<AgentRun, 
 
     let run = conn
         .query_row(
-            "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at 
+            "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at
              FROM agent_runs WHERE id = ?1",
             params![id],
             |row| {
@@ -1140,7 +1136,7 @@ pub async fn list_running_sessions(
 
     // First get all running sessions from the database
     let mut stmt = conn.prepare(
-        "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at 
+        "SELECT id, agent_id, agent_name, agent_icon, task, model, project_path, session_id, status, pid, process_started_at, created_at, completed_at
          FROM agent_runs WHERE status = 'running' ORDER BY process_started_at DESC"
     ).map_err(|e| e.to_string())?;
 
@@ -1366,9 +1362,7 @@ pub async fn get_session_output(
     }
 
     // Get the Claude directory
-    let claude_dir = dirs::home_dir()
-        .ok_or("Failed to get home directory")?
-        .join(".claude");
+    let claude_dir = crate::claude_config::active_dir();
 
     // Find the correct project directory by searching for the session file
     let projects_dir = claude_dir.join("projects");
@@ -1459,10 +1453,7 @@ pub async fn stream_session_output(
 
     // Spawn a task to monitor the file
     tokio::spawn(async move {
-        let claude_dir = match dirs::home_dir() {
-            Some(home) => home.join(".claude").join("projects"),
-            None => return,
-        };
+        let claude_dir = crate::claude_config::active_dir().join("projects");
 
         let encoded_project = project_path.replace('/', "-");
         let project_dir = claude_dir.join(&encoded_project);
@@ -1669,6 +1660,11 @@ fn create_command_with_env(program: &str) -> Command {
             tokio_cmd.env(&key, &value);
         }
     }
+
+    // Same reasoning as commands::claude::create_command_with_env. Missing this
+    // copy would leave agent runs spawning against ~/.claude while every other
+    // part of the app followed the selected profile.
+    tokio_cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
 
     // Add NVM support if the program is in an NVM directory
     if program.contains("/.nvm/versions/node/") {
@@ -1935,9 +1931,7 @@ pub async fn load_agent_session_history(
 ) -> Result<Vec<serde_json::Value>, String> {
     log::info!("Loading agent session history for session: {}", session_id);
 
-    let claude_dir = dirs::home_dir()
-        .ok_or("Failed to get home directory")?
-        .join(".claude");
+    let claude_dir = crate::claude_config::active_dir();
 
     let projects_dir = claude_dir.join("projects");
 
@@ -1992,5 +1986,27 @@ pub async fn load_agent_session_history(
         Ok(messages)
     } else {
         Err(format!("Session file not found: {}", session_id))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The agent-run spawn path has its own copy of `create_command_with_env`,
+    /// separate from the one in `commands::claude`. It was the copy missed on the
+    /// first pass of this work, which would have left agent runs writing to
+    /// ~/.claude while the rest of the app followed the selected profile.
+    #[test]
+    fn spawn_env_carries_the_config_dir() {
+        let cmd = create_command_with_env("/bin/echo");
+        let expected = crate::claude_config::active_dir();
+        let found = cmd.as_std().get_envs().any(|(k, v)| {
+            k.to_str() == Some("CLAUDE_CONFIG_DIR") && v == Some(expected.as_os_str())
+        });
+        assert!(
+            found,
+            "CLAUDE_CONFIG_DIR must reach the spawned agent process"
+        );
     }
 }
