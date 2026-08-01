@@ -196,7 +196,7 @@ ADR-0004.
 Rust unit tests in `mod tests` blocks, matching the existing convention:
 
 `ccs.rs`
-- parses a four-account fixture into four profiles with the right `instance_path`
+- parses an account fixture into profiles carrying the right `instance_path`
 - skips entries with a missing or empty `instance_path`
 - skips entries whose `type` is not `account`
 - ignores unknown fields
