@@ -14,9 +14,17 @@ struct Args {
     #[arg(short, long, default_value = "8080")]
     port: u16,
 
-    /// Host to bind to (0.0.0.0 for all interfaces)
-    #[arg(short = 'H', long, default_value = "0.0.0.0")]
+    /// Host to bind to. Loopback by default; use 0.0.0.0 to expose it on the network
+    #[arg(short = 'H', long, default_value = "127.0.0.1")]
     host: String,
+
+    /// Access token required on every request. Generated and printed when omitted
+    #[arg(long, env = "OPCODE_WEB_TOKEN")]
+    token: Option<String>,
+
+    /// Let authenticated clients run Claude tools unattended, in any directory
+    #[arg(long, env = "OPCODE_WEB_DANGEROUSLY_SKIP_PERMISSIONS")]
+    dangerously_skip_permissions: bool,
 }
 
 #[tokio::main]
@@ -26,12 +34,15 @@ async fn main() {
     let args = Args::parse();
 
     println!("🚀 Starting Opcode Web Server...");
-    println!(
-        "📱 Will be accessible from phones at: http://{}:{}",
-        args.host, args.port
-    );
 
-    if let Err(e) = web_server::start_web_mode(Some(args.port)).await {
+    let config = web_server::WebServerConfig {
+        host: args.host,
+        port: args.port,
+        token: args.token,
+        skip_permissions: args.dangerously_skip_permissions,
+    };
+
+    if let Err(e) = web_server::start_web_mode(config).await {
         eprintln!("❌ Failed to start web server: {}", e);
         std::process::exit(1);
     }
