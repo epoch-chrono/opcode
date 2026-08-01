@@ -212,6 +212,22 @@ uncovered part is one `Command::new`.
 
 The existing 41 tests must still pass.
 
+## Known limitation this introduces
+
+Resuming a session already works and keeps working: `get_project_sessions`
+(`commands/claude.rs:476`) resolves through `get_claude_dir()`, so it is one of the
+twelve sites the helper replaces and follows the active profile for free.
+
+What this change makes harder is *finding* a session. The session namespace is now
+partitioned per profile as well as per project, so "which profile was that
+conversation in?" becomes a question the app cannot answer from inside itself — the
+only way into the session list is picking a project first.
+
+I am not fixing that here, and it is not technical debt: per-profile scoping is the
+correct design, and a cross-cutting session finder is a feature that never existed.
+It is tracked as [#5](https://github.com/epoch-chrono/opcode/issues/5), which also
+records why such a finder may list across profiles but must never resume across them.
+
 ## Rollback
 
 Reverting the PR restores previous behaviour completely. The only persisted state is
