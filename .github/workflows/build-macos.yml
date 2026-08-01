@@ -28,8 +28,14 @@ on:
         description: 'Run ID to download artifacts from (leave empty for latest)'
         required: false
         type: string
-  push:
-    branches: [main]
+# Deliberately not triggered by push. This workflow imports an Apple certificate
+# and produces a signed, notarised universal binary; it exists to serve
+# release.yml through workflow_call on a tag. Running it on every push to main
+# only ever failed here, because this fork has no Apple signing secrets — and a
+# job that is red by design trains everyone to ignore red.
+#
+# macOS build coverage on main is already provided by build-test.yml, which
+# builds unsigned and does not need secrets.
 
 permissions:
   contents: read
