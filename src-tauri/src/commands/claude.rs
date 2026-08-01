@@ -251,10 +251,16 @@ fn create_command_with_env(program: &str) -> Command {
             || key == "HOMEBREW_PREFIX"
             || key == "HOMEBREW_CELLAR"
         {
-            log::debug!("Inheriting env var: {}={}", key, value);
+            // Name only. The allowlist admits nothing secret today, but this log
+            // must not become a leak the day it widens.
+            log::debug!("Inheriting env var: {}", key);
             tokio_cmd.env(&key, &value);
         }
     }
+
+    // Set explicitly rather than inherited: the allowlist above drops this
+    // variable, and a profile chosen in the UI is not in the environment at all.
+    tokio_cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
 
     // Add NVM support if the program is in an NVM directory
     if program.contains("/.nvm/versions/node/") {

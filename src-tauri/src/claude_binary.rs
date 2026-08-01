@@ -644,19 +644,32 @@ pub fn create_command_with_env(program: &str) -> Command {
             || key == "NO_PROXY"
             || key == "ALL_PROXY"
         {
-            debug!("Inheriting env var: {}={}", key, value);
+            // Name only — this allowlist admits HTTP_PROXY and ALL_PROXY, whose
+            // values routinely carry credentials in the user:pass@host form.
+            debug!("Inheriting env var: {}", key);
             cmd.env(&key, &value);
         }
     }
 
-    // Log proxy-related environment variables for debugging
-    info!("Command will use proxy settings:");
-    if let Ok(http_proxy) = std::env::var("HTTP_PROXY") {
-        info!("  HTTP_PROXY={}", http_proxy);
-    }
-    if let Ok(https_proxy) = std::env::var("HTTPS_PROXY") {
-        info!("  HTTPS_PROXY={}", https_proxy);
-    }
+    // Same reasoning as commands::claude::create_command_with_env. This copy also
+    // backs commands::mcp, so without it `claude mcp add` writes servers into the
+    // wrong profile's configuration directory.
+    cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
+
+    // Whether a proxy is configured, never which one.
+    info!(
+        "Command will use proxy settings: HTTP_PROXY {}, HTTPS_PROXY {}",
+        if std::env::var_os("HTTP_PROXY").is_some() {
+            "set"
+        } else {
+            "unset"
+        },
+        if std::env::var_os("HTTPS_PROXY").is_some() {
+            "set"
+        } else {
+            "unset"
+        }
+    );
 
     // Add NVM support if the program is in an NVM directory
     if program.contains("/.nvm/versions/node/") {

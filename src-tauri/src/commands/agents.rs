@@ -1661,6 +1661,11 @@ fn create_command_with_env(program: &str) -> Command {
         }
     }
 
+    // Same reasoning as commands::claude::create_command_with_env. Missing this
+    // copy would leave agent runs spawning against ~/.claude while every other
+    // part of the app followed the selected profile.
+    tokio_cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
+
     // Add NVM support if the program is in an NVM directory
     if program.contains("/.nvm/versions/node/") {
         if let Some(node_bin_dir) = std::path::Path::new(program).parent() {
