@@ -1,0 +1,13 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {"path": "docs/adr/0001-record-decisions-as-adrs.md", "language": "markdown", "sizeLines": 36, "fileCategory": "docs"},
+    {"path": "docs/adr/0002-web-server-security-model.md", "language": "markdown", "sizeLines": 71, "fileCategory": "docs"},
+    {"path": "docs/adr/0003-security-guardrails.md", "language": "markdown", "sizeLines": 69, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "docs/adr/0001-record-decisions-as-adrs.md": [],
+    "docs/adr/0002-web-server-security-model.md": [],
+    "docs/adr/0003-security-guardrails.md": []
+  }
+}

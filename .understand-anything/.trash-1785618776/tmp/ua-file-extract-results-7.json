@@ -1,0 +1,2331 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": "src/components/AnalyticsErrorBoundary.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 75,
+      "functions": [
+        {
+          "name": "withAnalyticsErrorBoundary",
+          "startLine": 78,
+          "endLine": 87,
+          "params": [
+            "Component",
+            "fallback"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AnalyticsErrorBoundary",
+          "startLine": 17,
+          "endLine": 73,
+          "methods": [
+            "constructor",
+            "getDerivedStateFromError",
+            "componentDidCatch",
+            "render"
+          ],
+          "properties": [
+            "reset"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AnalyticsErrorBoundary",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "withAnalyticsErrorBoundary",
+          "line": 78,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 19
+        },
+        {
+          "caller": "componentDidCatch",
+          "callee": "eventBuilders.uiError",
+          "lineNumber": 29
+        },
+        {
+          "caller": "componentDidCatch",
+          "callee": "errorInfo.componentStack?.split",
+          "lineNumber": 30
+        },
+        {
+          "caller": "componentDidCatch",
+          "callee": "analytics.track",
+          "lineNumber": 35
+        },
+        {
+          "caller": "componentDidCatch",
+          "callee": "console.error",
+          "lineNumber": 38
+        },
+        {
+          "caller": "render",
+          "callee": "this.props.fallback",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/hooks/useAnalytics.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 661,
+      "nonEmptyLines": 550,
+      "functions": [
+        {
+          "name": "useAnalytics",
+          "startLine": 27,
+          "endLine": 43,
+          "params": []
+        },
+        {
+          "name": "useTrackEvent",
+          "startLine": 45,
+          "endLine": 354,
+          "params": []
+        },
+        {
+          "name": "usePageView",
+          "startLine": 356,
+          "endLine": 368,
+          "params": [
+            "pageName",
+            "properties"
+          ]
+        },
+        {
+          "name": "useAppLifecycle",
+          "startLine": 370,
+          "endLine": 384,
+          "params": []
+        },
+        {
+          "name": "useComponentMetrics",
+          "startLine": 387,
+          "endLine": 406,
+          "params": [
+            "componentName"
+          ]
+        },
+        {
+          "name": "useInteractionTracking",
+          "startLine": 409,
+          "endLine": 416,
+          "params": [
+            "interactionType"
+          ]
+        },
+        {
+          "name": "useScreenTracking",
+          "startLine": 419,
+          "endLine": 430,
+          "params": [
+            "tabType",
+            "tabId"
+          ]
+        },
+        {
+          "name": "useFeatureExperiment",
+          "startLine": 436,
+          "endLine": 456,
+          "params": [
+            "featureName",
+            "variant"
+          ]
+        },
+        {
+          "name": "usePathTracking",
+          "startLine": 459,
+          "endLine": 472,
+          "params": [
+            "pathname"
+          ]
+        },
+        {
+          "name": "useFeatureAdoptionTracking",
+          "startLine": 475,
+          "endLine": 507,
+          "params": [
+            "featureName"
+          ]
+        },
+        {
+          "name": "useWorkflowTracking",
+          "startLine": 510,
+          "endLine": 577,
+          "params": [
+            "workflowType"
+          ]
+        },
+        {
+          "name": "useAIInteractionTracking",
+          "startLine": 580,
+          "endLine": 626,
+          "params": [
+            "model"
+          ]
+        },
+        {
+          "name": "useNetworkPerformanceTracking",
+          "startLine": 629,
+          "endLine": 661,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "useAnalytics",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "useTrackEvent",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "usePageView",
+          "line": 356,
+          "isDefault": false
+        },
+        {
+          "name": "useAppLifecycle",
+          "line": 370,
+          "isDefault": false
+        },
+        {
+          "name": "useComponentMetrics",
+          "line": 387,
+          "isDefault": false
+        },
+        {
+          "name": "useInteractionTracking",
+          "line": 409,
+          "isDefault": false
+        },
+        {
+          "name": "useScreenTracking",
+          "line": 419,
+          "isDefault": false
+        },
+        {
+          "name": "TAB_SCREEN_NAMES",
+          "line": 433,
+          "isDefault": false
+        },
+        {
+          "name": "useFeatureExperiment",
+          "line": 436,
+          "isDefault": false
+        },
+        {
+          "name": "usePathTracking",
+          "line": 459,
+          "isDefault": false
+        },
+        {
+          "name": "useFeatureAdoptionTracking",
+          "line": 475,
+          "isDefault": false
+        },
+        {
+          "name": "useWorkflowTracking",
+          "line": 510,
+          "isDefault": false
+        },
+        {
+          "name": "useAIInteractionTracking",
+          "line": 580,
+          "isDefault": false
+        },
+        {
+          "name": "useNetworkPerformanceTracking",
+          "line": 629,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useAnalytics",
+          "callee": "analytics.isEnabled",
+          "lineNumber": 28
+        },
+        {
+          "caller": "useAnalytics",
+          "callee": "analytics.hasConsented",
+          "lineNumber": 29
+        },
+        {
+          "caller": "useAnalytics",
+          "callee": "useCallback",
+          "lineNumber": 31
+        },
+        {
+          "caller": "useAnalytics",
+          "callee": "analytics.track",
+          "lineNumber": 32
+        },
+        {
+          "caller": "useAnalytics",
+          "callee": "useTrackEvent",
+          "lineNumber": 35
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.session",
+          "lineNumber": 49
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 50
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 54
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.session",
+          "lineNumber": 58
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 59
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.feature",
+          "lineNumber": 64
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 65
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.model",
+          "lineNumber": 70
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 71
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 76
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 80
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 85
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 89
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 93
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.agent",
+          "lineNumber": 98
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 99
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.mcp",
+          "lineNumber": 104
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 105
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 109
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.slashCommand",
+          "lineNumber": 114
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 115
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 120
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.error",
+          "lineNumber": 125
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 126
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.performance",
+          "lineNumber": 131
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 132
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.promptSubmitted",
+          "lineNumber": 137
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 138
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.sessionStopped",
+          "lineNumber": 142
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 143
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.enhancedSessionStopped",
+          "lineNumber": 147
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 148
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.checkpointCreated",
+          "lineNumber": 152
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 153
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.checkpointRestored",
+          "lineNumber": 157
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 158
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.toolExecuted",
+          "lineNumber": 162
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 163
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.agentStarted",
+          "lineNumber": 168
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 169
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.agentProgress",
+          "lineNumber": 173
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 174
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.agentError",
+          "lineNumber": 178
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 179
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.mcpServerAdded",
+          "lineNumber": 184
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 185
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.mcpServerRemoved",
+          "lineNumber": 189
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 190
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.mcpToolInvoked",
+          "lineNumber": 194
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 195
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.mcpConnectionError",
+          "lineNumber": 199
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 200
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.slashCommandSelected",
+          "lineNumber": 205
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 206
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.slashCommandExecuted",
+          "lineNumber": 210
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 211
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.slashCommandCreated",
+          "lineNumber": 215
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 216
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.apiError",
+          "lineNumber": 221
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 222
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.uiError",
+          "lineNumber": 226
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 227
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.performanceBottleneck",
+          "lineNumber": 231
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 232
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.memoryWarning",
+          "lineNumber": 236
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 237
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.journeyMilestone",
+          "lineNumber": 242
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 243
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.enhancedPromptSubmitted",
+          "lineNumber": 248
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 249
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.enhancedToolExecuted",
+          "lineNumber": 253
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 254
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.enhancedError",
+          "lineNumber": 258
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 259
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.sessionEngagement",
+          "lineNumber": 264
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 265
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.featureDiscovered",
+          "lineNumber": 270
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 271
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.featureAdopted",
+          "lineNumber": 275
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 276
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.featureCombination",
+          "lineNumber": 280
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 281
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.outputRegenerated",
+          "lineNumber": 286
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 287
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.conversationAbandoned",
+          "lineNumber": 291
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 292
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.suggestionAccepted",
+          "lineNumber": 296
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 297
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.suggestionRejected",
+          "lineNumber": 301
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 302
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.aiInteraction",
+          "lineNumber": 307
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 308
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.promptPattern",
+          "lineNumber": 312
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 313
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.workflowStarted",
+          "lineNumber": 318
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 319
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.workflowCompleted",
+          "lineNumber": 323
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 324
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.workflowAbandoned",
+          "lineNumber": 328
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 329
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.networkPerformance",
+          "lineNumber": 334
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 335
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.networkFailure",
+          "lineNumber": 339
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 340
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.resourceUsageHigh",
+          "lineNumber": 345
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 346
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "eventBuilders.resourceUsageSampled",
+          "lineNumber": 350
+        },
+        {
+          "caller": "useTrackEvent",
+          "callee": "analytics.track",
+          "lineNumber": 351
+        },
+        {
+          "caller": "usePageView",
+          "callee": "useRef",
+          "lineNumber": 357
+        },
+        {
+          "caller": "usePageView",
+          "callee": "useEffect",
+          "lineNumber": 359
+        },
+        {
+          "caller": "usePageView",
+          "callee": "analytics.isEnabled",
+          "lineNumber": 360
+        },
+        {
+          "caller": "usePageView",
+          "callee": "analytics.track",
+          "lineNumber": 361
+        },
+        {
+          "caller": "useAppLifecycle",
+          "callee": "useEffect",
+          "lineNumber": 371
+        },
+        {
+          "caller": "useAppLifecycle",
+          "callee": "analytics.track",
+          "lineNumber": 373
+        },
+        {
+          "caller": "handleUnload",
+          "callee": "analytics.track",
+          "lineNumber": 377
+        },
+        {
+          "caller": "handleUnload",
+          "callee": "analytics.shutdown",
+          "lineNumber": 378
+        },
+        {
+          "caller": "useAppLifecycle",
+          "callee": "window.addEventListener",
+          "lineNumber": 381
+        },
+        {
+          "caller": "useAppLifecycle",
+          "callee": "window.removeEventListener",
+          "lineNumber": 382
+        },
+        {
+          "caller": "useComponentMetrics",
+          "callee": "useRef",
+          "lineNumber": 388
+        },
+        {
+          "caller": "useComponentMetrics",
+          "callee": "Date.now",
+          "lineNumber": 388
+        },
+        {
+          "caller": "useComponentMetrics",
+          "callee": "useRef",
+          "lineNumber": 389
+        },
+        {
+          "caller": "useComponentMetrics",
+          "callee": "useEffect",
+          "lineNumber": 391
+        },
+        {
+          "caller": "useComponentMetrics",
+          "callee": "useEffect",
+          "lineNumber": 395
+        },
+        {
+          "caller": "useComponentMetrics",
+          "callee": "Date.now",
+          "lineNumber": 398
+        },
+        {
+          "caller": "useComponentMetrics",
+          "callee": "analytics.track",
+          "lineNumber": 399
+        },
+        {
+          "caller": "useInteractionTracking",
+          "callee": "useCallback",
+          "lineNumber": 410
+        },
+        {
+          "caller": "useInteractionTracking",
+          "callee": "analytics.track",
+          "lineNumber": 411
+        },
+        {
+          "caller": "useScreenTracking",
+          "callee": "useEffect",
+          "lineNumber": 420
+        },
+        {
+          "caller": "useScreenTracking",
+          "callee": "tabId.substring",
+          "lineNumber": 424
+        },
+        {
+          "caller": "useScreenTracking",
+          "callee": "analytics.setScreen",
+          "lineNumber": 427
+        },
+        {
+          "caller": "useFeatureExperiment",
+          "callee": "useEffect",
+          "lineNumber": 439
+        },
+        {
+          "caller": "useFeatureExperiment",
+          "callee": "analytics.track",
+          "lineNumber": 440
+        },
+        {
+          "caller": "useFeatureExperiment",
+          "callee": "Date.now",
+          "lineNumber": 443
+        },
+        {
+          "caller": "useFeatureExperiment",
+          "callee": "useCallback",
+          "lineNumber": 447
+        },
+        {
+          "caller": "useFeatureExperiment",
+          "callee": "analytics.track",
+          "lineNumber": 448
+        },
+        {
+          "caller": "usePathTracking",
+          "callee": "useRef",
+          "lineNumber": 460
+        },
+        {
+          "caller": "usePathTracking",
+          "callee": "useEffect",
+          "lineNumber": 462
+        },
+        {
+          "caller": "usePathTracking",
+          "callee": "analytics.track",
+          "lineNumber": 464
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "useRef",
+          "lineNumber": 476
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "Date.now",
+          "lineNumber": 476
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "useRef",
+          "lineNumber": 477
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "useTrackEvent",
+          "lineNumber": 478
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "useCallback",
+          "lineNumber": 480
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "trackEvent.featureDiscovered",
+          "lineNumber": 485
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "Date.now",
+          "lineNumber": 488
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "Date.now",
+          "lineNumber": 495
+        },
+        {
+          "caller": "useFeatureAdoptionTracking",
+          "callee": "trackEvent.featureAdopted",
+          "lineNumber": 496
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useRef",
+          "lineNumber": 511
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useRef",
+          "lineNumber": 512
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useRef",
+          "lineNumber": 513
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useRef",
+          "lineNumber": 514
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useTrackEvent",
+          "lineNumber": 515
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useCallback",
+          "lineNumber": 517
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "Date.now",
+          "lineNumber": 518
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "toolsUsed.current.clear",
+          "lineNumber": 520
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "trackEvent.workflowStarted",
+          "lineNumber": 523
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useCallback",
+          "lineNumber": 534
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "toolsUsed.current.add",
+          "lineNumber": 537
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useCallback",
+          "lineNumber": 541
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "useCallback",
+          "lineNumber": 545
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "Date.now",
+          "lineNumber": 548
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "Array.from",
+          "lineNumber": 558
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "trackEvent.workflowCompleted",
+          "lineNumber": 562
+        },
+        {
+          "caller": "useWorkflowTracking",
+          "callee": "trackEvent.workflowAbandoned",
+          "lineNumber": 564
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useRef",
+          "lineNumber": 581
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useRef",
+          "lineNumber": 582
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useRef",
+          "lineNumber": 583
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useTrackEvent",
+          "lineNumber": 584
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useCallback",
+          "lineNumber": 586
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "Date.now",
+          "lineNumber": 587
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useCallback",
+          "lineNumber": 592
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useCallback",
+          "lineNumber": 596
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "useCallback",
+          "lineNumber": 600
+        },
+        {
+          "caller": "useAIInteractionTracking",
+          "callee": "trackEvent.aiInteraction",
+          "lineNumber": 607
+        },
+        {
+          "caller": "useNetworkPerformanceTracking",
+          "callee": "useTrackEvent",
+          "lineNumber": 630
+        },
+        {
+          "caller": "useNetworkPerformanceTracking",
+          "callee": "useCallback",
+          "lineNumber": 632
+        },
+        {
+          "caller": "useNetworkPerformanceTracking",
+          "callee": "trackEvent.networkPerformance",
+          "lineNumber": 654
+        },
+        {
+          "caller": "useNetworkPerformanceTracking",
+          "callee": "trackEvent.networkFailure",
+          "lineNumber": 656
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 14,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/usePerformanceMonitor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 124,
+      "nonEmptyLines": 107,
+      "functions": [
+        {
+          "name": "usePerformanceMonitor",
+          "startLine": 17,
+          "endLine": 82,
+          "params": [
+            "componentName",
+            "thresholds"
+          ]
+        },
+        {
+          "name": "useAsyncPerformanceTracker",
+          "startLine": 87,
+          "endLine": 124,
+          "params": [
+            "operationName"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "usePerformanceMonitor",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "useAsyncPerformanceTracker",
+          "line": 87,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "useRef",
+          "lineNumber": 21
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "useRef",
+          "lineNumber": 22
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "performance.now",
+          "lineNumber": 22
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "useRef",
+          "lineNumber": 23
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "performance.now",
+          "lineNumber": 23
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "useEffect",
+          "lineNumber": 25
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "performance.now",
+          "lineNumber": 27
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "eventBuilders.performanceBottleneck",
+          "lineNumber": 36
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "analytics.track",
+          "lineNumber": 42
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "eventBuilders.memoryWarning",
+          "lineNumber": 49
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "analytics.track",
+          "lineNumber": 55
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "useEffect",
+          "lineNumber": 61
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "performance.now",
+          "lineNumber": 63
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "eventBuilders.performanceBottleneck",
+          "lineNumber": 71
+        },
+        {
+          "caller": "usePerformanceMonitor",
+          "callee": "analytics.track",
+          "lineNumber": 77
+        },
+        {
+          "caller": "useAsyncPerformanceTracker",
+          "callee": "useRef",
+          "lineNumber": 88
+        },
+        {
+          "caller": "startTracking",
+          "callee": "performance.now",
+          "lineNumber": 91
+        },
+        {
+          "caller": "endTracking",
+          "callee": "performance.now",
+          "lineNumber": 97
+        },
+        {
+          "caller": "endTracking",
+          "callee": "eventBuilders.performanceBottleneck",
+          "lineNumber": 102
+        },
+        {
+          "caller": "endTracking",
+          "callee": "analytics.track",
+          "lineNumber": 108
+        },
+        {
+          "caller": "endTracking",
+          "callee": "eventBuilders.apiError",
+          "lineNumber": 113
+        },
+        {
+          "caller": "endTracking",
+          "callee": "analytics.track",
+          "lineNumber": 119
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/analytics/consent.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 137,
+      "nonEmptyLines": 111,
+      "classes": [
+        {
+          "name": "ConsentManager",
+          "startLine": 5,
+          "endLine": 137,
+          "methods": [
+            "constructor",
+            "getInstance",
+            "initialize",
+            "grantConsent",
+            "revokeConsent",
+            "deleteAllData",
+            "getSettings",
+            "hasConsented",
+            "isEnabled",
+            "getUserId",
+            "getSessionId",
+            "saveSettings",
+            "generateAnonymousId",
+            "generateSessionId"
+          ],
+          "properties": [
+            "instance",
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsentManager",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "initialize",
+          "callee": "localStorage.getItem",
+          "lineNumber": 21
+        },
+        {
+          "caller": "initialize",
+          "callee": "JSON.parse",
+          "lineNumber": 23
+        },
+        {
+          "caller": "initialize",
+          "callee": "this.generateAnonymousId",
+          "lineNumber": 34
+        },
+        {
+          "caller": "initialize",
+          "callee": "this.saveSettings",
+          "lineNumber": 35
+        },
+        {
+          "caller": "initialize",
+          "callee": "this.generateSessionId",
+          "lineNumber": 40
+        },
+        {
+          "caller": "initialize",
+          "callee": "console.error",
+          "lineNumber": 48
+        },
+        {
+          "caller": "grantConsent",
+          "callee": "this.initialize",
+          "lineNumber": 59
+        },
+        {
+          "caller": "grantConsent",
+          "callee": "new Date().toISOString",
+          "lineNumber": 64
+        },
+        {
+          "caller": "grantConsent",
+          "callee": "this.saveSettings",
+          "lineNumber": 66
+        },
+        {
+          "caller": "revokeConsent",
+          "callee": "this.initialize",
+          "lineNumber": 71
+        },
+        {
+          "caller": "revokeConsent",
+          "callee": "this.saveSettings",
+          "lineNumber": 76
+        },
+        {
+          "caller": "deleteAllData",
+          "callee": "localStorage.removeItem",
+          "lineNumber": 81
+        },
+        {
+          "caller": "deleteAllData",
+          "callee": "this.generateAnonymousId",
+          "lineNumber": 87
+        },
+        {
+          "caller": "deleteAllData",
+          "callee": "this.generateSessionId",
+          "lineNumber": 88
+        },
+        {
+          "caller": "deleteAllData",
+          "callee": "this.saveSettings",
+          "lineNumber": 91
+        },
+        {
+          "caller": "getUserId",
+          "callee": "this.generateAnonymousId",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getSessionId",
+          "callee": "this.generateSessionId",
+          "lineNumber": 111
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "localStorage.setItem",
+          "lineNumber": 118
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "JSON.stringify",
+          "lineNumber": 118
+        },
+        {
+          "caller": "saveSettings",
+          "callee": "console.error",
+          "lineNumber": 120
+        },
+        {
+          "caller": "generateAnonymousId",
+          "callee": "'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace",
+          "lineNumber": 126
+        },
+        {
+          "caller": "generateAnonymousId",
+          "callee": "Math.random",
+          "lineNumber": 127
+        },
+        {
+          "caller": "generateAnonymousId",
+          "callee": "v.toString",
+          "lineNumber": 129
+        },
+        {
+          "caller": "generateSessionId",
+          "callee": "Date.now",
+          "lineNumber": 135
+        },
+        {
+          "caller": "generateSessionId",
+          "callee": "Math.random().toString(36).substr",
+          "lineNumber": 135
+        },
+        {
+          "caller": "generateSessionId",
+          "callee": "Math.random().toString",
+          "lineNumber": 135
+        },
+        {
+          "caller": "generateSessionId",
+          "callee": "Math.random",
+          "lineNumber": 135
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/analytics/events.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 700,
+      "nonEmptyLines": 628,
+      "exports": [
+        {
+          "name": "ANALYTICS_EVENTS",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "eventBuilders",
+          "line": 137,
+          "isDefault": false
+        },
+        {
+          "name": "sanitizers",
+          "line": 648,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/analytics/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 351,
+      "nonEmptyLines": 299,
+      "classes": [
+        {
+          "name": "AnalyticsService",
+          "startLine": 16,
+          "endLine": 274,
+          "methods": [
+            "constructor",
+            "getInstance",
+            "initialize",
+            "initializePostHog",
+            "enable",
+            "disable",
+            "deleteAllData",
+            "setScreen",
+            "track",
+            "identify",
+            "sanitizeProperties",
+            "flushEvents",
+            "startFlushInterval",
+            "shutdown",
+            "isEnabled",
+            "hasConsented",
+            "getSettings"
+          ],
+          "properties": [
+            "instance",
+            "initialized",
+            "consentManager",
+            "config",
+            "eventQueue",
+            "flushInterval",
+            "currentScreen"
+          ]
+        },
+        {
+          "name": "PerformanceTracker",
+          "startLine": 285,
+          "endLine": 351,
+          "methods": [
+            "recordMetric",
+            "getStats",
+            "clear"
+          ],
+          "properties": [
+            "performanceData"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsentManager",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "ResourceMonitor",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "resourceMonitor",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "analytics",
+          "line": 277,
+          "isDefault": false
+        },
+        {
+          "name": "PerformanceTracker",
+          "line": 285,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "ConsentManager.getInstance",
+          "lineNumber": 26
+        },
+        {
+          "caller": "initialize",
+          "callee": "this.consentManager.initialize",
+          "lineNumber": 51
+        },
+        {
+          "caller": "initialize",
+          "callee": "this.initializePostHog",
+          "lineNumber": 55
+        },
+        {
+          "caller": "initialize",
+          "callee": "this.startFlushInterval",
+          "lineNumber": 59
+        },
+        {
+          "caller": "initialize",
+          "callee": "console.error",
+          "lineNumber": 63
+        },
+        {
+          "caller": "initializePostHog",
+          "callee": "posthog.init",
+          "lineNumber": 69
+        },
+        {
+          "caller": "initializePostHog",
+          "callee": "ph.identify",
+          "lineNumber": 82
+        },
+        {
+          "caller": "initializePostHog",
+          "callee": "ph.capture",
+          "lineNumber": 90
+        },
+        {
+          "caller": "initializePostHog",
+          "callee": "ph.opt_in_capturing",
+          "lineNumber": 95
+        },
+        {
+          "caller": "initializePostHog",
+          "callee": "this.config.loaded",
+          "lineNumber": 98
+        },
+        {
+          "caller": "initializePostHog",
+          "callee": "console.error",
+          "lineNumber": 103
+        },
+        {
+          "caller": "enable",
+          "callee": "this.consentManager.grantConsent",
+          "lineNumber": 108
+        },
+        {
+          "caller": "enable",
+          "callee": "this.consentManager.getSettings",
+          "lineNumber": 109
+        },
+        {
+          "caller": "enable",
+          "callee": "this.initializePostHog",
+          "lineNumber": 111
+        },
+        {
+          "caller": "disable",
+          "callee": "this.consentManager.revokeConsent",
+          "lineNumber": 116
+        },
+        {
+          "caller": "disable",
+          "callee": "posthog.opt_out_capturing",
+          "lineNumber": 118
+        },
+        {
+          "caller": "deleteAllData",
+          "callee": "this.consentManager.deleteAllData",
+          "lineNumber": 123
+        },
+        {
+          "caller": "deleteAllData",
+          "callee": "posthog.reset",
+          "lineNumber": 125
+        },
+        {
+          "caller": "setScreen",
+          "callee": "posthog.capture",
+          "lineNumber": 134
+        },
+        {
+          "caller": "track",
+          "callee": "this.consentManager.isEnabled",
+          "lineNumber": 142
+        },
+        {
+          "caller": "track",
+          "callee": "this.sanitizeProperties",
+          "lineNumber": 147
+        },
+        {
+          "caller": "track",
+          "callee": "Date.now",
+          "lineNumber": 160
+        },
+        {
+          "caller": "track",
+          "callee": "this.consentManager.getSessionId",
+          "lineNumber": 161
+        },
+        {
+          "caller": "track",
+          "callee": "this.consentManager.getUserId",
+          "lineNumber": 162
+        },
+        {
+          "caller": "track",
+          "callee": "this.eventQueue.push",
+          "lineNumber": 166
+        },
+        {
+          "caller": "track",
+          "callee": "this.flushEvents",
+          "lineNumber": 170
+        },
+        {
+          "caller": "identify",
+          "callee": "this.consentManager.isEnabled",
+          "lineNumber": 175
+        },
+        {
+          "caller": "identify",
+          "callee": "this.consentManager.getUserId",
+          "lineNumber": 179
+        },
+        {
+          "caller": "identify",
+          "callee": "this.sanitizeProperties",
+          "lineNumber": 180
+        },
+        {
+          "caller": "identify",
+          "callee": "posthog.identify",
+          "lineNumber": 183
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "Object.entries",
+          "lineNumber": 193
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "key.includes",
+          "lineNumber": 198
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "key.includes",
+          "lineNumber": 198
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "sanitizers.sanitizeFilePath",
+          "lineNumber": 199
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "key.includes",
+          "lineNumber": 200
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "sanitizers.sanitizeProjectPath",
+          "lineNumber": 201
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "key.includes",
+          "lineNumber": 202
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "key.includes",
+          "lineNumber": 202
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "sanitizers.sanitizeErrorMessage",
+          "lineNumber": 203
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "key.includes",
+          "lineNumber": 204
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "sanitizers.sanitizeAgentName",
+          "lineNumber": 205
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "value.replace",
+          "lineNumber": 210
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "cleanValue.replace",
+          "lineNumber": 212
+        },
+        {
+          "caller": "sanitizeProperties",
+          "callee": "cleanValue.replace",
+          "lineNumber": 214
+        },
+        {
+          "caller": "flushEvents",
+          "callee": "events.forEach",
+          "lineNumber": 231
+        },
+        {
+          "caller": "flushEvents",
+          "callee": "posthog.capture",
+          "lineNumber": 233
+        },
+        {
+          "caller": "startFlushInterval",
+          "callee": "setInterval",
+          "lineNumber": 245
+        },
+        {
+          "caller": "startFlushInterval",
+          "callee": "this.consentManager.isEnabled",
+          "lineNumber": 246
+        },
+        {
+          "caller": "startFlushInterval",
+          "callee": "this.flushEvents",
+          "lineNumber": 247
+        },
+        {
+          "caller": "shutdown",
+          "callee": "clearInterval",
+          "lineNumber": 254
+        },
+        {
+          "caller": "shutdown",
+          "callee": "this.flushEvents",
+          "lineNumber": 259
+        },
+        {
+          "caller": "isEnabled",
+          "callee": "this.consentManager.isEnabled",
+          "lineNumber": 264
+        },
+        {
+          "caller": "hasConsented",
+          "callee": "this.consentManager.hasConsented",
+          "lineNumber": 268
+        },
+        {
+          "caller": "getSettings",
+          "callee": "this.consentManager.getSettings",
+          "lineNumber": 272
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "this.performanceData.has",
+          "lineNumber": 293
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "this.performanceData.set",
+          "lineNumber": 294
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "this.performanceData.get",
+          "lineNumber": 297
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "data.push",
+          "lineNumber": 298
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "data.shift",
+          "lineNumber": 302
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "[...data].sort",
+          "lineNumber": 307
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "Math.floor",
+          "lineNumber": 308
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "Math.floor",
+          "lineNumber": 309
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "Math.floor",
+          "lineNumber": 310
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "analytics.track",
+          "lineNumber": 312
+        },
+        {
+          "caller": "recordMetric",
+          "callee": "data.reduce",
+          "lineNumber": 320
+        },
+        {
+          "caller": "getStats",
+          "callee": "this.performanceData.get",
+          "lineNumber": 329
+        },
+        {
+          "caller": "getStats",
+          "callee": "[...data].sort",
+          "lineNumber": 332
+        },
+        {
+          "caller": "getStats",
+          "callee": "Math.floor",
+          "lineNumber": 334
+        },
+        {
+          "caller": "getStats",
+          "callee": "Math.floor",
+          "lineNumber": 335
+        },
+        {
+          "caller": "getStats",
+          "callee": "Math.floor",
+          "lineNumber": 336
+        },
+        {
+          "caller": "clear",
+          "callee": "this.performanceData.delete",
+          "lineNumber": 346
+        },
+        {
+          "caller": "clear",
+          "callee": "this.performanceData.clear",
+          "lineNumber": 348
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 5,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "src/lib/analytics/resourceMonitor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 210,
+      "nonEmptyLines": 180,
+      "classes": [
+        {
+          "name": "ResourceMonitor",
+          "startLine": 8,
+          "endLine": 207,
+          "methods": [
+            "constructor",
+            "getInstance",
+            "startMonitoring",
+            "stopMonitoring",
+            "collectResourceMetrics",
+            "collectAndReportMetrics",
+            "getMemoryUsage",
+            "getCPUUsage",
+            "getNetworkRequestsCount",
+            "getActiveConnections",
+            "getCacheHitRate",
+            "setThresholds",
+            "getThresholds",
+            "collectOnce"
+          ],
+          "properties": [
+            "instance",
+            "monitoringInterval",
+            "isMonitoring",
+            "sampleCount",
+            "highUsageThresholds"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ResourceMonitor",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "resourceMonitor",
+          "line": 210,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "startMonitoring",
+          "callee": "console.warn",
+          "lineNumber": 34
+        },
+        {
+          "caller": "startMonitoring",
+          "callee": "this.collectAndReportMetrics",
+          "lineNumber": 42
+        },
+        {
+          "caller": "startMonitoring",
+          "callee": "setInterval",
+          "lineNumber": 45
+        },
+        {
+          "caller": "startMonitoring",
+          "callee": "this.collectAndReportMetrics",
+          "lineNumber": 46
+        },
+        {
+          "caller": "startMonitoring",
+          "callee": "console.log",
+          "lineNumber": 49
+        },
+        {
+          "caller": "stopMonitoring",
+          "callee": "clearInterval",
+          "lineNumber": 57
+        },
+        {
+          "caller": "stopMonitoring",
+          "callee": "console.log",
+          "lineNumber": 61
+        },
+        {
+          "caller": "collectResourceMetrics",
+          "callee": "this.getMemoryUsage",
+          "lineNumber": 69
+        },
+        {
+          "caller": "collectResourceMetrics",
+          "callee": "this.getNetworkRequestsCount",
+          "lineNumber": 70
+        },
+        {
+          "caller": "collectResourceMetrics",
+          "callee": "this.getActiveConnections",
+          "lineNumber": 71
+        },
+        {
+          "caller": "collectResourceMetrics",
+          "callee": "this.getCPUUsage",
+          "lineNumber": 75
+        },
+        {
+          "caller": "collectResourceMetrics",
+          "callee": "this.getCacheHitRate",
+          "lineNumber": 81
+        },
+        {
+          "caller": "collectAndReportMetrics",
+          "callee": "this.collectResourceMetrics",
+          "lineNumber": 94
+        },
+        {
+          "caller": "collectAndReportMetrics",
+          "callee": "eventBuilders.resourceUsageSampled",
+          "lineNumber": 99
+        },
+        {
+          "caller": "collectAndReportMetrics",
+          "callee": "analytics.track",
+          "lineNumber": 100
+        },
+        {
+          "caller": "collectAndReportMetrics",
+          "callee": "eventBuilders.resourceUsageHigh",
+          "lineNumber": 110
+        },
+        {
+          "caller": "collectAndReportMetrics",
+          "callee": "analytics.track",
+          "lineNumber": 111
+        },
+        {
+          "caller": "collectAndReportMetrics",
+          "callee": "console.error",
+          "lineNumber": 114
+        },
+        {
+          "caller": "getNetworkRequestsCount",
+          "callee": "performance.getEntriesByType",
+          "lineNumber": 145
+        },
+        {
+          "caller": "getNetworkRequestsCount",
+          "callee": "entries.filter",
+          "lineNumber": 146
+        },
+        {
+          "caller": "getNetworkRequestsCount",
+          "callee": "performance.now",
+          "lineNumber": 147
+        },
+        {
+          "caller": "collectOnce",
+          "callee": "this.collectResourceMetrics",
+          "lineNumber": 192
+        },
+        {
+          "caller": "collectOnce",
+          "callee": "eventBuilders.resourceUsageHigh",
+          "lineNumber": 201
+        },
+        {
+          "caller": "collectOnce",
+          "callee": "analytics.track",
+          "lineNumber": 202
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/analytics/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 445,
+      "nonEmptyLines": 394,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/api-tracker.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 115,
+      "nonEmptyLines": 100,
+      "functions": [
+        {
+          "name": "wrapApiMethod",
+          "startLine": 18,
+          "endLine": 91,
+          "params": [
+            "methodName",
+            "method"
+          ]
+        },
+        {
+          "name": "createTrackedApi",
+          "startLine": 96,
+          "endLine": 109,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "api",
+          "line": 112,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "wrapApiMethod",
+          "callee": "performance.now",
+          "lineNumber": 23
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "performance.now",
+          "lineNumber": 28
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "eventBuilders.apiError",
+          "lineNumber": 33
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "analytics.track",
+          "lineNumber": 39
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "eventBuilders.performanceBottleneck",
+          "lineNumber": 44
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "analytics.track",
+          "lineNumber": 50
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "eventBuilders.networkPerformance",
+          "lineNumber": 59
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "analytics.track",
+          "lineNumber": 67
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "eventBuilders.memoryWarning",
+          "lineNumber": 72
+        },
+        {
+          "caller": "trackPerformance",
+          "callee": "analytics.track",
+          "lineNumber": 78
+        },
+        {
+          "caller": "wrapApiMethod",
+          "callee": "method",
+          "lineNumber": 83
+        },
+        {
+          "caller": "wrapApiMethod",
+          "callee": "trackPerformance",
+          "lineNumber": 84
+        },
+        {
+          "caller": "wrapApiMethod",
+          "callee": "trackPerformance",
+          "lineNumber": 87
+        },
+        {
+          "caller": "createTrackedApi",
+          "callee": "Object.entries",
+          "lineNumber": 100
+        },
+        {
+          "caller": "createTrackedApi",
+          "callee": "wrapApiMethod",
+          "lineNumber": 102
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/main.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 58,
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,743 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/claude-code-session/PromptQueue.tsx",
+      "type": "file",
+      "name": "PromptQueue.tsx",
+      "filePath": "src/components/claude-code-session/PromptQueue.tsx",
+      "summary": "Displays a queue of pending prompts waiting to be sent during an active Claude Code session, with remove controls.",
+      "tags": [
+        "component",
+        "queue",
+        "session"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/claude-code-session/SessionHeader.tsx",
+      "type": "file",
+      "name": "SessionHeader.tsx",
+      "filePath": "src/components/claude-code-session/SessionHeader.tsx",
+      "summary": "Header bar for an active Claude Code session showing project path, model badge, checkpoint controls, and a settings dropdown.",
+      "tags": [
+        "component",
+        "header",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/badge.tsx",
+      "type": "file",
+      "name": "badge.tsx",
+      "filePath": "src/components/ui/badge.tsx",
+      "summary": "Shadcn-style Badge UI primitive with class-variance-authority variants for status/label pills used across the app.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "design-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/badge.tsx:Badge",
+      "type": "function",
+      "name": "Badge",
+      "filePath": "src/components/ui/badge.tsx",
+      "lineRange": [
+        30,
+        34
+      ],
+      "summary": "Renders a styled span/div badge element applying variant-based classes via cva.",
+      "tags": [
+        "component",
+        "ui-primitive"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/dropdown-menu.tsx",
+      "type": "file",
+      "name": "dropdown-menu.tsx",
+      "filePath": "src/components/ui/dropdown-menu.tsx",
+      "summary": "Shadcn-style dropdown menu primitives (trigger, content, items, checkbox/radio items, submenus) built on Radix UI DropdownMenu.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "design-system",
+        "barrel"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ui/dropdown-menu.tsx:DropdownMenuShortcut",
+      "type": "function",
+      "name": "DropdownMenuShortcut",
+      "filePath": "src/components/ui/dropdown-menu.tsx",
+      "lineRange": [
+        169,
+        179
+      ],
+      "summary": "Renders a right-aligned keyboard shortcut hint span inside a dropdown menu item.",
+      "tags": [
+        "component",
+        "ui-primitive"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/radio-group.tsx",
+      "type": "file",
+      "name": "radio-group.tsx",
+      "filePath": "src/components/ui/radio-group.tsx",
+      "summary": "Shadcn-style RadioGroup and RadioGroupItem UI primitives built on Radix UI RadioGroup.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "design-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/scroll-area.tsx",
+      "type": "file",
+      "name": "scroll-area.tsx",
+      "filePath": "src/components/ui/scroll-area.tsx",
+      "summary": "Shadcn-style ScrollArea UI primitive built on Radix UI ScrollArea for custom-styled scrollable containers.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "design-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/tabs.tsx",
+      "type": "file",
+      "name": "tabs.tsx",
+      "filePath": "src/components/ui/tabs.tsx",
+      "summary": "Custom (non-Radix) Tabs UI primitive with Tabs/TabsList/TabsTrigger/TabsContent components using React context for active-tab state.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "design-system",
+        "barrel"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ui/tabs.tsx:Tabs",
+      "type": "function",
+      "name": "Tabs",
+      "filePath": "src/components/ui/tabs.tsx",
+      "lineRange": [
+        42,
+        53
+      ],
+      "summary": "Root Tabs component providing active-tab value and change-handler through React context to its children.",
+      "tags": [
+        "component",
+        "ui-primitive"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/tooltip-modern.tsx",
+      "type": "file",
+      "name": "tooltip-modern.tsx",
+      "filePath": "src/components/ui/tooltip-modern.tsx",
+      "summary": "Lightweight custom tooltip component (TooltipSimple) plus Radix-compatible Tooltip/TooltipTrigger/TooltipContent/TooltipProvider re-exports/shims used throughout the app.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "tooltip",
+        "design-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/tooltip-modern.tsx:TooltipSimple",
+      "type": "function",
+      "name": "TooltipSimple",
+      "filePath": "src/components/ui/tooltip-modern.tsx",
+      "lineRange": [
+        49,
+        68
+      ],
+      "summary": "Renders a child element with a hover-triggered custom-styled tooltip, configurable side/align/delay.",
+      "tags": [
+        "component",
+        "tooltip",
+        "ui-primitive"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/widgets/BashWidget.tsx",
+      "type": "file",
+      "name": "BashWidget.tsx",
+      "filePath": "src/components/widgets/BashWidget.tsx",
+      "summary": "Standalone widget rendering a Bash tool-call invocation (command, description, result) as a smaller, focused counterpart to the Bash widget bundled inside ToolWidgets.tsx.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "shell"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/widgets/BashWidget.tsx:BashWidget",
+      "type": "function",
+      "name": "BashWidget",
+      "filePath": "src/components/widgets/BashWidget.tsx",
+      "lineRange": [
+        11,
+        71
+      ],
+      "summary": "React component rendering a Bash command, its optional description, and stdout/stderr result in a terminal-styled block.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "shell"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/widgets/LSWidget.tsx",
+      "type": "file",
+      "name": "LSWidget.tsx",
+      "filePath": "src/components/widgets/LSWidget.tsx",
+      "summary": "Standalone widgets rendering an LS tool-call invocation and its directory-listing result, as focused counterparts to the LS widgets bundled inside ToolWidgets.tsx.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/widgets/LSWidget.tsx:LSWidget",
+      "type": "function",
+      "name": "LSWidget",
+      "filePath": "src/components/widgets/LSWidget.tsx",
+      "lineRange": [
+        10,
+        57
+      ],
+      "summary": "React component rendering the LS tool-call showing the path being listed.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/widgets/LSWidget.tsx:LSResultWidget",
+      "type": "function",
+      "name": "LSResultWidget",
+      "filePath": "src/components/widgets/LSWidget.tsx",
+      "lineRange": [
+        63,
+        229
+      ],
+      "summary": "React component rendering the LS tool result as a formatted list of files and directories with icons.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "filesystem"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/widgets/TodoWidget.tsx",
+      "type": "file",
+      "name": "TodoWidget.tsx",
+      "filePath": "src/components/widgets/TodoWidget.tsx",
+      "summary": "Standalone widget rendering a TODO list with status/priority badges, a focused counterpart to the TodoWidget bundled inside ToolWidgets.tsx.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "todo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/widgets/TodoWidget.tsx:TodoWidget",
+      "type": "function",
+      "name": "TodoWidget",
+      "filePath": "src/components/widgets/TodoWidget.tsx",
+      "lineRange": [
+        11,
+        63
+      ],
+      "summary": "React component rendering a list of todo items with status icons and priority badges.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "todo"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/linkDetector.tsx",
+      "type": "file",
+      "name": "linkDetector.tsx",
+      "filePath": "src/lib/linkDetector.tsx",
+      "summary": "Utility module for detecting URLs in plain text and converting them into clickable React link elements.",
+      "tags": [
+        "utility",
+        "link-detection",
+        "text-processing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/linkDetector.tsx:detectLinks",
+      "type": "function",
+      "name": "detectLinks",
+      "filePath": "src/lib/linkDetector.tsx",
+      "lineRange": [
+        31,
+        72
+      ],
+      "summary": "Scans a text string with a regex and returns an array of detected link matches with their positions.",
+      "tags": [
+        "utility",
+        "link-detection",
+        "regex"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/linkDetector.tsx:hasLinks",
+      "type": "function",
+      "name": "hasLinks",
+      "filePath": "src/lib/linkDetector.tsx",
+      "lineRange": [
+        79,
+        82
+      ],
+      "summary": "Returns whether a given text string contains at least one detectable link.",
+      "tags": [
+        "utility",
+        "link-detection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/linkDetector.tsx:getFirstLink",
+      "type": "function",
+      "name": "getFirstLink",
+      "filePath": "src/lib/linkDetector.tsx",
+      "lineRange": [
+        89,
+        92
+      ],
+      "summary": "Returns the first detected link found in a text string, if any.",
+      "tags": [
+        "utility",
+        "link-detection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/linkDetector.tsx:makeLinksClickable",
+      "type": "function",
+      "name": "makeLinksClickable",
+      "filePath": "src/lib/linkDetector.tsx",
+      "lineRange": [
+        100,
+        144
+      ],
+      "summary": "Transforms a text string into an array of React nodes, wrapping detected links in clickable elements with a click handler.",
+      "tags": [
+        "utility",
+        "link-detection",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/utils.ts",
+      "type": "file",
+      "name": "utils.ts",
+      "filePath": "src/lib/utils.ts",
+      "summary": "Shared utility module exporting the `cn` class-name-merging helper (clsx + tailwind-merge) used throughout the UI component library.",
+      "tags": [
+        "utility",
+        "class-names",
+        "shared"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/utils.ts:cn",
+      "type": "function",
+      "name": "cn",
+      "filePath": "src/lib/utils.ts",
+      "lineRange": [
+        15,
+        17
+      ],
+      "summary": "Merges class name inputs via clsx and resolves Tailwind conflicts via twMerge; the standard className utility used across nearly every component in the app.",
+      "tags": [
+        "utility",
+        "class-names"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/components/claude-code-session/PromptQueue.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/claude-code-session/PromptQueue.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/claude-code-session/PromptQueue.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/claude-code-session/SessionHeader.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/claude-code-session/SessionHeader.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/claude-code-session/SessionHeader.tsx",
+      "target": "file:src/components/ui/dropdown-menu.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/claude-code-session/SessionHeader.tsx",
+      "target": "file:src/components/ui/popover.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/claude-code-session/SessionHeader.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/badge.tsx",
+      "target": "function:src/components/ui/badge.tsx:Badge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ui/badge.tsx",
+      "target": "function:src/components/ui/badge.tsx:Badge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/badge.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/components/ui/badge.tsx:Badge",
+      "target": "function:src/lib/utils.ts:cn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/dropdown-menu.tsx",
+      "target": "function:src/components/ui/dropdown-menu.tsx:DropdownMenuShortcut",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ui/dropdown-menu.tsx",
+      "target": "function:src/components/ui/dropdown-menu.tsx:DropdownMenuShortcut",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/dropdown-menu.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/components/ui/dropdown-menu.tsx:DropdownMenuShortcut",
+      "target": "function:src/lib/utils.ts:cn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/radio-group.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/scroll-area.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/tabs.tsx",
+      "target": "function:src/components/ui/tabs.tsx:Tabs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ui/tabs.tsx",
+      "target": "function:src/components/ui/tabs.tsx:Tabs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/tabs.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/tooltip-modern.tsx",
+      "target": "function:src/components/ui/tooltip-modern.tsx:TooltipSimple",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ui/tooltip-modern.tsx",
+      "target": "function:src/components/ui/tooltip-modern.tsx:TooltipSimple",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/tooltip-modern.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/components/ui/tooltip-modern.tsx:TooltipSimple",
+      "target": "function:src/lib/utils.ts:cn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/widgets/BashWidget.tsx",
+      "target": "function:src/components/widgets/BashWidget.tsx:BashWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/widgets/BashWidget.tsx",
+      "target": "function:src/components/widgets/BashWidget.tsx:BashWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/widgets/BashWidget.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/widgets/LSWidget.tsx",
+      "target": "function:src/components/widgets/LSWidget.tsx:LSWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/widgets/LSWidget.tsx",
+      "target": "function:src/components/widgets/LSWidget.tsx:LSResultWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/widgets/LSWidget.tsx",
+      "target": "function:src/components/widgets/LSWidget.tsx:LSWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/widgets/LSWidget.tsx",
+      "target": "function:src/components/widgets/LSWidget.tsx:LSResultWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/widgets/LSWidget.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/widgets/TodoWidget.tsx",
+      "target": "function:src/components/widgets/TodoWidget.tsx:TodoWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/widgets/TodoWidget.tsx",
+      "target": "function:src/components/widgets/TodoWidget.tsx:TodoWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/widgets/TodoWidget.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/widgets/TodoWidget.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:detectLinks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:hasLinks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:getFirstLink",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:makeLinksClickable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:detectLinks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:hasLinks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:getFirstLink",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/linkDetector.tsx",
+      "target": "function:src/lib/linkDetector.tsx:makeLinksClickable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/linkDetector.tsx:hasLinks",
+      "target": "function:src/lib/linkDetector.tsx:detectLinks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/linkDetector.tsx:getFirstLink",
+      "target": "function:src/lib/linkDetector.tsx:detectLinks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/linkDetector.tsx:makeLinksClickable",
+      "target": "function:src/lib/linkDetector.tsx:detectLinks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/utils.ts",
+      "target": "function:src/lib/utils.ts:cn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/utils.ts",
+      "target": "function:src/lib/utils.ts:cn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

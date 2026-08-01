@@ -1,0 +1,1038 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/ToolWidgets.tsx",
+      "type": "file",
+      "name": "ToolWidgets.tsx",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "summary": "Large collection of React widgets that render Claude Code tool-call and tool-result payloads (Bash, Read, Write, Edit, MultiEdit, Grep, Glob, LS, Task, WebSearch, WebFetch, MCP, Todo, Thinking, system messages) with syntax highlighting and diffs.",
+      "tags": [
+        "component",
+        "tool-widgets",
+        "syntax-highlighting",
+        "barrel"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Very large single file (3000 lines) exporting 24 independent widget components; some widget names (TodoWidget, LSWidget, LSResultWidget) duplicate smaller standalone components under src/components/widgets/, suggesting parallel/legacy widget implementations."
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:TodoWidget",
+      "type": "function",
+      "name": "TodoWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        70,
+        122
+      ],
+      "summary": "Renders a TODO list with status icons and priority-based styling for the TodoWrite tool call.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "todo"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:LSWidget",
+      "type": "function",
+      "name": "LSWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        127,
+        174
+      ],
+      "summary": "Renders the LS tool-call invocation showing the path being listed.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:LSResultWidget",
+      "type": "function",
+      "name": "LSResultWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        179,
+        345
+      ],
+      "summary": "Renders the LS tool result as a formatted tree/list of files and directories with icons.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "filesystem"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:ReadWidget",
+      "type": "function",
+      "name": "ReadWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        350,
+        397
+      ],
+      "summary": "Renders the Read tool-call invocation showing the file path being read.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:ReadResultWidget",
+      "type": "function",
+      "name": "ReadResultWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        402,
+        569
+      ],
+      "summary": "Renders the Read tool result with syntax-highlighted file content and line numbers, detecting language from the file path.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "syntax-highlighting"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:GlobWidget",
+      "type": "function",
+      "name": "GlobWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        574,
+        625
+      ],
+      "summary": "Renders the Glob tool-call and its resulting matched file paths.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:BashWidget",
+      "type": "function",
+      "name": "BashWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        630,
+        694
+      ],
+      "summary": "Renders a Bash tool-call invocation with the command, optional description, and execution result.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "shell"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:WriteWidget",
+      "type": "function",
+      "name": "WriteWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        699,
+        865
+      ],
+      "summary": "Renders the Write tool-call showing the target file path and syntax-highlighted content being written.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "syntax-highlighting"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:GrepWidget",
+      "type": "function",
+      "name": "GrepWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        870,
+        1077
+      ],
+      "summary": "Renders the Grep tool-call parameters (pattern, include, path, exclude) and formats the matched result lines.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "search"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:getLanguage",
+      "type": "function",
+      "name": "getLanguage",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1079,
+        1118
+      ],
+      "summary": "Infers a syntax-highlighting language identifier from a file path's extension.",
+      "tags": [
+        "utility",
+        "syntax-highlighting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:EditWidget",
+      "type": "function",
+      "name": "EditWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1123,
+        1200
+      ],
+      "summary": "Renders the Edit tool-call showing the target file path and the old/new string being replaced.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "diff"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:EditResultWidget",
+      "type": "function",
+      "name": "EditResultWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1205,
+        1284
+      ],
+      "summary": "Renders the Edit tool result as a computed diff between old and new file content.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "diff"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:MCPWidget",
+      "type": "function",
+      "name": "MCPWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1289,
+        1456
+      ],
+      "summary": "Generic widget for rendering arbitrary MCP tool calls and their inputs/results when no specialized widget exists.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "mcp"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:CommandWidget",
+      "type": "function",
+      "name": "CommandWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1461,
+        1486
+      ],
+      "summary": "Renders a slash-command invocation showing its name, message, and arguments.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "slash-commands"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:CommandOutputWidget",
+      "type": "function",
+      "name": "CommandOutputWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1491,
+        1559
+      ],
+      "summary": "Renders the output of a slash-command execution, making detected links clickable.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "slash-commands"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:SummaryWidget",
+      "type": "function",
+      "name": "SummaryWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1564,
+        1588
+      ],
+      "summary": "Renders a session summary entry with a link to its associated leaf UUID.",
+      "tags": [
+        "component",
+        "tool-widget"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:MultiEditWidget",
+      "type": "function",
+      "name": "MultiEditWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1593,
+        1694
+      ],
+      "summary": "Renders the MultiEdit tool-call showing the target file and the list of edits being applied.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "diff"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:MultiEditResultWidget",
+      "type": "function",
+      "name": "MultiEditResultWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1699,
+        1771
+      ],
+      "summary": "Renders the MultiEdit tool result as computed diffs for each edit applied to the file.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "diff"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:SystemReminderWidget",
+      "type": "function",
+      "name": "SystemReminderWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1776,
+        1795
+      ],
+      "summary": "Renders a system-reminder message inline in the tool call stream.",
+      "tags": [
+        "component",
+        "tool-widget"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:SystemInitializedWidget",
+      "type": "function",
+      "name": "SystemInitializedWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        1801,
+        2001
+      ],
+      "summary": "Renders the system-initialized event with session ID, model, working directory, and the list of available tools.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "session-init"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:TaskWidget",
+      "type": "function",
+      "name": "TaskWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        2006,
+        2056
+      ],
+      "summary": "Renders the Task tool-call showing the sub-agent description and prompt.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "agents"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:WebSearchWidget",
+      "type": "function",
+      "name": "WebSearchWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        2061,
+        2268
+      ],
+      "summary": "Renders the WebSearch tool-call query and formatted search result entries.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "web-search"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:ThinkingWidget",
+      "type": "function",
+      "name": "ThinkingWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        2274,
+        2313
+      ],
+      "summary": "Renders the model's thinking/reasoning block content in a collapsible panel.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "thinking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:WebFetchWidget",
+      "type": "function",
+      "name": "WebFetchWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        2318,
+        2497
+      ],
+      "summary": "Renders the WebFetch tool-call URL/prompt and the fetched content result.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "web-fetch"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ToolWidgets.tsx:TodoReadWidget",
+      "type": "function",
+      "name": "TodoReadWidget",
+      "filePath": "src/components/ToolWidgets.tsx",
+      "lineRange": [
+        2502,
+        3000
+      ],
+      "summary": "Renders the TodoRead tool result as a formatted, filterable todo list with grid/list view toggle and progress stats.",
+      "tags": [
+        "component",
+        "tool-widget",
+        "todo"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/UsageDashboard.original.tsx",
+      "type": "file",
+      "name": "UsageDashboard.original.tsx",
+      "filePath": "src/components/UsageDashboard.original.tsx",
+      "summary": "Original (pre-optimization) implementation of the usage/cost dashboard, kept as a reference/backup alongside the optimized UsageDashboard.tsx.",
+      "tags": [
+        "component",
+        "dashboard",
+        "legacy",
+        "backup"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/UsageDashboard.original.tsx:UsageDashboard",
+      "type": "function",
+      "name": "UsageDashboard",
+      "filePath": "src/components/UsageDashboard.original.tsx",
+      "lineRange": [
+        28,
+        494
+      ],
+      "summary": "React component displaying Claude API usage statistics and costs across projects, sessions, and time ranges, without the caching/progressive-loading optimizations of the current version.",
+      "tags": [
+        "component",
+        "dashboard",
+        "api-consumer"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/UsageDashboard.tsx",
+      "type": "file",
+      "name": "UsageDashboard.tsx",
+      "filePath": "src/components/UsageDashboard.tsx",
+      "summary": "Optimized usage/cost dashboard with client-side caching and progressive loading, displaying Claude API usage statistics by project, session, and time range.",
+      "tags": [
+        "component",
+        "dashboard",
+        "api-consumer",
+        "caching"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/UsageDashboard.tsx:UsageDashboard",
+      "type": "function",
+      "name": "UsageDashboard",
+      "filePath": "src/components/UsageDashboard.tsx",
+      "lineRange": [
+        30,
+        724
+      ],
+      "summary": "React component displaying Claude API usage statistics and costs with a 10-minute in-memory data cache and memoized derived stats for faster tab switching.",
+      "tags": [
+        "component",
+        "dashboard",
+        "api-consumer",
+        "caching"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:TodoWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:LSWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:LSResultWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:ReadWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:ReadResultWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:GlobWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:BashWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:WriteWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:GrepWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:getLanguage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:EditWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:EditResultWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:MCPWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:CommandWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:CommandOutputWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:SummaryWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:MultiEditWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:MultiEditResultWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:SystemReminderWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:SystemInitializedWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:TaskWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:WebSearchWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:ThinkingWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:WebFetchWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:TodoReadWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:TodoWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:LSWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:LSResultWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:ReadWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:ReadResultWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:GlobWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:BashWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:WriteWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:GrepWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:EditWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:EditResultWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:MCPWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:CommandWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:CommandOutputWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:SummaryWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:MultiEditWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:MultiEditResultWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:SystemReminderWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:SystemInitializedWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:TaskWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:WebSearchWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:ThinkingWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:WebFetchWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "function:src/components/ToolWidgets.tsx:TodoReadWidget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/components/ui/tabs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/hooks/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/lib/claudeSyntaxTheme.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/lib/linkDetector.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ToolWidgets.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/components/ToolWidgets.tsx:ReadResultWidget",
+      "target": "function:src/components/ToolWidgets.tsx:getLanguage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/ToolWidgets.tsx:CommandOutputWidget",
+      "target": "function:src/lib/linkDetector.tsx:makeLinksClickable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/ToolWidgets.tsx:WebFetchWidget",
+      "target": "function:src/lib/linkDetector.tsx:detectLinks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "function:src/components/UsageDashboard.original.tsx:UsageDashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "function:src/components/UsageDashboard.original.tsx:UsageDashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "file:src/components/ui/tabs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.original.tsx",
+      "target": "file:src/components/UsageDashboard.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/components/UsageDashboard.tsx",
+      "target": "function:src/components/UsageDashboard.tsx:UsageDashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/UsageDashboard.tsx",
+      "target": "function:src/components/UsageDashboard.tsx:UsageDashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/UsageDashboard.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.tsx",
+      "target": "file:src/components/ui/tabs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/UsageDashboard.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

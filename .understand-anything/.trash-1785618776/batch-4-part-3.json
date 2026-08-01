@@ -1,0 +1,1749 @@
+{
+  "nodes": [
+    {
+      "id": "file:src-tauri/src/commands/claude.rs",
+      "type": "file",
+      "name": "claude.rs",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "summary": "Largest Tauri command module: manages Claude Code projects and sessions, spawns/streams/cancels the interactive claude CLI process, and exposes the full checkpoint (create/restore/fork/diff) and hooks-configuration API to the frontend.",
+      "tags": [
+        "api-handler",
+        "process-management",
+        "checkpoint",
+        "session"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_project_path_from_sessions",
+      "type": "function",
+      "name": "get_project_path_from_sessions",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        147,
+        181
+      ],
+      "summary": "Recovers a project's original filesystem path by inspecting its stored session JSONL files.",
+      "tags": [
+        "session",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:extract_first_user_message",
+      "type": "function",
+      "name": "extract_first_user_message",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        194,
+        230
+      ],
+      "summary": "Reads a session JSONL file and extracts the first user message, used as a session preview/title.",
+      "tags": [
+        "session",
+        "parsing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:create_command_with_env",
+      "type": "function",
+      "name": "create_command_with_env",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        234,
+        290
+      ],
+      "summary": "Builds a std::process::Command for the Claude binary with a sanitized environment.",
+      "tags": [
+        "process-management",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:create_system_command",
+      "type": "function",
+      "name": "create_system_command",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        293,
+        306
+      ],
+      "summary": "Constructs the full argument list and working directory for invoking the Claude CLI as a system command.",
+      "tags": [
+        "process-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:list_projects",
+      "type": "function",
+      "name": "list_projects",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        318,
+        422
+      ],
+      "summary": "Tauri command that scans the Claude projects directory and returns metadata for all known projects.",
+      "tags": [
+        "api-handler",
+        "session"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:create_project",
+      "type": "function",
+      "name": "create_project",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        426,
+        469
+      ],
+      "summary": "Tauri command that registers a new project directory with Claude Code.",
+      "tags": [
+        "api-handler",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_project_sessions",
+      "type": "function",
+      "name": "get_project_sessions",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        473,
+        556
+      ],
+      "summary": "Tauri command listing all sessions recorded for a given project, parsed from their JSONL files.",
+      "tags": [
+        "api-handler",
+        "session"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_claude_settings",
+      "type": "function",
+      "name": "get_claude_settings",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        560,
+        580
+      ],
+      "summary": "Tauri command reading and returning the user's global Claude settings JSON.",
+      "tags": [
+        "api-handler",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:open_new_session",
+      "type": "function",
+      "name": "open_new_session",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        584,
+        622
+      ],
+      "summary": "Tauri command that opens a new interactive Claude session rooted at a given project path.",
+      "tags": [
+        "api-handler",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_system_prompt",
+      "type": "function",
+      "name": "get_system_prompt",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        626,
+        638
+      ],
+      "summary": "Tauri command returning the current global system prompt (CLAUDE.md) content.",
+      "tags": [
+        "api-handler",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:check_claude_version",
+      "type": "function",
+      "name": "check_claude_version",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        642,
+        730
+      ],
+      "summary": "Tauri command that runs the Claude binary to check its installed version and reports the result.",
+      "tags": [
+        "api-handler",
+        "binary-discovery"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:save_system_prompt",
+      "type": "function",
+      "name": "save_system_prompt",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        734,
+        743
+      ],
+      "summary": "Tauri command that writes new content to the global system prompt file.",
+      "tags": [
+        "api-handler",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:save_claude_settings",
+      "type": "function",
+      "name": "save_claude_settings",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        747,
+        761
+      ],
+      "summary": "Tauri command that persists updated Claude settings JSON to disk.",
+      "tags": [
+        "api-handler",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:find_claude_md_files",
+      "type": "function",
+      "name": "find_claude_md_files",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        765,
+        781
+      ],
+      "summary": "Tauri command that locates all CLAUDE.md files within a project directory.",
+      "tags": [
+        "api-handler",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:find_claude_md_recursive",
+      "type": "function",
+      "name": "find_claude_md_recursive",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        784,
+        847
+      ],
+      "summary": "Recursively walks a project directory tree collecting CLAUDE.md file paths.",
+      "tags": [
+        "filesystem",
+        "recursion"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:read_claude_md_file",
+      "type": "function",
+      "name": "read_claude_md_file",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        851,
+        860
+      ],
+      "summary": "Tauri command reading the content of a specific CLAUDE.md file.",
+      "tags": [
+        "api-handler",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:save_claude_md_file",
+      "type": "function",
+      "name": "save_claude_md_file",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        864,
+        878
+      ],
+      "summary": "Tauri command writing updated content to a specific CLAUDE.md file.",
+      "tags": [
+        "api-handler",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:load_session_history",
+      "type": "function",
+      "name": "load_session_history",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        882,
+        917
+      ],
+      "summary": "Tauri command loading the full parsed message history of a Claude Code session.",
+      "tags": [
+        "api-handler",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:execute_claude_code",
+      "type": "function",
+      "name": "execute_claude_code",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        921,
+        948
+      ],
+      "summary": "Tauri command that starts a brand-new Claude Code session with an initial prompt.",
+      "tags": [
+        "api-handler",
+        "process-management",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:continue_claude_code",
+      "type": "function",
+      "name": "continue_claude_code",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        952,
+        980
+      ],
+      "summary": "Tauri command that continues the most recent Claude Code session in a project with a new prompt.",
+      "tags": [
+        "api-handler",
+        "process-management",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:resume_claude_code",
+      "type": "function",
+      "name": "resume_claude_code",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        984,
+        1015
+      ],
+      "summary": "Tauri command that resumes a specific past Claude Code session by ID with a new prompt.",
+      "tags": [
+        "api-handler",
+        "process-management",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:cancel_claude_execution",
+      "type": "function",
+      "name": "cancel_claude_execution",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1019,
+        1149
+      ],
+      "summary": "Tauri command that terminates a running Claude Code session process and cleans up its registry entry.",
+      "tags": [
+        "api-handler",
+        "process-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_claude_session_output",
+      "type": "function",
+      "name": "get_claude_session_output",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1161,
+        1171
+      ],
+      "summary": "Tauri command returning buffered live output for a running Claude Code session.",
+      "tags": [
+        "api-handler",
+        "process-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:spawn_claude_process",
+      "type": "function",
+      "name": "spawn_claude_process",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1174,
+        1340
+      ],
+      "summary": "Spawns the Claude CLI child process for a session, wiring stdout/stderr to Tauri events and registering it in the ProcessRegistry.",
+      "tags": [
+        "process-management",
+        "core-logic",
+        "session"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:list_directory_contents",
+      "type": "function",
+      "name": "list_directory_contents",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1344,
+        1417
+      ],
+      "summary": "Tauri command listing files and subdirectories at a given filesystem path, for the file-browser UI.",
+      "tags": [
+        "api-handler",
+        "filesystem"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:search_files",
+      "type": "function",
+      "name": "search_files",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1421,
+        1465
+      ],
+      "summary": "Tauri command performing a filename search within a project directory.",
+      "tags": [
+        "api-handler",
+        "filesystem",
+        "search"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:search_files_recursive",
+      "type": "function",
+      "name": "search_files_recursive",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1467,
+        1534
+      ],
+      "summary": "Recursively walks a directory tree collecting files matching a search query, up to a depth limit.",
+      "tags": [
+        "filesystem",
+        "recursion",
+        "search"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:create_checkpoint",
+      "type": "function",
+      "name": "create_checkpoint",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1538,
+        1594
+      ],
+      "summary": "Tauri command that creates a checkpoint for the current session via the session's CheckpointManager.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:restore_checkpoint",
+      "type": "function",
+      "name": "restore_checkpoint",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1598,
+        1643
+      ],
+      "summary": "Tauri command that restores a session's files and state to a previous checkpoint.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:list_checkpoints",
+      "type": "function",
+      "name": "list_checkpoints",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1647,
+        1665
+      ],
+      "summary": "Tauri command listing all checkpoints recorded for a session.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:fork_from_checkpoint",
+      "type": "function",
+      "name": "fork_from_checkpoint",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1669,
+        1715
+      ],
+      "summary": "Tauri command that forks a new session branch starting from an existing checkpoint.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_session_timeline",
+      "type": "function",
+      "name": "get_session_timeline",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1719,
+        1737
+      ],
+      "summary": "Tauri command returning the full checkpoint timeline tree for a session.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:update_checkpoint_settings",
+      "type": "function",
+      "name": "update_checkpoint_settings",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1741,
+        1775
+      ],
+      "summary": "Tauri command updating a session's auto-checkpoint toggle and strategy.",
+      "tags": [
+        "api-handler",
+        "checkpoint",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_checkpoint_diff",
+      "type": "function",
+      "name": "get_checkpoint_diff",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1779,
+        1862
+      ],
+      "summary": "Tauri command computing the file-level diff between two checkpoints.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:track_checkpoint_message",
+      "type": "function",
+      "name": "track_checkpoint_message",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1866,
+        1884
+      ],
+      "summary": "Tauri command that feeds a new session message into the session's CheckpointManager for tracking.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:check_auto_checkpoint",
+      "type": "function",
+      "name": "check_auto_checkpoint",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1888,
+        1903
+      ],
+      "summary": "Tauri command that evaluates whether an incoming message should trigger an automatic checkpoint.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:cleanup_old_checkpoints",
+      "type": "function",
+      "name": "cleanup_old_checkpoints",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1907,
+        1933
+      ],
+      "summary": "Tauri command that prunes old checkpoints for a session beyond a retention count.",
+      "tags": [
+        "api-handler",
+        "checkpoint",
+        "cleanup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_checkpoint_settings",
+      "type": "function",
+      "name": "get_checkpoint_settings",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1937,
+        1958
+      ],
+      "summary": "Tauri command returning a session's current checkpoint configuration.",
+      "tags": [
+        "api-handler",
+        "checkpoint",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_checkpoint_state_stats",
+      "type": "function",
+      "name": "get_checkpoint_state_stats",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1974,
+        1984
+      ],
+      "summary": "Tauri command reporting aggregate stats (active manager count, sessions) from the global CheckpointState.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_recently_modified_files",
+      "type": "function",
+      "name": "get_recently_modified_files",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        1988,
+        2020
+      ],
+      "summary": "Tauri command listing files modified within a session in the last N minutes, per the file tracker.",
+      "tags": [
+        "api-handler",
+        "checkpoint",
+        "file-tracking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:track_session_messages",
+      "type": "function",
+      "name": "track_session_messages",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        2024,
+        2054
+      ],
+      "summary": "Tauri command that batch-feeds a set of session messages into the session's CheckpointManager.",
+      "tags": [
+        "api-handler",
+        "checkpoint"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:get_hooks_config",
+      "type": "function",
+      "name": "get_hooks_config",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        2058,
+        2103
+      ],
+      "summary": "Tauri command reading the hooks configuration (user or project scope) for lifecycle event handlers.",
+      "tags": [
+        "api-handler",
+        "configuration",
+        "hooks"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:update_hooks_config",
+      "type": "function",
+      "name": "update_hooks_config",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        2107,
+        2159
+      ],
+      "summary": "Tauri command validating and persisting an updated hooks configuration.",
+      "tags": [
+        "api-handler",
+        "configuration",
+        "hooks"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/claude.rs:validate_hook_command",
+      "type": "function",
+      "name": "validate_hook_command",
+      "filePath": "src-tauri/src/commands/claude.rs",
+      "lineRange": [
+        2163,
+        2189
+      ],
+      "summary": "Validates a hook command string for basic safety/sanity before it is saved to configuration.",
+      "tags": [
+        "validation",
+        "hooks"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src-tauri/src/commands/mcp.rs",
+      "type": "file",
+      "name": "mcp.rs",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "summary": "Tauri commands wrapping the `claude mcp` CLI subcommands to add, list, inspect, and remove MCP server configurations, including bulk import from Claude Desktop's config file.",
+      "tags": [
+        "api-handler",
+        "mcp",
+        "configuration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:execute_claude_mcp_command",
+      "type": "function",
+      "name": "execute_claude_mcp_command",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        99,
+        117
+      ],
+      "summary": "Runs the `claude mcp` CLI with the given subcommand arguments and captures its output.",
+      "tags": [
+        "mcp",
+        "process-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_add",
+      "type": "function",
+      "name": "mcp_add",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        121,
+        209
+      ],
+      "summary": "Tauri command that registers a new MCP server (stdio or SSE transport) via the `claude mcp add` CLI.",
+      "tags": [
+        "api-handler",
+        "mcp"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_list",
+      "type": "function",
+      "name": "mcp_list",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        213,
+        331
+      ],
+      "summary": "Tauri command listing all configured MCP servers by parsing `claude mcp list` output.",
+      "tags": [
+        "api-handler",
+        "mcp"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_get",
+      "type": "function",
+      "name": "mcp_get",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        335,
+        400
+      ],
+      "summary": "Tauri command fetching the full configuration of a single named MCP server.",
+      "tags": [
+        "api-handler",
+        "mcp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_remove",
+      "type": "function",
+      "name": "mcp_remove",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        404,
+        417
+      ],
+      "summary": "Tauri command removing a configured MCP server by name.",
+      "tags": [
+        "api-handler",
+        "mcp"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_add_json",
+      "type": "function",
+      "name": "mcp_add_json",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        421,
+        458
+      ],
+      "summary": "Tauri command that adds an MCP server from a raw JSON configuration blob.",
+      "tags": [
+        "api-handler",
+        "mcp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_add_from_claude_desktop",
+      "type": "function",
+      "name": "mcp_add_from_claude_desktop",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        462,
+        611
+      ],
+      "summary": "Tauri command that imports MCP server configurations from the Claude Desktop app's config file.",
+      "tags": [
+        "api-handler",
+        "mcp",
+        "migration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_serve",
+      "type": "function",
+      "name": "mcp_serve",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        615,
+        640
+      ],
+      "summary": "Tauri command that starts opcode itself as an MCP server via `claude mcp serve`.",
+      "tags": [
+        "api-handler",
+        "mcp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_reset_project_choices",
+      "type": "function",
+      "name": "mcp_reset_project_choices",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        656,
+        669
+      ],
+      "summary": "Tauri command clearing cached per-project MCP server approval choices.",
+      "tags": [
+        "api-handler",
+        "mcp",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_read_project_config",
+      "type": "function",
+      "name": "mcp_read_project_config",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        683,
+        707
+      ],
+      "summary": "Tauri command reading the project-scoped `.mcp.json` configuration file.",
+      "tags": [
+        "api-handler",
+        "mcp",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/mcp.rs:mcp_save_project_config",
+      "type": "function",
+      "name": "mcp_save_project_config",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        711,
+        726
+      ],
+      "summary": "Tauri command writing an updated project-scoped MCP configuration to `.mcp.json`.",
+      "tags": [
+        "api-handler",
+        "mcp",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src-tauri/src/commands/mcp.rs:MCPServer",
+      "type": "class",
+      "name": "MCPServer",
+      "filePath": "src-tauri/src/commands/mcp.rs",
+      "lineRange": [
+        25,
+        44
+      ],
+      "summary": "Data model representing a configured MCP server entry (name, transport, command/URL, environment, scope) as reported by the `claude mcp` CLI.",
+      "tags": [
+        "mcp",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_project_path_from_sessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:extract_first_user_message",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:create_command_with_env",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:create_system_command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:list_projects",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:create_project",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_project_sessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_claude_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:open_new_session",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_system_prompt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:check_claude_version",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:save_system_prompt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:save_claude_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:find_claude_md_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:find_claude_md_recursive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:read_claude_md_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:save_claude_md_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:load_session_history",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:execute_claude_code",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:continue_claude_code",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:resume_claude_code",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:cancel_claude_execution",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_claude_session_output",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:spawn_claude_process",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:list_directory_contents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:search_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:search_files_recursive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:create_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:restore_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:list_checkpoints",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:fork_from_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_session_timeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:update_checkpoint_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_checkpoint_diff",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:track_checkpoint_message",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:check_auto_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:cleanup_old_checkpoints",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_checkpoint_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_checkpoint_state_stats",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_recently_modified_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:track_session_messages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_hooks_config",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:update_hooks_config",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:validate_hook_command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:list_projects",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:create_project",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_project_sessions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_claude_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:open_new_session",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_system_prompt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:check_claude_version",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:save_system_prompt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:save_claude_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:find_claude_md_files",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:read_claude_md_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:save_claude_md_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:load_session_history",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:execute_claude_code",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:continue_claude_code",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:resume_claude_code",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:cancel_claude_execution",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_claude_session_output",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:list_directory_contents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:search_files",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:create_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:restore_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:list_checkpoints",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:fork_from_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_session_timeline",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:update_checkpoint_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_checkpoint_diff",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:track_checkpoint_message",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:check_auto_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:cleanup_old_checkpoints",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_checkpoint_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_checkpoint_state_stats",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_recently_modified_files",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:track_session_messages",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:get_hooks_config",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:update_hooks_config",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/claude.rs",
+      "target": "function:src-tauri/src/commands/claude.rs:validate_hook_command",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:create_checkpoint",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:create_checkpoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:restore_checkpoint",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:restore_checkpoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:list_checkpoints",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:list_checkpoints",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:fork_from_checkpoint",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:fork_from_checkpoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:update_checkpoint_settings",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:update_settings",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:track_checkpoint_message",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:track_message",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:check_auto_checkpoint",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:should_auto_checkpoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:cleanup_old_checkpoints",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:cleanup_old_checkpoints",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:spawn_claude_process",
+      "target": "function:src-tauri/src/claude_binary.rs:create_command_with_env",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:spawn_claude_process",
+      "target": "function:src-tauri/src/process/registry.rs:register_claude_session",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/claude.rs:cancel_claude_execution",
+      "target": "function:src-tauri/src/process/registry.rs:kill_process",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:execute_claude_mcp_command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_add",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_list",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_get",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_remove",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_add_json",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_add_from_claude_desktop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_serve",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_reset_project_choices",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_read_project_config",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_save_project_config",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "class:src-tauri/src/commands/mcp.rs:MCPServer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_add",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_list",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_get",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_remove",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_add_json",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_add_from_claude_desktop",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_serve",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_reset_project_choices",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_read_project_config",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "function:src-tauri/src/commands/mcp.rs:mcp_save_project_config",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/mcp.rs",
+      "target": "class:src-tauri/src/commands/mcp.rs:MCPServer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

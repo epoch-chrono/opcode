@@ -1,0 +1,281 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/CheckpointSettings.tsx",
+      "type": "file",
+      "name": "CheckpointSettings.tsx",
+      "filePath": "src/components/CheckpointSettings.tsx",
+      "summary": "Settings panel for configuring a session's automatic checkpoint behavior — enabling auto-checkpointing, choosing a strategy, and cleaning up old checkpoints.",
+      "tags": ["component", "settings", "checkpoint", "configuration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/ClaudeCodeSession.refactored.tsx",
+      "type": "file",
+      "name": "ClaudeCodeSession.refactored.tsx",
+      "filePath": "src/components/ClaudeCodeSession.refactored.tsx",
+      "summary": "Refactored variant of the main Claude Code session view that composes extracted hooks (useCheckpoints, useClaudeMessages) and sub-components (MessageList, PromptQueue, SessionHeader) instead of one monolithic component.",
+      "tags": ["component", "session", "refactor", "orchestration"],
+      "complexity": "complex",
+      "languageNotes": "Coexists with the older ClaudeCodeSession.tsx as a decomposition experiment — logic is delegated to dedicated hooks and presentational sub-components rather than kept inline."
+    },
+    {
+      "id": "file:src/components/ClaudeCodeSession.tsx",
+      "type": "file",
+      "name": "ClaudeCodeSession.tsx",
+      "filePath": "src/components/ClaudeCodeSession.tsx",
+      "summary": "Primary Claude Code session UI: handles prompt submission, live Tauri event streaming, checkpoint auto-save, session forking, and virtualized rendering of a potentially very long message list.",
+      "tags": ["component", "session", "streaming", "core"],
+      "complexity": "complex",
+      "languageNotes": "Largest component in the batch (1762 lines); uses @tanstack/react-virtual for message list virtualization and Tauri's listen() for streaming JSONL events."
+    },
+    {
+      "id": "file:src/components/ClaudeVersionSelector.tsx",
+      "type": "file",
+      "name": "ClaudeVersionSelector.tsx",
+      "filePath": "src/components/ClaudeVersionSelector.tsx",
+      "summary": "UI for listing detected/installed Claude Code binary versions and selecting or adding one via the ClaudeBinaryDialog.",
+      "tags": ["component", "settings", "version-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/HooksEditor.tsx",
+      "type": "file",
+      "name": "HooksEditor.tsx",
+      "filePath": "src/components/HooksEditor.tsx",
+      "summary": "Editor UI for configuring Claude Code lifecycle hooks (PreToolUse, PostToolUse, Notification, Stop, SubagentStop) at user, project and local scope, delegating merge and validation logic to HooksManager.",
+      "tags": ["component", "hooks", "editor", "configuration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/MCPAddServer.tsx",
+      "type": "file",
+      "name": "MCPAddServer.tsx",
+      "filePath": "src/components/MCPAddServer.tsx",
+      "summary": "Form UI for registering a new MCP server (stdio or SSE transport) with the Claude Code configuration.",
+      "tags": ["component", "mcp", "form", "configuration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/ProjectSettings.tsx",
+      "type": "file",
+      "name": "ProjectSettings.tsx",
+      "filePath": "src/components/ProjectSettings.tsx",
+      "summary": "Per-project settings panel that tabs between the hooks editor and the slash-commands manager for a given project.",
+      "tags": ["component", "settings", "project", "tabs"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ProxySettings.tsx",
+      "type": "file",
+      "name": "ProxySettings.tsx",
+      "filePath": "src/components/ProxySettings.tsx",
+      "summary": "Settings form for configuring the HTTP/HTTPS proxy used by the Claude Code process.",
+      "tags": ["component", "settings", "network", "proxy"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/CheckpointSettings.tsx:CheckpointSettings",
+      "type": "function",
+      "name": "CheckpointSettings",
+      "filePath": "src/components/CheckpointSettings.tsx",
+      "lineRange": [38, 302],
+      "summary": "React component that loads and saves auto-checkpoint settings via the api client and triggers cleanup of old checkpoints.",
+      "tags": ["component", "settings", "checkpoint"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ClaudeCodeSession.refactored.tsx:ClaudeCodeSession",
+      "type": "function",
+      "name": "ClaudeCodeSession",
+      "filePath": "src/components/ClaudeCodeSession.refactored.tsx",
+      "lineRange": [34, 420],
+      "summary": "Refactored session component that wires the useCheckpoints and useClaudeMessages hooks together with presentational sub-components to render a Claude Code conversation.",
+      "tags": ["component", "session", "orchestration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ClaudeCodeSession.tsx:ClaudeCodeSession",
+      "type": "function",
+      "name": "ClaudeCodeSession",
+      "filePath": "src/components/ClaudeCodeSession.tsx",
+      "lineRange": [102, 1762],
+      "summary": "Core session component managing prompt submission, streaming Tauri event listeners, checkpoint auto-save/fork, session persistence, and virtualized message rendering.",
+      "tags": ["component", "session", "streaming", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ClaudeVersionSelector.tsx:ClaudeVersionSelector",
+      "type": "function",
+      "name": "ClaudeVersionSelector",
+      "filePath": "src/components/ClaudeVersionSelector.tsx",
+      "lineRange": [52, 379],
+      "summary": "Component that lists available Claude binaries and lets the user select or add one.",
+      "tags": ["component", "version-management"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/HooksEditor.tsx:HooksEditor",
+      "type": "function",
+      "name": "HooksEditor",
+      "filePath": "src/components/HooksEditor.tsx",
+      "lineRange": [111, 930],
+      "summary": "Component implementing the hooks configuration editor UI, delegating configuration merge and validation to HooksManager.",
+      "tags": ["component", "hooks", "editor"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/MCPAddServer.tsx:MCPAddServer",
+      "type": "function",
+      "name": "MCPAddServer",
+      "filePath": "src/components/MCPAddServer.tsx",
+      "lineRange": [33, 465],
+      "summary": "Form component for registering a new MCP server with the Claude Code configuration.",
+      "tags": ["component", "mcp", "form"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ProjectSettings.tsx:ProjectSettings",
+      "type": "function",
+      "name": "ProjectSettings",
+      "filePath": "src/components/ProjectSettings.tsx",
+      "lineRange": [31, 218],
+      "summary": "Component rendering the project-scoped settings tabs for hooks and slash commands.",
+      "tags": ["component", "settings", "tabs"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ProxySettings.tsx:ProxySettings",
+      "type": "function",
+      "name": "ProxySettings",
+      "filePath": "src/components/ProxySettings.tsx",
+      "lineRange": [20, 168],
+      "summary": "Component rendering the proxy configuration form.",
+      "tags": ["component", "settings", "proxy"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/components/ui/select.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/components/ui/switch.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/CheckpointSettings.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/ErrorBoundary.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/FloatingPromptInput.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/SlashCommandsManager.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/TimelineNavigator.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/WebviewPreview.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/claude-code-session/MessageList.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/claude-code-session/PromptQueue.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/claude-code-session/SessionHeader.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/claude-code-session/useCheckpoints.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/claude-code-session/useClaudeMessages.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/ui/dialog.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/components/ui/split-pane.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/AgentExecution.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/CheckpointSettings.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ErrorBoundary.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/FloatingPromptInput.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/SlashCommandsManager.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/StreamMessage.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/TimelineNavigator.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/WebviewPreview.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ui/dialog.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ui/popover.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ui/split-pane.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/components/ui/tooltip-modern.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/hooks/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "file:src/services/sessionPersistence.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "file:src/components/ui/badge.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "file:src/components/ui/select.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/badge.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/dialog.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/select.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/tabs.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/textarea.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/components/ui/tooltip.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/lib/hooksManager.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "file:src/types/hooks.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/components/ui/select.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/components/ui/tabs.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/hooks/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/components/HooksEditor.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/components/SlashCommandsManager.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/components/ui/tabs.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/components/ui/toast.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ProxySettings.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProxySettings.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ProxySettings.tsx", "target": "file:src/components/ui/switch.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "function:src/components/CheckpointSettings.tsx:CheckpointSettings", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/CheckpointSettings.tsx", "target": "function:src/components/CheckpointSettings.tsx:CheckpointSettings", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "function:src/components/ClaudeCodeSession.refactored.tsx:ClaudeCodeSession", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ClaudeCodeSession.refactored.tsx", "target": "function:src/components/ClaudeCodeSession.refactored.tsx:ClaudeCodeSession", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "function:src/components/ClaudeCodeSession.tsx:ClaudeCodeSession", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ClaudeCodeSession.tsx", "target": "function:src/components/ClaudeCodeSession.tsx:ClaudeCodeSession", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "function:src/components/ClaudeVersionSelector.tsx:ClaudeVersionSelector", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ClaudeVersionSelector.tsx", "target": "function:src/components/ClaudeVersionSelector.tsx:ClaudeVersionSelector", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/HooksEditor.tsx", "target": "function:src/components/HooksEditor.tsx:HooksEditor", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/HooksEditor.tsx", "target": "function:src/components/HooksEditor.tsx:HooksEditor", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "function:src/components/MCPAddServer.tsx:MCPAddServer", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/MCPAddServer.tsx", "target": "function:src/components/MCPAddServer.tsx:MCPAddServer", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "function:src/components/ProjectSettings.tsx:ProjectSettings", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ProjectSettings.tsx", "target": "function:src/components/ProjectSettings.tsx:ProjectSettings", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ProxySettings.tsx", "target": "function:src/components/ProxySettings.tsx:ProxySettings", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ProxySettings.tsx", "target": "function:src/components/ProxySettings.tsx:ProxySettings", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/ClaudeCodeSession.tsx:ClaudeCodeSession", "target": "class:src/services/sessionPersistence.ts:SessionPersistenceService", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/components/ClaudeCodeSession.refactored.tsx:ClaudeCodeSession", "target": "function:src/components/claude-code-session/useCheckpoints.ts:useCheckpoints", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "function:src/components/ClaudeCodeSession.refactored.tsx:ClaudeCodeSession", "target": "function:src/components/claude-code-session/useClaudeMessages.ts:useClaudeMessages", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "function:src/components/HooksEditor.tsx:HooksEditor", "target": "class:src/lib/hooksManager.ts:HooksManager", "type": "calls", "direction": "forward", "weight": 0.8 }
+  ]
+}

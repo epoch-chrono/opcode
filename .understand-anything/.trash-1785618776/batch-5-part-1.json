@@ -1,0 +1,1032 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/AgentRunsList.tsx",
+      "type": "file",
+      "name": "AgentRunsList.tsx",
+      "filePath": "src/components/AgentRunsList.tsx",
+      "summary": "Paginated list view of agent execution runs, rendering per-run status, duration, and token usage with click-through to open the run as a tab.",
+      "tags": [
+        "component",
+        "pagination",
+        "agent-runs",
+        "list-view"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Agents.tsx",
+      "type": "file",
+      "name": "Agents.tsx",
+      "filePath": "src/components/Agents.tsx",
+      "summary": "Top-level agents dashboard that lists saved CC agents and currently running agents, and orchestrates create/edit/delete/import/export flows and the GitHub agent browser.",
+      "tags": [
+        "component",
+        "agent-management",
+        "tab-state",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/AnalyticsConsent.tsx",
+      "type": "file",
+      "name": "AnalyticsConsent.tsx",
+      "filePath": "src/components/AnalyticsConsent.tsx",
+      "summary": "Modal dialog and bottom-banner variants for collecting the user's analytics opt-in/opt-out decision, backed by the analytics consent manager.",
+      "tags": [
+        "component",
+        "consent",
+        "analytics",
+        "privacy",
+        "dialog"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/CCAgents.tsx",
+      "type": "file",
+      "name": "CCAgents.tsx",
+      "filePath": "src/components/CCAgents.tsx",
+      "summary": "Main CC Agents management screen: lists agents with pagination, and switches between list/create/edit/execute views while handling delete, import, and export of agent definitions.",
+      "tags": [
+        "component",
+        "agent-management",
+        "crud",
+        "pagination",
+        "view-router"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses a local `view` state machine (list/create/edit/execute) to swap between child components instead of routing."
+    },
+    {
+      "id": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "type": "file",
+      "name": "ClaudeMemoriesDropdown.tsx",
+      "filePath": "src/components/ClaudeMemoriesDropdown.tsx",
+      "summary": "Dropdown that discovers and lists CLAUDE.md memory files for a project, showing file size and last-modified time and opening the selected file for editing.",
+      "tags": [
+        "component",
+        "dropdown",
+        "claude-md",
+        "file-list"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/CreateAgent.tsx",
+      "type": "file",
+      "name": "CreateAgent.tsx",
+      "filePath": "src/components/CreateAgent.tsx",
+      "summary": "Form for creating or editing a CC agent, covering name, icon, model selection, default task, and system prompt, with validation and save/update handling via the API.",
+      "tags": [
+        "component",
+        "form",
+        "agent-editor",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/ExecutionControlBar.tsx",
+      "type": "file",
+      "name": "ExecutionControlBar.tsx",
+      "filePath": "src/components/ExecutionControlBar.tsx",
+      "summary": "Floating control bar shown during an active agent execution, displaying elapsed time and token usage with a stop button.",
+      "tags": [
+        "component",
+        "execution",
+        "toolbar",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/GitHubAgentBrowser.tsx",
+      "type": "file",
+      "name": "GitHubAgentBrowser.tsx",
+      "filePath": "src/components/GitHubAgentBrowser.tsx",
+      "summary": "Dialog for browsing, searching, previewing, and importing community CC agents published on GitHub, tracking which ones are already imported locally.",
+      "tags": [
+        "component",
+        "github",
+        "import",
+        "agent-browser",
+        "dialog"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/IconPicker.tsx",
+      "type": "file",
+      "name": "IconPicker.tsx",
+      "filePath": "src/components/IconPicker.tsx",
+      "summary": "Searchable, categorized icon picker dialog used by the agent editor, plus the shared AVAILABLE_ICONS list and ICON_MAP lookup consumed by other agent components.",
+      "tags": [
+        "component",
+        "icon-picker",
+        "dialog",
+        "search",
+        "constants"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Exports both the picker component and the underlying icon constants/map, making this file a de facto icon registry for the agents feature."
+    },
+    {
+      "id": "file:src/components/PreviewPromptDialog.tsx",
+      "type": "file",
+      "name": "PreviewPromptDialog.tsx",
+      "filePath": "src/components/PreviewPromptDialog.tsx",
+      "summary": "Confirmation dialog warning the user before opening an external preview URL, flagging trusted vs. untrusted domains.",
+      "tags": [
+        "component",
+        "dialog",
+        "confirmation",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/AgentRunsList.tsx:AgentRunsList",
+      "type": "function",
+      "name": "AgentRunsList",
+      "filePath": "src/components/AgentRunsList.tsx",
+      "lineRange": [
+        39,
+        201
+      ],
+      "summary": "React component rendering a paginated table of agent runs with status icons, formatted duration/token counts, and a click handler that opens the run in a new tab.",
+      "tags": [
+        "component",
+        "pagination",
+        "agent-runs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/Agents.tsx:Agents",
+      "type": "function",
+      "name": "Agents",
+      "filePath": "src/components/Agents.tsx",
+      "lineRange": [
+        22,
+        476
+      ],
+      "summary": "Top-level component that loads agents and running agents, polls for running-agent updates, and renders create/edit/delete/import/export/GitHub-browse flows.",
+      "tags": [
+        "component",
+        "agent-management",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/AnalyticsConsent.tsx:AnalyticsConsent",
+      "type": "function",
+      "name": "AnalyticsConsent",
+      "filePath": "src/components/AnalyticsConsent.tsx",
+      "lineRange": [
+        16,
+        144
+      ],
+      "summary": "Modal dialog variant that checks existing analytics consent state on mount and lets the user accept or decline analytics collection.",
+      "tags": [
+        "component",
+        "consent",
+        "analytics",
+        "dialog"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/AnalyticsConsent.tsx:AnalyticsConsentBanner",
+      "type": "function",
+      "name": "AnalyticsConsentBanner",
+      "filePath": "src/components/AnalyticsConsent.tsx",
+      "lineRange": [
+        150,
+        235
+      ],
+      "summary": "Bottom-of-screen banner variant of the analytics consent prompt, shown with a delay if consent has not yet been recorded.",
+      "tags": [
+        "component",
+        "consent",
+        "analytics",
+        "banner"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/CCAgents.tsx:CCAgents",
+      "type": "function",
+      "name": "CCAgents",
+      "filePath": "src/components/CCAgents.tsx",
+      "lineRange": [
+        66,
+        582
+      ],
+      "summary": "Main agents management component: loads agents and runs, paginates the agent list, and switches between list/create/edit/execute views while handling delete/import/export.",
+      "tags": [
+        "component",
+        "agent-management",
+        "crud",
+        "pagination"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ClaudeMemoriesDropdown.tsx:ClaudeMemoriesDropdown",
+      "type": "function",
+      "name": "ClaudeMemoriesDropdown",
+      "filePath": "src/components/ClaudeMemoriesDropdown.tsx",
+      "lineRange": [
+        34,
+        158
+      ],
+      "summary": "Dropdown component that loads CLAUDE.md files for a project path, formats their size and modified time, and dispatches an edit callback on selection.",
+      "tags": [
+        "component",
+        "dropdown",
+        "claude-md"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/CreateAgent.tsx:CreateAgent",
+      "type": "function",
+      "name": "CreateAgent",
+      "filePath": "src/components/CreateAgent.tsx",
+      "lineRange": [
+        41,
+        357
+      ],
+      "summary": "Agent create/edit form component managing name, icon, model, default task, and system prompt fields, with validation and save/update via the API.",
+      "tags": [
+        "component",
+        "form",
+        "agent-editor",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ExecutionControlBar.tsx:ExecutionControlBar",
+      "type": "function",
+      "name": "ExecutionControlBar",
+      "filePath": "src/components/ExecutionControlBar.tsx",
+      "lineRange": [
+        19,
+        102
+      ],
+      "summary": "Renders elapsed-time and token-usage indicators plus a stop button for an in-progress agent execution.",
+      "tags": [
+        "component",
+        "execution",
+        "toolbar"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/GitHubAgentBrowser.tsx:GitHubAgentBrowser",
+      "type": "function",
+      "name": "GitHubAgentBrowser",
+      "filePath": "src/components/GitHubAgentBrowser.tsx",
+      "lineRange": [
+        36,
+        390
+      ],
+      "summary": "Dialog component that fetches the community GitHub agent catalog, supports search/preview, and imports selected agents while tracking which are already installed.",
+      "tags": [
+        "component",
+        "github",
+        "import",
+        "agent-browser"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/IconPicker.tsx:IconPicker",
+      "type": "function",
+      "name": "IconPicker",
+      "filePath": "src/components/IconPicker.tsx",
+      "lineRange": [
+        328,
+        453
+      ],
+      "summary": "Dialog component presenting categorized, searchable icons for selection, used when customizing an agent's icon.",
+      "tags": [
+        "component",
+        "icon-picker",
+        "dialog",
+        "search"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/PreviewPromptDialog.tsx:PreviewPromptDialog",
+      "type": "function",
+      "name": "PreviewPromptDialog",
+      "filePath": "src/components/PreviewPromptDialog.tsx",
+      "lineRange": [
+        44,
+        113
+      ],
+      "summary": "Confirmation dialog that highlights the domain of an external preview URL and asks the user to confirm or cancel before navigating to it.",
+      "tags": [
+        "component",
+        "dialog",
+        "confirmation",
+        "security"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/components/CCAgents.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/components/ui/pagination.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/hooks/useTabState.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/lib/date-utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/CreateAgent.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/GitHubAgentBrowser.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/ui/dropdown-menu.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/ui/tabs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/components/ui/toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/hooks/useTabState.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "file:src/components/ui/dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "file:src/lib/analytics/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/AgentExecution.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/AgentRunsList.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/CreateAgent.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/GitHubAgentBrowser.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/IconPicker.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/ui/dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/ui/dropdown-menu.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/components/ui/toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "target": "file:src/lib/date-utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/components/CCAgents.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/components/IconPicker.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/components/ui/label.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/components/ui/toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ExecutionControlBar.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ExecutionControlBar.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/components/CCAgents.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/components/IconPicker.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/components/ui/badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/components/ui/dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/IconPicker.tsx",
+      "target": "file:src/components/ui/dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/IconPicker.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/IconPicker.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PreviewPromptDialog.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/PreviewPromptDialog.tsx",
+      "target": "file:src/components/ui/dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "function:src/components/AgentRunsList.tsx:AgentRunsList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/AgentRunsList.tsx",
+      "target": "function:src/components/AgentRunsList.tsx:AgentRunsList",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "function:src/components/Agents.tsx:Agents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/Agents.tsx",
+      "target": "function:src/components/Agents.tsx:Agents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "function:src/components/AnalyticsConsent.tsx:AnalyticsConsent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "function:src/components/AnalyticsConsent.tsx:AnalyticsConsent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "function:src/components/AnalyticsConsent.tsx:AnalyticsConsentBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/AnalyticsConsent.tsx",
+      "target": "function:src/components/AnalyticsConsent.tsx:AnalyticsConsentBanner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "function:src/components/CCAgents.tsx:CCAgents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/CCAgents.tsx",
+      "target": "function:src/components/CCAgents.tsx:CCAgents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "target": "function:src/components/ClaudeMemoriesDropdown.tsx:ClaudeMemoriesDropdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "target": "function:src/components/ClaudeMemoriesDropdown.tsx:ClaudeMemoriesDropdown",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "function:src/components/CreateAgent.tsx:CreateAgent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/CreateAgent.tsx",
+      "target": "function:src/components/CreateAgent.tsx:CreateAgent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ExecutionControlBar.tsx",
+      "target": "function:src/components/ExecutionControlBar.tsx:ExecutionControlBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ExecutionControlBar.tsx",
+      "target": "function:src/components/ExecutionControlBar.tsx:ExecutionControlBar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "function:src/components/GitHubAgentBrowser.tsx:GitHubAgentBrowser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/GitHubAgentBrowser.tsx",
+      "target": "function:src/components/GitHubAgentBrowser.tsx:GitHubAgentBrowser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/IconPicker.tsx",
+      "target": "function:src/components/IconPicker.tsx:IconPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/IconPicker.tsx",
+      "target": "function:src/components/IconPicker.tsx:IconPicker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/PreviewPromptDialog.tsx",
+      "target": "function:src/components/PreviewPromptDialog.tsx:PreviewPromptDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/PreviewPromptDialog.tsx",
+      "target": "function:src/components/PreviewPromptDialog.tsx:PreviewPromptDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/Agents.tsx:Agents",
+      "target": "function:src/components/CreateAgent.tsx:CreateAgent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/Agents.tsx:Agents",
+      "target": "function:src/components/GitHubAgentBrowser.tsx:GitHubAgentBrowser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/CCAgents.tsx:CCAgents",
+      "target": "function:src/components/AgentRunsList.tsx:AgentRunsList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/CCAgents.tsx:CCAgents",
+      "target": "function:src/components/CreateAgent.tsx:CreateAgent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/CCAgents.tsx:CCAgents",
+      "target": "function:src/components/GitHubAgentBrowser.tsx:GitHubAgentBrowser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/CCAgents.tsx:CCAgents",
+      "target": "function:src/components/IconPicker.tsx:IconPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/CCAgents.tsx:CCAgents",
+      "target": "function:src/components/AgentExecution.tsx:AgentExecution",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/CreateAgent.tsx:CreateAgent",
+      "target": "function:src/components/IconPicker.tsx:IconPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/AgentRunsList.tsx:AgentRunsList",
+      "target": "function:src/lib/date-utils.ts:formatISOTimestamp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/ClaudeMemoriesDropdown.tsx:ClaudeMemoriesDropdown",
+      "target": "function:src/lib/date-utils.ts:formatUnixTimestamp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/AgentRunsList.tsx:AgentRunsList",
+      "target": "function:src/hooks/useTabState.ts:useTabState",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/Agents.tsx:Agents",
+      "target": "function:src/hooks/useTabState.ts:useTabState",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

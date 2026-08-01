@@ -1,0 +1,295 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/build-linux.yml",
+      "type": "pipeline",
+      "name": "build-linux.yml",
+      "filePath": ".github/workflows/build-linux.yml",
+      "summary": "Reusable GitHub Actions workflow that builds the Tauri app for Linux x86_64 by installing the GTK/WebKit system dependencies, compiling with Cargo and Bun, and uploading the .deb/.AppImage bundle plus checksums as a build artifact.",
+      "tags": ["ci-cd", "build-system", "tauri", "linux", "reusable-workflow"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/build-macos.yml",
+      "type": "pipeline",
+      "name": "build-macos.yml",
+      "filePath": ".github/workflows/build-macos.yml",
+      "summary": "Reusable GitHub Actions workflow that builds, code-signs, and notarizes a universal (Intel + Apple Silicon) macOS Tauri app into a DMG; deliberately not triggered on push because it requires Apple signing secrets this fork does not provision.",
+      "tags": ["ci-cd", "build-system", "macos", "code-signing", "reusable-workflow"],
+      "complexity": "complex",
+      "languageNotes": "Uses a matrix-then-merge pattern: a per-architecture matrix job builds each target, then a separate `universal` job downloads both artifacts and combines them with `lipo` before signing and submitting to `xcrun notarytool`."
+    },
+    {
+      "id": "pipeline:.github/workflows/build-test.yml",
+      "type": "pipeline",
+      "name": "build-test.yml",
+      "filePath": ".github/workflows/build-test.yml",
+      "summary": "Cross-platform CI build-verification workflow that compiles the Tauri app unsigned on Linux, Linux ARM64, Windows, and macOS runners on every push/PR, then posts a pass/fail summary comment on the pull request.",
+      "tags": ["ci-cd", "build-system", "cross-platform", "test"],
+      "complexity": "moderate",
+      "languageNotes": "Comments document two prior bugs fixed in this matrix: the ARM64 runner label must be `ubuntu-24.04-arm` (not `-arm64`), and Linux system deps must key on `runner.os` rather than a hardcoded `ubuntu-latest` check so the ARM leg still installs the Tauri GTK/WebKit stack."
+    },
+    {
+      "id": "pipeline:.github/workflows/claude-code-review.yml",
+      "type": "pipeline",
+      "name": "claude-code-review.yml",
+      "filePath": ".github/workflows/claude-code-review.yml",
+      "summary": "Disabled stub workflow standing in for an automated Claude Code PR review; it only prints a notice on manual dispatch because this fork does not provision an Anthropic API key, with the original review job definition preserved in comments for future restoration.",
+      "tags": ["ci-cd", "disabled", "code-review", "chatops"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/claude.yml",
+      "type": "pipeline",
+      "name": "claude.yml",
+      "filePath": ".github/workflows/claude.yml",
+      "summary": "GitHub Actions workflow that invokes the Claude Code action whenever a PR/issue comment, review, or issue body mentions '@claude', granting it read access to repository content and CI results to act on the request.",
+      "tags": ["ci-cd", "automation", "chatops", "claude-code-action"],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/pr-check.yml",
+      "type": "pipeline",
+      "name": "pr-check.yml",
+      "filePath": ".github/workflows/pr-check.yml",
+      "summary": "Pull request gate that installs the Tauri native toolchain and runs `bun run check` (TypeScript typecheck plus `cargo check`) on every PR, cancelling superseded runs via a concurrency group.",
+      "tags": ["ci-cd", "pull-request", "type-check", "build-system"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/quality-gates.yml",
+      "type": "pipeline",
+      "name": "quality-gates.yml",
+      "filePath": ".github/workflows/quality-gates.yml",
+      "summary": "Advisory-only quality workflow running clippy/rustfmt/cargo test, gitleaks, Semgrep SAST, a full OSV dependency report, and Trivy config/vuln scanning on every PR; every job uses continue-on-error so it never blocks merges, acting as a redundant mirror of the blocking security.yml gate.",
+      "tags": ["ci-cd", "security", "linting", "advisory", "defense-in-depth"],
+      "complexity": "moderate",
+      "languageNotes": "The dependencies job deliberately points osv-scanner at an empty config instead of osv-scanner.toml, so any advisory the blocking gate accepts as an exception still shows up here in full — an exception can never quietly become invisible."
+    },
+    {
+      "id": "pipeline:.github/workflows/release.yml",
+      "type": "pipeline",
+      "name": "release.yml",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Release workflow triggered by version tags or manual dispatch that calls the reusable build-linux and build-macos workflows, then assembles signed binaries, source archives, and checksums into a draft GitHub release.",
+      "tags": ["ci-cd", "release", "deployment", "packaging"],
+      "complexity": "moderate",
+      "languageNotes": "Passes values into `run:` steps exclusively through `env:` rather than `${{ }}` interpolation, avoiding injection of untrusted expression text directly into the shell script before it runs."
+    },
+    {
+      "id": "pipeline:.github/workflows/security.yml",
+      "type": "pipeline",
+      "name": "security.yml",
+      "filePath": ".github/workflows/security.yml",
+      "summary": "Blocking security gate running on every PR and push to main: Semgrep SAST, gitleaks secret scanning, and OSV dependency scanning across both the Cargo and npm/bun lockfiles, each job failing the build on findings.",
+      "tags": ["ci-cd", "security", "secret-scanning", "dependency-scanning", "blocking-gate"],
+      "complexity": "moderate",
+      "languageNotes": "Explicitly sets `set -o pipefail` before piping scanner output through `tee`, since GitHub Actions' bash does not enable pipefail by default and a piped exit status would otherwise report `tee`'s success regardless of the scanner's result."
+    },
+    {
+      "id": "step:.github/workflows/build-linux.yml:build",
+      "type": "resource",
+      "name": "build",
+      "lineRange": [13, 64],
+      "summary": "Job that installs the Tauri Linux system dependencies, builds the app with `bun run tauri build --target x86_64-unknown-linux-gnu`, and uploads the .deb/.AppImage bundle with checksums.",
+      "tags": ["build", "linux", "tauri"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/build-macos.yml:build",
+      "type": "resource",
+      "name": "build",
+      "lineRange": [44, 110],
+      "summary": "Matrix job (macos-13 Intel / macos-14 Apple Silicon) that imports the Apple signing certificate into a temporary keychain and builds the native Tauri app per architecture.",
+      "tags": ["build", "macos", "code-signing", "matrix"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/build-macos.yml:universal",
+      "type": "resource",
+      "name": "universal",
+      "lineRange": [112, 303],
+      "summary": "Job that downloads both per-architecture app bundles, merges them into a universal binary with `lipo`, code-signs and notarizes the DMG via `xcrun notarytool`, and uploads the final signed artifact.",
+      "tags": ["packaging", "macos", "notarization", "code-signing"],
+      "complexity": "complex"
+    },
+    {
+      "id": "step:.github/workflows/build-test.yml:build-test",
+      "type": "resource",
+      "name": "build-test",
+      "lineRange": [24, 130],
+      "summary": "Matrix job that builds the Tauri app unsigned (empty TAURI_SIGNING_PRIVATE_KEY) across Linux, Linux ARM64, Windows, and macOS to verify the build stays green on every platform.",
+      "tags": ["build", "cross-platform", "matrix", "test"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/build-test.yml:build-test-summary",
+      "type": "resource",
+      "name": "build-test-summary",
+      "lineRange": [133, 189],
+      "summary": "Summary job that aggregates the matrix build result, fails the workflow if any platform failed or was cancelled, and posts a status table comment on the pull request via github-script.",
+      "tags": ["ci-summary", "pull-request", "github-script"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/claude-code-review.yml:disabled",
+      "type": "resource",
+      "name": "disabled",
+      "lineRange": [25, 28],
+      "summary": "Stub job that only echoes a notice explaining the workflow is disabled, keeping the YAML file valid so GitHub does not flag it as an unparsable workflow.",
+      "tags": ["disabled", "stub"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/claude.yml:claude",
+      "type": "resource",
+      "name": "claude",
+      "lineRange": [18, 53],
+      "summary": "Conditional job that runs only when a comment/issue/review body contains '@claude', checking out the repo and invoking `anthropics/claude-code-action` with read access to CI results.",
+      "tags": ["chatops", "automation", "claude-code-action"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/pr-check.yml:check",
+      "type": "resource",
+      "name": "check",
+      "lineRange": [16, 67],
+      "summary": "Single job that installs the Tauri Linux toolchain, Bun, and Rust, then runs `bun run check` to type-check the frontend and `cargo check` the Rust backend.",
+      "tags": ["type-check", "build-system", "pull-request"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/quality-gates.yml:lint-test",
+      "type": "resource",
+      "name": "lint-test",
+      "lineRange": [16, 48],
+      "summary": "Advisory job running `cargo fmt --check`, `cargo clippy`, and `cargo test` against the Rust backend, with every step individually marked continue-on-error.",
+      "tags": ["linting", "rust", "test", "advisory"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/quality-gates.yml:secret-scan",
+      "type": "resource",
+      "name": "secret-scan",
+      "lineRange": [50, 70],
+      "summary": "Advisory gitleaks secret scan run via the `zricethezav/gitleaks` Docker image, uploading a redacted JSON report but never failing the build.",
+      "tags": ["secret-scanning", "advisory", "gitleaks"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/quality-gates.yml:sast",
+      "type": "resource",
+      "name": "sast",
+      "lineRange": [72, 82],
+      "summary": "Advisory Semgrep SAST job scanning with the `p/secrets` and `p/security-audit` rulesets inside the `semgrep/semgrep` container.",
+      "tags": ["sast", "advisory", "semgrep"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/quality-gates.yml:dependencies",
+      "type": "resource",
+      "name": "dependencies",
+      "lineRange": [87, 110],
+      "summary": "Advisory OSV dependency scan that deliberately bypasses osv-scanner.toml so accepted advisory exceptions still surface in the full report written to the job summary.",
+      "tags": ["dependency-scanning", "advisory", "osv"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/quality-gates.yml:trivy",
+      "type": "resource",
+      "name": "trivy",
+      "lineRange": [114, 124],
+      "summary": "Advisory Trivy scan covering both vulnerable dependencies and misconfiguration (Dockerfiles, CI, IaC) as a second-opinion complement to the OSV job.",
+      "tags": ["dependency-scanning", "config-scanning", "advisory", "trivy"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release.yml:build-linux",
+      "type": "resource",
+      "name": "build-linux",
+      "lineRange": [21, 23],
+      "summary": "Job that calls the reusable build-linux.yml workflow via `workflow_call` with inherited secrets to produce the Linux release artifact.",
+      "tags": ["reusable-workflow", "linux", "release"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release.yml:build-macos",
+      "type": "resource",
+      "name": "build-macos",
+      "lineRange": [25, 27],
+      "summary": "Job that calls the reusable build-macos.yml workflow via `workflow_call` with inherited secrets to produce the signed macOS release artifact.",
+      "tags": ["reusable-workflow", "macos", "release"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release.yml:create-release",
+      "type": "resource",
+      "name": "create-release",
+      "lineRange": [31, 129],
+      "summary": "Job that downloads all build artifacts, assembles release assets and source archives with checksums, and publishes a draft GitHub release via `softprops/action-gh-release`.",
+      "tags": ["release", "packaging", "github-release"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/security.yml:sast-semgrep",
+      "type": "resource",
+      "name": "sast-semgrep",
+      "lineRange": [14, 57],
+      "summary": "Blocking Semgrep SAST job scanning with `p/default` and `p/secrets` rulesets, writing JSON results and a findings summary uploaded as a build artifact.",
+      "tags": ["sast", "semgrep", "blocking-gate"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/security.yml:gitleaks",
+      "type": "resource",
+      "name": "gitleaks",
+      "lineRange": [59, 89],
+      "summary": "Blocking gitleaks secret-scan job that fails the build on any detected secret, using `set -o pipefail` so a scanner failure is not masked by `tee`.",
+      "tags": ["secret-scanning", "gitleaks", "blocking-gate"],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/security.yml:dependencies",
+      "type": "resource",
+      "name": "dependencies",
+      "lineRange": [95, 126],
+      "summary": "Blocking OSV dependency scan covering both the Cargo and npm/bun lockfiles via osv-scanner.toml, failing the build on any undocumented advisory.",
+      "tags": ["dependency-scanning", "osv", "blocking-gate"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    { "source": "pipeline:.github/workflows/build-linux.yml", "target": "step:.github/workflows/build-linux.yml:build", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/build-macos.yml", "target": "step:.github/workflows/build-macos.yml:build", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/build-macos.yml", "target": "step:.github/workflows/build-macos.yml:universal", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/build-test.yml", "target": "step:.github/workflows/build-test.yml:build-test", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/build-test.yml", "target": "step:.github/workflows/build-test.yml:build-test-summary", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/claude-code-review.yml", "target": "step:.github/workflows/claude-code-review.yml:disabled", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/claude.yml", "target": "step:.github/workflows/claude.yml:claude", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/pr-check.yml", "target": "step:.github/workflows/pr-check.yml:check", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "step:.github/workflows/quality-gates.yml:lint-test", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "step:.github/workflows/quality-gates.yml:secret-scan", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "step:.github/workflows/quality-gates.yml:sast", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "step:.github/workflows/quality-gates.yml:dependencies", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "step:.github/workflows/quality-gates.yml:trivy", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/release.yml", "target": "step:.github/workflows/release.yml:build-linux", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/release.yml", "target": "step:.github/workflows/release.yml:build-macos", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/release.yml", "target": "step:.github/workflows/release.yml:create-release", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/security.yml", "target": "step:.github/workflows/security.yml:sast-semgrep", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/security.yml", "target": "step:.github/workflows/security.yml:gitleaks", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "pipeline:.github/workflows/security.yml", "target": "step:.github/workflows/security.yml:dependencies", "type": "contains", "direction": "forward", "weight": 1.0 },
+
+    { "source": "step:.github/workflows/release.yml:build-linux", "target": "pipeline:.github/workflows/build-linux.yml", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "step:.github/workflows/release.yml:build-macos", "target": "pipeline:.github/workflows/build-macos.yml", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "pipeline:.github/workflows/release.yml", "target": "pipeline:.github/workflows/build-linux.yml", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "pipeline:.github/workflows/release.yml", "target": "pipeline:.github/workflows/build-macos.yml", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "pipeline:.github/workflows/security.yml", "type": "related", "direction": "forward", "weight": 0.5 },
+    { "source": "pipeline:.github/workflows/claude-code-review.yml", "target": "pipeline:.github/workflows/claude.yml", "type": "related", "direction": "forward", "weight": 0.5 },
+
+    { "source": "pipeline:.github/workflows/security.yml", "target": "config:osv-scanner.toml", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "config:osv-scanner.toml", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "pipeline:.github/workflows/security.yml", "target": "config:.gitleaks.toml", "type": "depends_on", "direction": "forward", "weight": 0.6 },
+    { "source": "pipeline:.github/workflows/quality-gates.yml", "target": "config:.gitleaks.toml", "type": "depends_on", "direction": "forward", "weight": 0.6 }
+  ]
+}

@@ -1,0 +1,1581 @@
+{
+  "nodes": [
+    {
+      "id": "file:src-tauri/src/commands/mod.rs",
+      "type": "file",
+      "name": "mod.rs",
+      "filePath": "src-tauri/src/commands/mod.rs",
+      "summary": "Barrel module that re-exports the agents, claude, mcp, proxy, slash_commands, storage, and usage command sub-modules for registration with the Tauri builder.",
+      "tags": [
+        "barrel",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/commands/proxy.rs",
+      "type": "file",
+      "name": "proxy.rs",
+      "filePath": "src-tauri/src/commands/proxy.rs",
+      "summary": "Tauri commands for reading, persisting, and applying HTTP/HTTPS proxy settings (host, port, credentials, no-proxy list) to the process environment.",
+      "tags": [
+        "api-handler",
+        "configuration",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/proxy.rs:get_proxy_settings",
+      "type": "function",
+      "name": "get_proxy_settings",
+      "filePath": "src-tauri/src/commands/proxy.rs",
+      "lineRange": [
+        30,
+        62
+      ],
+      "summary": "Tauri command reading the persisted proxy configuration from the database.",
+      "tags": [
+        "api-handler",
+        "configuration",
+        "networking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/proxy.rs:save_proxy_settings",
+      "type": "function",
+      "name": "save_proxy_settings",
+      "filePath": "src-tauri/src/commands/proxy.rs",
+      "lineRange": [
+        66,
+        99
+      ],
+      "summary": "Tauri command validating and persisting new proxy configuration to the database.",
+      "tags": [
+        "api-handler",
+        "configuration",
+        "networking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/proxy.rs:apply_proxy_settings",
+      "type": "function",
+      "name": "apply_proxy_settings",
+      "filePath": "src-tauri/src/commands/proxy.rs",
+      "lineRange": [
+        102,
+        162
+      ],
+      "summary": "Applies proxy settings to the current process environment (HTTP_PROXY/HTTPS_PROXY/NO_PROXY) so subsequent Claude CLI invocations honor them.",
+      "tags": [
+        "configuration",
+        "networking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src-tauri/src/commands/slash_commands.rs",
+      "type": "file",
+      "name": "slash_commands.rs",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "summary": "Discovers, parses, and manages custom slash-command Markdown files (with YAML frontmatter) at user and project scope, exposing list/get/save/delete Tauri commands.",
+      "tags": [
+        "api-handler",
+        "slash-commands",
+        "markdown-parsing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:parse_markdown_with_frontmatter",
+      "type": "function",
+      "name": "parse_markdown_with_frontmatter",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        46,
+        82
+      ],
+      "summary": "Splits a slash-command Markdown file into its YAML frontmatter and prompt body.",
+      "tags": [
+        "markdown-parsing",
+        "slash-commands"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:extract_command_info",
+      "type": "function",
+      "name": "extract_command_info",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        85,
+        112
+      ],
+      "summary": "Derives a slash command's namespace and name from its file path relative to the commands directory.",
+      "tags": [
+        "slash-commands",
+        "parsing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:load_command_from_file",
+      "type": "function",
+      "name": "load_command_from_file",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        115,
+        166
+      ],
+      "summary": "Reads and parses a single slash-command file into a SlashCommand struct, tagged with its scope (user/project).",
+      "tags": [
+        "slash-commands",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:find_markdown_files",
+      "type": "function",
+      "name": "find_markdown_files",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        169,
+        197
+      ],
+      "summary": "Recursively collects all `.md` files under a commands directory.",
+      "tags": [
+        "filesystem",
+        "recursion"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:create_default_commands",
+      "type": "function",
+      "name": "create_default_commands",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        200,
+        245
+      ],
+      "summary": "Builds the set of built-in default slash commands shipped with the app.",
+      "tags": [
+        "slash-commands",
+        "bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:slash_commands_list",
+      "type": "function",
+      "name": "slash_commands_list",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        249,
+        310
+      ],
+      "summary": "Tauri command listing all available slash commands (built-in, user, and project scoped) for a project.",
+      "tags": [
+        "api-handler",
+        "slash-commands"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:slash_command_get",
+      "type": "function",
+      "name": "slash_command_get",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        314,
+        331
+      ],
+      "summary": "Tauri command fetching a single slash command definition by ID.",
+      "tags": [
+        "api-handler",
+        "slash-commands"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:slash_command_save",
+      "type": "function",
+      "name": "slash_command_save",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        335,
+        413
+      ],
+      "summary": "Tauri command that writes a new or updated slash command Markdown file with frontmatter to disk.",
+      "tags": [
+        "api-handler",
+        "slash-commands",
+        "filesystem"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:slash_command_delete",
+      "type": "function",
+      "name": "slash_command_delete",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        417,
+        450
+      ],
+      "summary": "Tauri command deleting a slash command's Markdown file from disk.",
+      "tags": [
+        "api-handler",
+        "slash-commands",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/slash_commands.rs:remove_empty_dirs",
+      "type": "function",
+      "name": "remove_empty_dirs",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        453,
+        471
+      ],
+      "summary": "Recursively removes empty directories left behind after deleting slash command files.",
+      "tags": [
+        "filesystem",
+        "cleanup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src-tauri/src/commands/slash_commands.rs:SlashCommand",
+      "type": "class",
+      "name": "SlashCommand",
+      "filePath": "src-tauri/src/commands/slash_commands.rs",
+      "lineRange": [
+        10,
+        35
+      ],
+      "summary": "Parsed representation of a custom slash command, combining frontmatter metadata with its Markdown prompt body.",
+      "tags": [
+        "slash-commands",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src-tauri/src/commands/storage.rs",
+      "type": "file",
+      "name": "storage.rs",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "summary": "Tauri commands exposing raw SQLite database inspection and editing (list tables, paginated read, row update/insert/delete, arbitrary SQL execution, full reset) for the app's local storage.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database",
+        "storage"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:storage_list_tables",
+      "type": "function",
+      "name": "storage_list_tables",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        51,
+        105
+      ],
+      "summary": "Tauri command listing all tables in the app's SQLite database along with row counts.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:storage_read_table",
+      "type": "function",
+      "name": "storage_read_table",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        110,
+        228
+      ],
+      "summary": "Tauri command returning a paginated, optionally filtered view of a database table's rows.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:storage_update_row",
+      "type": "function",
+      "name": "storage_update_row",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        233,
+        287
+      ],
+      "summary": "Tauri command updating specific columns of a row identified by its primary key values.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:storage_delete_row",
+      "type": "function",
+      "name": "storage_delete_row",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        292,
+        331
+      ],
+      "summary": "Tauri command deleting a row identified by its primary key values.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:storage_insert_row",
+      "type": "function",
+      "name": "storage_insert_row",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        336,
+        377
+      ],
+      "summary": "Tauri command inserting a new row into a table from a column/value map.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:storage_execute_sql",
+      "type": "function",
+      "name": "storage_execute_sql",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        381,
+        448
+      ],
+      "summary": "Tauri command executing an arbitrary SQL statement against the app database and returning the result.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:storage_reset_database",
+      "type": "function",
+      "name": "storage_reset_database",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        452,
+        495
+      ],
+      "summary": "Tauri command that wipes and re-initializes the app's SQLite database from scratch.",
+      "tags": [
+        "api-handler",
+        "sqlite",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:is_valid_table_name",
+      "type": "function",
+      "name": "is_valid_table_name",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        498,
+        508
+      ],
+      "summary": "Validates that a table name exists in the database schema, guarding against SQL injection in dynamic table references.",
+      "tags": [
+        "validation",
+        "security",
+        "sqlite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/storage.rs:json_to_sql_value",
+      "type": "function",
+      "name": "json_to_sql_value",
+      "filePath": "src-tauri/src/commands/storage.rs",
+      "lineRange": [
+        511,
+        527
+      ],
+      "summary": "Converts a JSON value into the appropriate SQL parameter type for insert/update statements.",
+      "tags": [
+        "sqlite",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/commands/usage.rs",
+      "type": "file",
+      "name": "usage.rs",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "summary": "Parses Claude Code's local JSONL usage logs to compute token/cost analytics, exposing aggregate, date-range, and per-session usage statistics as Tauri commands.",
+      "tags": [
+        "api-handler",
+        "analytics",
+        "cost-tracking"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:calculate_cost",
+      "type": "function",
+      "name": "calculate_cost",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        104,
+        138
+      ],
+      "summary": "Computes the USD cost of a usage entry from its token counts and the model's pricing table.",
+      "tags": [
+        "cost-tracking",
+        "analytics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:parse_jsonl_file",
+      "type": "function",
+      "name": "parse_jsonl_file",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        140,
+        229
+      ],
+      "summary": "Parses a Claude Code session JSONL log file into UsageEntry records, deduplicating by message hash.",
+      "tags": [
+        "analytics",
+        "parsing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:get_earliest_timestamp",
+      "type": "function",
+      "name": "get_earliest_timestamp",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        231,
+        250
+      ],
+      "summary": "Reads the timestamp of the first entry in a session JSONL file.",
+      "tags": [
+        "analytics",
+        "parsing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:get_all_usage_entries",
+      "type": "function",
+      "name": "get_all_usage_entries",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        252,
+        289
+      ],
+      "summary": "Scans all project session logs under the Claude directory and aggregates every usage entry.",
+      "tags": [
+        "analytics",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:get_usage_stats",
+      "type": "function",
+      "name": "get_usage_stats",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        292,
+        449
+      ],
+      "summary": "Tauri command computing aggregate usage statistics (tokens, cost, by model/project) over the last N days.",
+      "tags": [
+        "api-handler",
+        "analytics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:get_usage_by_date_range",
+      "type": "function",
+      "name": "get_usage_by_date_range",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        452,
+        619
+      ],
+      "summary": "Tauri command computing usage statistics bucketed by day over a custom date range.",
+      "tags": [
+        "api-handler",
+        "analytics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:get_usage_details",
+      "type": "function",
+      "name": "get_usage_details",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        622,
+        643
+      ],
+      "summary": "Tauri command returning detailed usage entries for a specific project and date.",
+      "tags": [
+        "api-handler",
+        "analytics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/usage.rs:get_session_stats",
+      "type": "function",
+      "name": "get_session_stats",
+      "filePath": "src-tauri/src/commands/usage.rs",
+      "lineRange": [
+        646,
+        714
+      ],
+      "summary": "Tauri command returning per-session usage statistics, filtered and ordered by the given parameters.",
+      "tags": [
+        "api-handler",
+        "analytics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src-tauri/src/lib.rs",
+      "type": "file",
+      "name": "lib.rs",
+      "filePath": "src-tauri/src/lib.rs",
+      "summary": "Tauri application entry point that assembles the plugin stack, registers global state (checkpoint, process registry), and wires up all IPC command handlers for the desktop build.",
+      "tags": [
+        "entry-point",
+        "tauri",
+        "bootstrap"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Rust library crate root (`lib.rs`) shared between the desktop binary and any embedding of the Tauri app."
+    },
+    {
+      "id": "file:src-tauri/src/main.rs",
+      "type": "file",
+      "name": "main.rs",
+      "filePath": "src-tauri/src/main.rs",
+      "summary": "Desktop binary entry point: parses CLI flags, decides between native Tauri GUI mode and web-server mode, and launches the corresponding runtime.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/main.rs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "src-tauri/src/main.rs",
+      "lineRange": [
+        54,
+        295
+      ],
+      "summary": "Desktop binary entry point that parses CLI flags and dispatches to either native Tauri GUI startup or opcode-web server mode.",
+      "tags": [
+        "entry-point",
+        "bootstrap"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src-tauri/src/process/mod.rs",
+      "type": "file",
+      "name": "mod.rs",
+      "filePath": "src-tauri/src/process/mod.rs",
+      "summary": "Barrel module re-exporting the process registry submodule used to track spawned Claude/agent child processes.",
+      "tags": [
+        "barrel",
+        "process-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/process/registry.rs",
+      "type": "file",
+      "name": "registry.rs",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "summary": "In-memory registry of running Claude sessions and agent sidecar processes, providing registration, live-output buffering, status lookup, and cross-platform process termination (kill_process/kill_process_by_pid).",
+      "tags": [
+        "process-management",
+        "state-management",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:register_process",
+      "type": "function",
+      "name": "register_process",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        57,
+        82
+      ],
+      "summary": "Registers a newly spawned agent process (with its child handle) in the registry under a run ID.",
+      "tags": [
+        "process-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:register_sidecar_process",
+      "type": "function",
+      "name": "register_sidecar_process",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        85,
+        119
+      ],
+      "summary": "Registers a spawned agent sidecar process (managed via PID rather than a direct child handle) in the registry.",
+      "tags": [
+        "process-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:register_claude_session",
+      "type": "function",
+      "name": "register_claude_session",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        122,
+        153
+      ],
+      "summary": "Registers a newly spawned interactive Claude session process in the registry, keyed by session ID.",
+      "tags": [
+        "process-management",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:register_process_internal",
+      "type": "function",
+      "name": "register_process_internal",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        156,
+        172
+      ],
+      "summary": "Shared internal logic that inserts a ProcessInfo/ProcessHandle pair into the registry's process maps.",
+      "tags": [
+        "process-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:get_running_claude_sessions",
+      "type": "function",
+      "name": "get_running_claude_sessions",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        175,
+        184
+      ],
+      "summary": "Returns metadata for all currently registered, running Claude sessions.",
+      "tags": [
+        "process-management",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:get_claude_session_by_id",
+      "type": "function",
+      "name": "get_claude_session_by_id",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        187,
+        199
+      ],
+      "summary": "Looks up a running Claude session's process info by session ID.",
+      "tags": [
+        "process-management",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:get_running_agent_processes",
+      "type": "function",
+      "name": "get_running_agent_processes",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        220,
+        229
+      ],
+      "summary": "Returns metadata for all currently registered, running agent processes.",
+      "tags": [
+        "process-management",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:kill_process",
+      "type": "function",
+      "name": "kill_process",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        239,
+        360
+      ],
+      "summary": "Terminates a registered process by run ID, using platform-specific signals/APIs, and removes it from the registry.",
+      "tags": [
+        "process-management",
+        "cross-platform"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:kill_process_by_pid",
+      "type": "function",
+      "name": "kill_process_by_pid",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        363,
+        434
+      ],
+      "summary": "Terminates a process by raw PID (used for sidecar processes without a direct child handle), falling back across platform-specific kill strategies.",
+      "tags": [
+        "process-management",
+        "cross-platform"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:is_process_running",
+      "type": "function",
+      "name": "is_process_running",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        438,
+        469
+      ],
+      "summary": "Checks whether a registered process is still alive without terminating it.",
+      "tags": [
+        "process-management",
+        "query"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/process/registry.rs:cleanup_finished_processes",
+      "type": "function",
+      "name": "cleanup_finished_processes",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        495,
+        521
+      ],
+      "summary": "Sweeps the registry removing entries for processes that have already exited.",
+      "tags": [
+        "process-management",
+        "cleanup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src-tauri/src/process/registry.rs:ProcessRegistry",
+      "type": "class",
+      "name": "ProcessRegistry",
+      "filePath": "src-tauri/src/process/registry.rs",
+      "lineRange": [
+        35,
+        38
+      ],
+      "summary": "Thread-safe in-memory registry of running Claude sessions and agent sidecar processes, with live-output buffering and cross-platform termination support.",
+      "tags": [
+        "process-management",
+        "state-management",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/web_main.rs",
+      "type": "file",
+      "name": "web_main.rs",
+      "filePath": "src-tauri/src/web_main.rs",
+      "summary": "Entry point for the `opcode-web` binary: parses CLI arguments (host, port, auth token, permission flags) into a WebServerConfig and starts the Axum-based web server.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "web-server"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/web_main.rs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "src-tauri/src/web_main.rs",
+      "lineRange": [
+        31,
+        49
+      ],
+      "summary": "Entry point for the `opcode-web` binary: parses CLI flags into a WebServerConfig and blocks on the Axum web server.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src-tauri/src/commands/mod.rs",
+      "target": "file:src-tauri/src/commands/agents.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/mod.rs",
+      "target": "file:src-tauri/src/commands/claude.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/mod.rs",
+      "target": "file:src-tauri/src/commands/mcp.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/mod.rs",
+      "target": "file:src-tauri/src/commands/proxy.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/mod.rs",
+      "target": "file:src-tauri/src/commands/slash_commands.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/mod.rs",
+      "target": "file:src-tauri/src/commands/storage.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/mod.rs",
+      "target": "file:src-tauri/src/commands/usage.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/proxy.rs",
+      "target": "function:src-tauri/src/commands/proxy.rs:get_proxy_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/proxy.rs",
+      "target": "function:src-tauri/src/commands/proxy.rs:save_proxy_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/proxy.rs",
+      "target": "function:src-tauri/src/commands/proxy.rs:apply_proxy_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/proxy.rs",
+      "target": "function:src-tauri/src/commands/proxy.rs:get_proxy_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/proxy.rs",
+      "target": "function:src-tauri/src/commands/proxy.rs:save_proxy_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/proxy.rs",
+      "target": "function:src-tauri/src/commands/proxy.rs:apply_proxy_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/proxy.rs",
+      "target": "file:src-tauri/src/commands/agents.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:parse_markdown_with_frontmatter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:extract_command_info",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:load_command_from_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:find_markdown_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:create_default_commands",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_commands_list",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_command_get",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_command_save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_command_delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:remove_empty_dirs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "class:src-tauri/src/commands/slash_commands.rs:SlashCommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_commands_list",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_command_get",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_command_save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "function:src-tauri/src/commands/slash_commands.rs:slash_command_delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/slash_commands.rs",
+      "target": "class:src-tauri/src/commands/slash_commands.rs:SlashCommand",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_list_tables",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_read_table",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_update_row",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_delete_row",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_insert_row",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_execute_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_reset_database",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:is_valid_table_name",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:json_to_sql_value",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_list_tables",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_read_table",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_update_row",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_delete_row",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_insert_row",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_execute_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/storage.rs",
+      "target": "function:src-tauri/src/commands/storage.rs:storage_reset_database",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:calculate_cost",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:parse_jsonl_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_earliest_timestamp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_all_usage_entries",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_usage_stats",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_usage_by_date_range",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_usage_details",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_session_stats",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_usage_stats",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_usage_by_date_range",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_usage_details",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/usage.rs",
+      "target": "function:src-tauri/src/commands/usage.rs:get_session_stats",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/lib.rs",
+      "target": "file:src-tauri/src/checkpoint/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/lib.rs",
+      "target": "file:src-tauri/src/claude_binary.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/lib.rs",
+      "target": "file:src-tauri/src/commands/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/lib.rs",
+      "target": "file:src-tauri/src/process/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/lib.rs",
+      "target": "file:src-tauri/src/web_server.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/lib.rs",
+      "target": "file:src-tauri/src/process/registry.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src-tauri/src/main.rs",
+      "target": "function:src-tauri/src/main.rs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/main.rs",
+      "target": "file:src-tauri/src/checkpoint/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/main.rs",
+      "target": "file:src-tauri/src/claude_binary.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/main.rs",
+      "target": "file:src-tauri/src/commands/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/main.rs",
+      "target": "file:src-tauri/src/process/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/main.rs",
+      "target": "file:src-tauri/src/process/registry.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src-tauri/src/process/mod.rs",
+      "target": "file:src-tauri/src/process/registry.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:register_process",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:register_sidecar_process",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:register_claude_session",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:register_process_internal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:get_running_claude_sessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:get_claude_session_by_id",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:get_running_agent_processes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:kill_process",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:kill_process_by_pid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:is_process_running",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:cleanup_finished_processes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "class:src-tauri/src/process/registry.rs:ProcessRegistry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:register_process",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:register_sidecar_process",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:register_claude_session",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:get_running_claude_sessions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:get_claude_session_by_id",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:get_running_agent_processes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:kill_process",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:kill_process_by_pid",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:is_process_running",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "function:src-tauri/src/process/registry.rs:cleanup_finished_processes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/process/registry.rs",
+      "target": "class:src-tauri/src/process/registry.rs:ProcessRegistry",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/web_main.rs",
+      "target": "function:src-tauri/src/web_main.rs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/web_main.rs",
+      "target": "file:src-tauri/src/checkpoint/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/web_main.rs",
+      "target": "file:src-tauri/src/claude_binary.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/web_main.rs",
+      "target": "file:src-tauri/src/commands/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/web_main.rs",
+      "target": "file:src-tauri/src/process/mod.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/web_main.rs",
+      "target": "file:src-tauri/src/web_server.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src-tauri/src/web_main.rs:main",
+      "target": "function:src-tauri/src/web_server.rs:create_web_server",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/web_main.rs",
+      "target": "file:src-tauri/src/process/registry.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "nodes": [
+    {
+      "id": "document:cc_agents/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "cc_agents/README.md",
+      "summary": "Documentation for the CC Agents feature: catalogs the bundled example agents, explains how to import agents from GitHub or a local file, how to export custom agents in the .opcode.json format, and outlines the underlying Rust/Tauri and React/TypeScript implementation.",
+      "tags": ["documentation", "entry-point", "agents", "import-export"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:cc_agents/git-commit-bot.opcode.json",
+      "type": "config",
+      "name": "git-commit-bot.opcode.json",
+      "filePath": "cc_agents/git-commit-bot.opcode.json",
+      "summary": "Exported CC Agent definition for a Sonnet-powered bot that analyzes git changes, writes a Conventional Commits message, and pushes the result, including conflict-resolution guidance.",
+      "tags": ["configuration", "agent-definition", "git-automation", "exported-agent"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:cc_agents/security-scanner.opcode.json",
+      "type": "config",
+      "name": "security-scanner.opcode.json",
+      "filePath": "cc_agents/security-scanner.opcode.json",
+      "summary": "Exported CC Agent definition for an Opus-powered SAST agent that orchestrates sub-agents through codebase intelligence gathering, threat modeling, vulnerability scanning, exploit validation, remediation design, and professional security report generation.",
+      "tags": ["configuration", "agent-definition", "security-scanning", "exported-agent"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:cc_agents/unit-tests-bot.opcode.json",
+      "type": "config",
+      "name": "unit-tests-bot.opcode.json",
+      "filePath": "cc_agents/unit-tests-bot.opcode.json",
+      "summary": "Exported CC Agent definition for an Opus-powered agent that analyzes a codebase, generates unit tests matching existing conventions, verifies and optimizes coverage, and documents the testing process end to end.",
+      "tags": ["configuration", "agent-definition", "test-generation", "exported-agent"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:cc_agents/README.md",
+      "target": "file:src/components/CCAgents.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:cc_agents/README.md",
+      "target": "file:src/components/CreateAgent.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:cc_agents/README.md",
+      "target": "file:src/components/GitHubAgentBrowser.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:cc_agents/README.md",
+      "target": "file:src-tauri/src/commands/agents.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:cc_agents/git-commit-bot.opcode.json",
+      "target": "file:src/components/CCAgents.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:cc_agents/security-scanner.opcode.json",
+      "target": "file:src/components/CCAgents.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:cc_agents/unit-tests-bot.opcode.json",
+      "target": "file:src/components/CCAgents.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:cc_agents/git-commit-bot.opcode.json",
+      "target": "file:src-tauri/src/commands/agents.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:cc_agents/security-scanner.opcode.json",
+      "target": "file:src-tauri/src/commands/agents.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:cc_agents/unit-tests-bot.opcode.json",
+      "target": "file:src-tauri/src/commands/agents.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

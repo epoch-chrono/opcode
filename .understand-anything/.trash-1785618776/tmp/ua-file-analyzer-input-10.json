@@ -1,0 +1,37 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {"path": ".gitleaks.toml", "language": "toml", "sizeLines": 29, "fileCategory": "config"},
+    {"path": ".pre-commit-config.yaml", "language": "yaml", "sizeLines": 80, "fileCategory": "config"},
+    {"path": "CHANGELOG.md", "language": "markdown", "sizeLines": 50, "fileCategory": "docs"},
+    {"path": "CLAUDE.md", "language": "markdown", "sizeLines": 69, "fileCategory": "docs"},
+    {"path": "CONTRIBUTING.md", "language": "markdown", "sizeLines": 86, "fileCategory": "docs"},
+    {"path": "README.md", "language": "markdown", "sizeLines": 427, "fileCategory": "docs"},
+    {"path": "SECURITY.md", "language": "markdown", "sizeLines": 45, "fileCategory": "docs"},
+    {"path": "index.html", "language": "html", "sizeLines": 14, "fileCategory": "markup"},
+    {"path": "mise.toml", "language": "toml", "sizeLines": 11, "fileCategory": "config"},
+    {"path": "mkdocs.yml", "language": "yaml", "sizeLines": 12, "fileCategory": "config"},
+    {"path": "osv-scanner.toml", "language": "toml", "sizeLines": 116, "fileCategory": "config"},
+    {"path": "package.json", "language": "json", "sizeLines": 83, "fileCategory": "config"},
+    {"path": "tsconfig.json", "language": "json", "sizeLines": 31, "fileCategory": "config"},
+    {"path": "tsconfig.node.json", "language": "json", "sizeLines": 10, "fileCategory": "config"},
+    {"path": "web_server.design.md", "language": "markdown", "sizeLines": 405, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    ".gitleaks.toml": [],
+    ".pre-commit-config.yaml": [],
+    "CHANGELOG.md": [],
+    "CLAUDE.md": [],
+    "CONTRIBUTING.md": [],
+    "README.md": [],
+    "SECURITY.md": [],
+    "index.html": [],
+    "mise.toml": [],
+    "mkdocs.yml": [],
+    "osv-scanner.toml": [],
+    "package.json": [],
+    "tsconfig.json": [],
+    "tsconfig.node.json": [],
+    "web_server.design.md": []
+  }
+}

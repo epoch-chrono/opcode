@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "id": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "type": "document",
+      "name": "PULL_REQUEST_TEMPLATE.md",
+      "filePath": ".github/PULL_REQUEST_TEMPLATE.md",
+      "summary": "Pull request template enforcing first-person, technical PR descriptions with required Context, What changed, Validation, Out of scope, ADR, and Security sections; the Validation section requires command output as evidence rather than claims, and the ADR section flags that any structural change diverging from upstream defaults needs a written ADR.",
+      "tags": ["documentation", "pull-request", "template", "contributing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/actionlint.yaml",
+      "type": "config",
+      "name": "actionlint.yaml",
+      "filePath": ".github/actionlint.yaml",
+      "summary": "actionlint configuration that registers macos-13 as a self-hosted runner label purely to silence the linter; the accompanying comment documents that GitHub retired the macos-13 hosted runner, leaving the Intel leg of build-macos.yml without a runner to schedule on — a real, still-latent build failure that has not surfaced yet only because the aarch64 leg currently fails first and cancels it.",
+      "tags": ["ci-cd", "configuration", "linting", "github-actions"],
+      "complexity": "simple",
+      "languageNotes": "The self-hosted-runner allowlist is used here as a workaround for a retired GitHub-hosted runner label rather than for an actual self-hosted runner — documented as pending technical debt that will bite on the next release tag and needs macos-15-intel (or dropping the Intel build) to fix."
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "type": "config",
+      "name": "dependabot.yml",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot configuration tracking three ecosystems on a weekly schedule — Cargo in src-tauri, npm at the repo root, and GitHub Actions — with minor/patch updates grouped into single PRs and majors left separate; documents that Dependabot cannot update bun.lock, so npm PRs need a manual `bun install` before merging or the dependency bump never reaches the build CI actually installs from.",
+      "tags": ["dependency-management", "ci-cd", "configuration", "security"],
+      "complexity": "simple",
+      "languageNotes": "The npm ecosystem entry carries a lockfile-mismatch caveat: Dependabot updates package.json and package-lock.json but leaves bun.lock (the lockfile CI installs from) untouched, so the OSV scanner job is relied on to surface the drift rather than let it pass silently."
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:.github/actionlint.yaml",
+      "target": "pipeline:.github/workflows/build-macos.yml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "pipeline:.github/workflows/security.yml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 192,
+    "filesWithImports": 112,
+    "totalEdges": 514
+  },
+  "importMap": {
+    ".cargo/config.toml": [],
+    ".envrc.example": [],
+    ".github/CODEOWNERS": [],
+    ".github/PULL_REQUEST_TEMPLATE.md": [],
+    ".github/actionlint.yaml": [],
+    ".github/dependabot.yml": [],
+    ".github/workflows/build-linux.yml": [],
+    ".github/workflows/build-macos.yml": [],
+    ".github/workflows/build-test.yml": [],
+    ".github/workflows/claude-code-review.yml": [],
+    ".github/workflows/claude.yml": [],
+    ".github/workflows/pr-check.yml": [],
+    ".github/workflows/quality-gates.yml": [],
+    ".github/workflows/release.yml": [],
+    ".github/workflows/security.yml": [],
+    ".gitleaks.toml": [],
+    ".pre-commit-config.yaml": [],
+    "CHANGELOG.md": [],
+    "CLAUDE.md": [],
+    "CONTRIBUTING.md": [],
+    "README.md": [],
+    "SECURITY.md": [],
+    "cc_agents/README.md": [],
+    "cc_agents/git-commit-bot.opcode.json": [],
+    "cc_agents/security-scanner.opcode.json": [],
+    "cc_agents/unit-tests-bot.opcode.json": [],
+    "docs/adr/0001-record-decisions-as-adrs.md": [],
+    "docs/adr/0002-web-server-security-model.md": [],
+    "docs/adr/0003-security-guardrails.md": [],
+    "docs/index.md": [],
+    "index.html": [],
+    "justfile": [],
+    "mise.toml": [],
+    "mkdocs.yml": [],
+    "osv-scanner.toml": [],
+    "package.json": [],
+    "scripts/bump-version.sh": [],
+    "shell.nix": [],
+    "src-tauri/Cargo.toml": [],
+    "src-tauri/Info.plist": [],
+    "src-tauri/build.rs": [],
+    "src-tauri/capabilities/default.json": [],
+    "src-tauri/entitlements.plist": [],
+    "src-tauri/src/checkpoint/manager.rs": [],
+    "src-tauri/src/checkpoint/mod.rs": [
+      "src-tauri/src/checkpoint/manager.rs",
+      "src-tauri/src/checkpoint/state.rs",
+      "src-tauri/src/checkpoint/storage.rs"
+    ],
+    "src-tauri/src/checkpoint/state.rs": [],
+    "src-tauri/src/checkpoint/storage.rs": [],
+    "src-tauri/src/claude_binary.rs": [],
+    "src-tauri/src/commands/agents.rs": [],
+    "src-tauri/src/commands/claude.rs": [],
+    "src-tauri/src/commands/mcp.rs": [],
+    "src-tauri/src/commands/mod.rs": [
+      "src-tauri/src/commands/agents.rs",
+      "src-tauri/src/commands/claude.rs",
+      "src-tauri/src/commands/mcp.rs",
+      "src-tauri/src/commands/proxy.rs",
+      "src-tauri/src/commands/slash_commands.rs",
+      "src-tauri/src/commands/storage.rs",
+      "src-tauri/src/commands/usage.rs"
+    ],
+    "src-tauri/src/commands/proxy.rs": [
+      "src-tauri/src/commands/agents.rs"
+    ],
+    "src-tauri/src/commands/slash_commands.rs": [],
+    "src-tauri/src/commands/storage.rs": [],
+    "src-tauri/src/commands/usage.rs": [],
+    "src-tauri/src/lib.rs": [
+      "src-tauri/src/checkpoint/mod.rs",
+      "src-tauri/src/claude_binary.rs",
+      "src-tauri/src/commands/mod.rs",
+      "src-tauri/src/process/mod.rs",
+      "src-tauri/src/web_server.rs"
+    ],
+    "src-tauri/src/main.rs": [
+      "src-tauri/src/checkpoint/mod.rs",
+      "src-tauri/src/claude_binary.rs",
+      "src-tauri/src/commands/mod.rs",
+      "src-tauri/src/process/mod.rs"
+    ],
+    "src-tauri/src/process/mod.rs": [
+      "src-tauri/src/process/registry.rs"
+    ],
+    "src-tauri/src/process/registry.rs": [],
+    "src-tauri/src/web_main.rs": [
+      "src-tauri/src/checkpoint/mod.rs",
+      "src-tauri/src/claude_binary.rs",
+      "src-tauri/src/commands/mod.rs",
+      "src-tauri/src/process/mod.rs",
+      "src-tauri/src/web_server.rs"
+    ],
+    "src-tauri/src/web_server.rs": [],
+    "src-tauri/tauri.conf.json": [],
+    "src-tauri/tests/TESTS_COMPLETE.md": [],
+    "src-tauri/tests/TESTS_TASK.md": [],
+    "src/App.tsx": [
+      "src/components/CCAgents.tsx",
+      "src/components/ClaudeBinaryDialog.tsx",
+      "src/components/ClaudeFileEditor.tsx",
+      "src/components/CustomTitlebar.tsx",
+      "src/components/FilePicker.tsx",
+      "src/components/MCPManager.tsx",
+      "src/components/MarkdownEditor.tsx",
+      "src/components/NFOCredits.tsx",
+      "src/components/ProjectList.tsx",
+      "src/components/ProjectSettings.tsx",
+      "src/components/SessionList.tsx",
+      "src/components/Settings.tsx",
+      "src/components/StartupIntro.tsx",
+      "src/components/TabContent.tsx",
+      "src/components/TabManager.tsx",
+      "src/components/UsageDashboard.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/toast.tsx",
+      "src/contexts/TabContext.tsx",
+      "src/contexts/ThemeContext.tsx",
+      "src/hooks/index.ts",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts",
+      "src/lib/apiAdapter.ts",
+      "src/lib/outputCache.tsx"
+    ],
+    "src/components/AgentExecution.tsx": [
+      "src/components/ErrorBoundary.tsx",
+      "src/components/ExecutionControlBar.tsx",
+      "src/components/HooksEditor.tsx",
+      "src/components/StreamMessage.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/hooks/index.ts",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/AgentExecutionDemo.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/StreamMessage.tsx"
+    ],
+    "src/components/AgentRunOutputViewer.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/CCAgents.tsx",
+      "src/components/ErrorBoundary.tsx",
+      "src/components/StreamMessage.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/toast.tsx",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/outputCache.tsx"
+    ],
+    "src/components/AgentRunView.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/CCAgents.tsx",
+      "src/components/ErrorBoundary.tsx",
+      "src/components/StreamMessage.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/popover.tsx",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/AgentRunsList.tsx": [
+      "src/components/CCAgents.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/Agents.tsx": [
+      "src/components/CreateAgent.tsx",
+      "src/components/GitHubAgentBrowser.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/toast.tsx",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts"
+    ],
+    "src/components/AgentsModal.tsx": [
+      "src/components/GitHubAgentBrowser.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/scroll-area.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/toast.tsx",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts"
+    ],
+    "src/components/AnalyticsConsent.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/lib/analytics/index.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/AnalyticsErrorBoundary.tsx": [
+      "src/lib/analytics/index.ts"
+    ],
+    "src/components/App.cleaned.tsx": [
+      "src/components/AgentsModal.tsx",
+      "src/components/ClaudeBinaryDialog.tsx",
+      "src/components/CustomTitlebar.tsx",
+      "src/components/NFOCredits.tsx",
+      "src/components/TabContent.tsx",
+      "src/components/TabManager.tsx",
+      "src/components/ui/toast.tsx",
+      "src/contexts/TabContext.tsx",
+      "src/hooks/useTabState.ts",
+      "src/lib/outputCache.tsx"
+    ],
+    "src/components/CCAgents.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/AgentRunsList.tsx",
+      "src/components/CreateAgent.tsx",
+      "src/components/GitHubAgentBrowser.tsx",
+      "src/components/IconPicker.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/CheckpointSettings.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/switch.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ClaudeBinaryDialog.tsx": [
+      "src/components/ClaudeVersionSelector.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/ClaudeCodeSession.refactored.tsx": [
+      "src/components/CheckpointSettings.tsx",
+      "src/components/ErrorBoundary.tsx",
+      "src/components/FloatingPromptInput.tsx",
+      "src/components/SlashCommandsManager.tsx",
+      "src/components/TimelineNavigator.tsx",
+      "src/components/WebviewPreview.tsx",
+      "src/components/claude-code-session/MessageList.tsx",
+      "src/components/claude-code-session/PromptQueue.tsx",
+      "src/components/claude-code-session/SessionHeader.tsx",
+      "src/components/claude-code-session/useCheckpoints.ts",
+      "src/components/claude-code-session/useClaudeMessages.ts",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/split-pane.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ClaudeCodeSession.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/CheckpointSettings.tsx",
+      "src/components/ErrorBoundary.tsx",
+      "src/components/FloatingPromptInput.tsx",
+      "src/components/SlashCommandsManager.tsx",
+      "src/components/StreamMessage.tsx",
+      "src/components/TimelineNavigator.tsx",
+      "src/components/WebviewPreview.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/split-pane.tsx",
+      "src/components/ui/tooltip-modern.tsx",
+      "src/hooks/index.ts",
+      "src/lib/api.ts",
+      "src/lib/utils.ts",
+      "src/services/sessionPersistence.ts"
+    ],
+    "src/components/ClaudeFileEditor.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ClaudeMemoriesDropdown.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ClaudeVersionSelector.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/select.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/CreateAgent.tsx": [
+      "src/components/CCAgents.tsx",
+      "src/components/IconPicker.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/CustomTitlebar.tsx": [
+      "src/components/ui/tooltip-modern.tsx"
+    ],
+    "src/components/ErrorBoundary.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx"
+    ],
+    "src/components/ExecutionControlBar.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/FilePicker.optimized.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/FilePicker.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/FloatingPromptInput.tsx": [
+      "src/components/FilePicker.tsx",
+      "src/components/ImagePreview.tsx",
+      "src/components/SlashCommandPicker.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/tooltip-modern.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/GitHubAgentBrowser.tsx": [
+      "src/components/CCAgents.tsx",
+      "src/components/IconPicker.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/HooksEditor.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/lib/api.ts",
+      "src/lib/hooksManager.ts",
+      "src/lib/utils.ts",
+      "src/types/hooks.ts"
+    ],
+    "src/components/IconPicker.tsx": [
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ImagePreview.tsx": [
+      "src/components/ui/dialog.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/MCPAddServer.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/hooks/index.ts",
+      "src/lib/api.ts"
+    ],
+    "src/components/MCPImportExport.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/select.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/MCPManager.tsx": [
+      "src/components/MCPAddServer.tsx",
+      "src/components/MCPImportExport.tsx",
+      "src/components/MCPServerList.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/MCPServerList.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/hooks/index.ts",
+      "src/lib/api.ts"
+    ],
+    "src/components/MarkdownEditor.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/NFOCredits.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx"
+    ],
+    "src/components/PreviewPromptDialog.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx"
+    ],
+    "src/components/ProjectList.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ProjectSettings.tsx": [
+      "src/components/HooksEditor.tsx",
+      "src/components/SlashCommandsManager.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ProxySettings.tsx": [
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/switch.tsx"
+    ],
+    "src/components/RunningClaudeSessions.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/SessionList.optimized.tsx": [
+      "src/components/ClaudeMemoriesDropdown.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/hooks/usePagination.ts",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/SessionList.tsx": [
+      "src/components/ClaudeMemoriesDropdown.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/SessionOutputViewer.tsx": [
+      "src/components/ErrorBoundary.tsx",
+      "src/components/StreamMessage.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/outputCache.tsx"
+    ],
+    "src/components/Settings.tsx": [
+      "src/components/ClaudeVersionSelector.tsx",
+      "src/components/HooksEditor.tsx",
+      "src/components/ProxySettings.tsx",
+      "src/components/SlashCommandsManager.tsx",
+      "src/components/StorageTab.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/switch.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/toast.tsx",
+      "src/hooks/index.ts",
+      "src/lib/analytics/index.ts",
+      "src/lib/api.ts",
+      "src/lib/utils.ts",
+      "src/services/tabPersistence.ts"
+    ],
+    "src/components/SlashCommandPicker.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/hooks/index.ts",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/SlashCommandsManager.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/hooks/index.ts",
+      "src/lib/api.ts",
+      "src/lib/utils.ts",
+      "src/types/hooks.ts"
+    ],
+    "src/components/StartupIntro.tsx": [],
+    "src/components/StorageTab.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/toast.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/StreamMessage.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/ToolWidgets.tsx",
+      "src/components/ui/card.tsx",
+      "src/hooks/index.ts",
+      "src/lib/claudeSyntaxTheme.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/TabContent.tsx": [
+      "src/components/ProjectList.tsx",
+      "src/components/SessionList.tsx",
+      "src/components/ui/button.tsx",
+      "src/contexts/TabContext.tsx",
+      "src/hooks/useAnalytics.ts",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts"
+    ],
+    "src/components/TabManager.tsx": [
+      "src/contexts/TabContext.tsx",
+      "src/hooks/index.ts",
+      "src/hooks/useTabState.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/TimelineNavigator.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/hooks/index.ts",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/TokenCounter.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ToolWidgets.new.tsx": [],
+    "src/components/ToolWidgets.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/hooks/index.ts",
+      "src/lib/claudeSyntaxTheme.ts",
+      "src/lib/linkDetector.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/Topbar.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/popover.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/UsageDashboard.original.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/UsageDashboard.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/WebviewPreview.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/claude-code-session/MessageList.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/StreamMessage.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/claude-code-session/PromptQueue.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/claude-code-session/SessionHeader.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/popover.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/claude-code-session/useCheckpoints.ts": [
+      "src/lib/api.ts"
+    ],
+    "src/components/claude-code-session/useClaudeMessages.ts": [
+      "src/components/AgentExecution.tsx",
+      "src/lib/api.ts",
+      "src/lib/apiAdapter.ts"
+    ],
+    "src/components/index.ts": [],
+    "src/components/ui/badge.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/button.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/card.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/dialog.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/dropdown-menu.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/input.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/label.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/pagination.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/popover.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/radio-group.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/scroll-area.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/select.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/split-pane.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/switch.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/tabs.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/textarea.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/toast.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/tooltip-modern.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/tooltip.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/widgets/BashWidget.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/widgets/LSWidget.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/widgets/TodoWidget.tsx": [
+      "src/components/ui/badge.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/widgets/index.ts": [],
+    "src/contexts/TabContext.tsx": [
+      "src/services/sessionPersistence.ts",
+      "src/services/tabPersistence.ts"
+    ],
+    "src/contexts/ThemeContext.tsx": [
+      "src/lib/api.ts"
+    ],
+    "src/hooks/index.ts": [],
+    "src/hooks/useAnalytics.ts": [
+      "src/lib/analytics/index.ts",
+      "src/lib/analytics/types.ts"
+    ],
+    "src/hooks/useApiCall.ts": [],
+    "src/hooks/useDebounce.ts": [],
+    "src/hooks/useLoadingState.ts": [],
+    "src/hooks/usePagination.ts": [],
+    "src/hooks/usePerformanceMonitor.ts": [
+      "src/lib/analytics/index.ts"
+    ],
+    "src/hooks/useTabState.ts": [
+      "src/contexts/TabContext.tsx"
+    ],
+    "src/hooks/useTheme.ts": [
+      "src/contexts/ThemeContext.tsx"
+    ],
+    "src/lib/analytics/consent.ts": [
+      "src/lib/analytics/types.ts"
+    ],
+    "src/lib/analytics/events.ts": [
+      "src/lib/analytics/types.ts"
+    ],
+    "src/lib/analytics/index.ts": [
+      "src/lib/analytics/consent.ts",
+      "src/lib/analytics/events.ts",
+      "src/lib/analytics/types.ts"
+    ],
+    "src/lib/analytics/resourceMonitor.ts": [
+      "src/lib/analytics/index.ts",
+      "src/lib/analytics/types.ts"
+    ],
+    "src/lib/analytics/types.ts": [],
+    "src/lib/api-tracker.ts": [
+      "src/lib/analytics/index.ts",
+      "src/lib/api.ts"
+    ],
+    "src/lib/api.ts": [
+      "src/lib/apiAdapter.ts",
+      "src/types/hooks.ts"
+    ],
+    "src/lib/apiAdapter.ts": [],
+    "src/lib/claudeSyntaxTheme.ts": [
+      "src/contexts/ThemeContext.tsx"
+    ],
+    "src/lib/date-utils.ts": [],
+    "src/lib/hooksManager.ts": [
+      "src/types/hooks.ts"
+    ],
+    "src/lib/linkDetector.tsx": [],
+    "src/lib/outputCache.tsx": [
+      "src/lib/api.ts"
+    ],
+    "src/lib/utils.ts": [],
+    "src/main.tsx": [
+      "src/App.tsx",
+      "src/components/AnalyticsErrorBoundary.tsx",
+      "src/components/ErrorBoundary.tsx",
+      "src/lib/analytics/index.ts",
+      "src/styles.css"
+    ],
+    "src/services/sessionPersistence.ts": [
+      "src/lib/api.ts"
+    ],
+    "src/services/tabPersistence.ts": [
+      "src/contexts/TabContext.tsx"
+    ],
+    "src/stores/README.md": [],
+    "src/stores/agentStore.ts": [
+      "src/lib/api.ts"
+    ],
+    "src/stores/sessionStore.ts": [
+      "src/lib/api.ts"
+    ],
+    "src/styles.css": [],
+    "src/types/hooks.ts": [],
+    "src/vite-env.d.ts": [],
+    "tsconfig.json": [],
+    "tsconfig.node.json": [],
+    "vite.config.ts": [],
+    "web_server.design.md": []
+  }
+}

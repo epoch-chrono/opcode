@@ -1,0 +1,753 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 21,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": ".cargo/config.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "sections": [
+        {
+          "heading": "target.aarch64-unknown-linux-gnu",
+          "level": 2,
+          "line": 1
+        },
+        {
+          "heading": "env",
+          "level": 1,
+          "line": 4
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": ".envrc.example",
+      "language": "example",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 14,
+      "metrics": {}
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "language": "unknown",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "metrics": {}
+    },
+    {
+      "path": "docs/index.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 13,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "opcode",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "justfile",
+      "language": "unknown",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 81,
+      "metrics": {}
+    },
+    {
+      "path": "scripts/bump-version.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 36,
+      "nonEmptyLines": 26,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "shell.nix",
+      "language": "nix",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 34,
+      "metrics": {}
+    },
+    {
+      "path": "src-tauri/build.rs",
+      "language": "rust",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 1,
+          "endLine": 3,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "tauri_build::build",
+          "lineNumber": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src-tauri/capabilities/default.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 60,
+      "nonEmptyLines": 60,
+      "sections": [
+        {
+          "heading": "$schema",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "identifier",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "description",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "windows",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "permissions",
+          "level": 1,
+          "line": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "src-tauri/tests/TESTS_COMPLETE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 58,
+      "nonEmptyLines": 45,
+      "sections": [
+        {
+          "heading": "Test Suite - Complete with Real Claude ✅",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Final Status: All Tests Passing with Real Claude Commands",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Key Changes from Original Task:",
+          "level": 3,
+          "line": 5
+        },
+        {
+          "heading": "Implementation Details:",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "Real Claude Execution:",
+          "level": 4,
+          "line": 24
+        },
+        {
+          "heading": "Test Tasks:",
+          "level": 4,
+          "line": 30
+        },
+        {
+          "heading": "Key Test Updates:",
+          "level": 4,
+          "line": 35
+        },
+        {
+          "heading": "Benefits of Real Claude Testing:",
+          "level": 3,
+          "line": 45
+        },
+        {
+          "heading": "Notes:",
+          "level": 3,
+          "line": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "src-tauri/tests/TESTS_TASK.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 55,
+      "nonEmptyLines": 42,
+      "sections": [
+        {
+          "heading": "Test Suite - Complete ✅",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Final Status: All Tests Passing",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Summary of Completed Tasks:",
+          "level": 3,
+          "line": 5
+        },
+        {
+          "heading": "Test Results:",
+          "level": 2,
+          "line": 42
+        },
+        {
+          "heading": "Key Achievements:",
+          "level": 2,
+          "line": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "src/components/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 33,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ToolWidgets.new.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/widgets/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 26,
+      "exports": [
+        {
+          "name": "TodoWidget",
+          "line": 2,
+          "isDefault": false
+        },
+        {
+          "name": "LSWidget",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "BashWidget",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/useApiCall.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 116,
+      "nonEmptyLines": 97,
+      "functions": [
+        {
+          "name": "useApiCall",
+          "startLine": 24,
+          "endLine": 116,
+          "params": [
+            "apiFunction",
+            "options"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useApiCall",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useApiCall",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "useRef",
+          "lineNumber": 31
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "useRef",
+          "lineNumber": 32
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "useCallback",
+          "lineNumber": 43
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "abortControllerRef.current.abort",
+          "lineNumber": 48
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setIsLoading",
+          "lineNumber": 54
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setError",
+          "lineNumber": 55
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "apiFunction",
+          "lineNumber": 57
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setData",
+          "lineNumber": 62
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "console.log",
+          "lineNumber": 66
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "onSuccess",
+          "lineNumber": 69
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setError",
+          "lineNumber": 81
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "console.error",
+          "lineNumber": 85
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "onError",
+          "lineNumber": 88
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setIsLoading",
+          "lineNumber": 92
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "useCallback",
+          "lineNumber": 99
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setData",
+          "lineNumber": 100
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setError",
+          "lineNumber": 101
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "setIsLoading",
+          "lineNumber": 102
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "useEffect",
+          "lineNumber": 106
+        },
+        {
+          "caller": "useApiCall",
+          "callee": "abortControllerRef.current.abort",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/useDebounce.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "useDebounce",
+          "startLine": 7,
+          "endLine": 21,
+          "params": [
+            "value",
+            "delay"
+          ]
+        },
+        {
+          "name": "useDebouncedCallback",
+          "startLine": 27,
+          "endLine": 48,
+          "params": [
+            "callback",
+            "delay"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useDebounce",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "useDebouncedCallback",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useDebounce",
+          "callee": "useState",
+          "lineNumber": 8
+        },
+        {
+          "caller": "useDebounce",
+          "callee": "useEffect",
+          "lineNumber": 10
+        },
+        {
+          "caller": "useDebounce",
+          "callee": "setTimeout",
+          "lineNumber": 11
+        },
+        {
+          "caller": "useDebounce",
+          "callee": "setDebouncedValue",
+          "lineNumber": 12
+        },
+        {
+          "caller": "useDebounce",
+          "callee": "clearTimeout",
+          "lineNumber": 16
+        },
+        {
+          "caller": "useDebouncedCallback",
+          "callee": "useRef",
+          "lineNumber": 31
+        },
+        {
+          "caller": "useDebouncedCallback",
+          "callee": "useRef",
+          "lineNumber": 32
+        },
+        {
+          "caller": "useDebouncedCallback",
+          "callee": "useRef",
+          "lineNumber": 37
+        },
+        {
+          "caller": "useDebouncedCallback",
+          "callee": "clearTimeout",
+          "lineNumber": 40
+        },
+        {
+          "caller": "useDebouncedCallback",
+          "callee": "setTimeout",
+          "lineNumber": 43
+        },
+        {
+          "caller": "useDebouncedCallback",
+          "callee": "callbackRef.current",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/useLoadingState.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "useLoadingState",
+          "startLine": 15,
+          "endLine": 48,
+          "params": [
+            "asyncFunction"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useLoadingState",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useLoadingState",
+          "callee": "useState",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "useState",
+          "lineNumber": 19
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "useState",
+          "lineNumber": 20
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "useCallback",
+          "lineNumber": 22
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setIsLoading",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setError",
+          "lineNumber": 26
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "asyncFunction",
+          "lineNumber": 27
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setData",
+          "lineNumber": 28
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setError",
+          "lineNumber": 32
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setIsLoading",
+          "lineNumber": 35
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "useCallback",
+          "lineNumber": 41
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setData",
+          "lineNumber": 42
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setError",
+          "lineNumber": 43
+        },
+        {
+          "caller": "useLoadingState",
+          "callee": "setIsLoading",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/stores/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 33,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "Store Implementation Notes",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Key Benefits:",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Implementation Status:",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "To Complete Implementation:",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Example Usage:",
+          "level": 2,
+          "line": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "src/styles.css",
+      "language": "css",
+      "fileCategory": "markup",
+      "totalLines": 984,
+      "nonEmptyLines": 846,
+      "metrics": {}
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "vite.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 56,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

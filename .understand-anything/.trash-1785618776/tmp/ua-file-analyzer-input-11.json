@@ -1,0 +1,15 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {"path": "cc_agents/README.md", "language": "markdown", "sizeLines": 142, "fileCategory": "docs"},
+    {"path": "cc_agents/git-commit-bot.opcode.json", "language": "json", "sizeLines": 11, "fileCategory": "config"},
+    {"path": "cc_agents/security-scanner.opcode.json", "language": "json", "sizeLines": 11, "fileCategory": "config"},
+    {"path": "cc_agents/unit-tests-bot.opcode.json", "language": "json", "sizeLines": 11, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    "cc_agents/README.md": [],
+    "cc_agents/git-commit-bot.opcode.json": [],
+    "cc_agents/security-scanner.opcode.json": [],
+    "cc_agents/unit-tests-bot.opcode.json": []
+  }
+}

@@ -36,6 +36,12 @@ repos:
         # The bundled Inter font is ~856 KB; this catches accidental binaries
         # without flagging what is already vendored.
         args: [--maxkb=1024]
+        # The committed knowledge-graph artefacts exceed this on purpose
+        # (graphify-out/graph.json is ~2 MB, graph.html ~1.6 MB). They are
+        # generated output, kept in-tree deliberately — see the README of each
+        # directory. The 1 MB guard still applies to everything else, which is
+        # the point: raising maxkb globally would have blinded it for source.
+        exclude: ^(graphify-out|\.understand-anything)/
       - id: no-commit-to-branch
         args: [--branch, main]
 

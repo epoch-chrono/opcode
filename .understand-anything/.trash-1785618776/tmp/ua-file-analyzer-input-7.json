@@ -1,0 +1,27 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {"path": "src/components/AnalyticsErrorBoundary.tsx", "language": "typescript", "sizeLines": 86, "fileCategory": "code"},
+    {"path": "src/hooks/useAnalytics.ts", "language": "typescript", "sizeLines": 661, "fileCategory": "code"},
+    {"path": "src/hooks/usePerformanceMonitor.ts", "language": "typescript", "sizeLines": 123, "fileCategory": "code"},
+    {"path": "src/lib/analytics/consent.ts", "language": "typescript", "sizeLines": 137, "fileCategory": "code"},
+    {"path": "src/lib/analytics/events.ts", "language": "typescript", "sizeLines": 700, "fileCategory": "code"},
+    {"path": "src/lib/analytics/index.ts", "language": "typescript", "sizeLines": 351, "fileCategory": "code"},
+    {"path": "src/lib/analytics/resourceMonitor.ts", "language": "typescript", "sizeLines": 210, "fileCategory": "code"},
+    {"path": "src/lib/analytics/types.ts", "language": "typescript", "sizeLines": 445, "fileCategory": "code"},
+    {"path": "src/lib/api-tracker.ts", "language": "typescript", "sizeLines": 115, "fileCategory": "code"},
+    {"path": "src/main.tsx", "language": "typescript", "sizeLines": 63, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "src/components/AnalyticsErrorBoundary.tsx": ["src/lib/analytics/index.ts"],
+    "src/hooks/useAnalytics.ts": ["src/lib/analytics/index.ts", "src/lib/analytics/types.ts"],
+    "src/hooks/usePerformanceMonitor.ts": ["src/lib/analytics/index.ts"],
+    "src/lib/analytics/consent.ts": ["src/lib/analytics/types.ts"],
+    "src/lib/analytics/events.ts": ["src/lib/analytics/types.ts"],
+    "src/lib/analytics/index.ts": ["src/lib/analytics/consent.ts", "src/lib/analytics/events.ts", "src/lib/analytics/types.ts"],
+    "src/lib/analytics/resourceMonitor.ts": ["src/lib/analytics/index.ts", "src/lib/analytics/types.ts"],
+    "src/lib/analytics/types.ts": [],
+    "src/lib/api-tracker.ts": ["src/lib/analytics/index.ts", "src/lib/api.ts"],
+    "src/main.tsx": ["src/App.tsx", "src/components/AnalyticsErrorBoundary.tsx", "src/components/ErrorBoundary.tsx", "src/lib/analytics/index.ts", "src/styles.css"]
+  }
+}

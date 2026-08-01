@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/adr/0001-record-decisions-as-adrs.md",
+      "type": "document",
+      "name": "0001-record-decisions-as-adrs.md",
+      "filePath": "docs/adr/0001-record-decisions-as-adrs.md",
+      "summary": "Foundational ADR establishing that this fork records structural decisions (divergences from upstream, security-posture changes, constraints on future work) as numbered ADRs in this directory, in the same PR that introduces the change.",
+      "tags": ["adr", "documentation", "governance", "fork-policy"],
+      "complexity": "simple",
+      "languageNotes": "Follows the Status / Context / Decision / Consequences ADR template and the Backstage `backstage.io/adr-location` layout convention."
+    },
+    {
+      "id": "document:docs/adr/0002-web-server-security-model.md",
+      "type": "document",
+      "name": "0002-web-server-security-model.md",
+      "filePath": "docs/adr/0002-web-server-security-model.md",
+      "summary": "ADR documenting the hardening of opcode's web-server mode: it replaces an unauthenticated, CORS-open, 0.0.0.0-bound WebSocket handler capable of arbitrary code execution with a mandatory access token, same-origin enforcement, no CORS layer, a loopback-by-default bind, and permission prompts that stay on unless explicitly disabled.",
+      "tags": ["adr", "security", "web-server", "architecture-decision", "documentation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/adr/0003-security-guardrails.md",
+      "type": "document",
+      "name": "0003-security-guardrails.md",
+      "filePath": "docs/adr/0003-security-guardrails.md",
+      "summary": "ADR documenting the three-layer security guardrail strategy adopted after a review found an unauthenticated RCE and 48 unscanned dependency advisories: local pre-commit hooks, a blocking CI security gate, and an advisory CI gate, with all accepted exceptions documented with reasons and expiry dates rather than silently ignored.",
+      "tags": ["adr", "security", "ci-cd", "guardrails", "documentation"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/adr/0002-web-server-security-model.md",
+      "target": "file:src-tauri/src/web_server.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adr/0003-security-guardrails.md",
+      "target": "config:.pre-commit-config.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adr/0003-security-guardrails.md",
+      "target": "pipeline:.github/workflows/security.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adr/0003-security-guardrails.md",
+      "target": "pipeline:.github/workflows/quality-gates.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adr/0003-security-guardrails.md",
+      "target": "config:osv-scanner.toml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adr/0003-security-guardrails.md",
+      "target": "config:.gitleaks.toml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adr/0003-security-guardrails.md",
+      "target": "document:docs/adr/0002-web-server-security-model.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adr/0001-record-decisions-as-adrs.md",
+      "target": "document:docs/adr/0002-web-server-security-model.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.4
+    }
+  ]
+}

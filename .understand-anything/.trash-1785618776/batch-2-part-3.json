@@ -1,0 +1,124 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/ui/split-pane.tsx",
+      "type": "file",
+      "name": "split-pane.tsx",
+      "filePath": "src/components/ui/split-pane.tsx",
+      "summary": "Resizable split-pane layout primitive supporting horizontal or vertical drag-to-resize panels, used to build adjustable multi-pane layouts.",
+      "tags": ["ui-primitive", "layout", "resizable", "shared-component"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/switch.tsx",
+      "type": "file",
+      "name": "switch.tsx",
+      "filePath": "src/components/ui/switch.tsx",
+      "summary": "Toggle switch primitive wrapping the Radix UI Switch with shared styling, used across settings forms for boolean options.",
+      "tags": ["ui-primitive", "form", "toggle", "shared-component"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/textarea.tsx",
+      "type": "file",
+      "name": "textarea.tsx",
+      "filePath": "src/components/ui/textarea.tsx",
+      "summary": "Base styled multi-line text input primitive built on the native <textarea> element, part of the shared UI component library.",
+      "tags": ["ui-primitive", "form", "textarea", "shared-component"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/tooltip.tsx",
+      "type": "file",
+      "name": "tooltip.tsx",
+      "filePath": "src/components/ui/tooltip.tsx",
+      "summary": "Tooltip primitives wrapping Radix UI Tooltip for consistent hover hints across the application.",
+      "tags": ["ui-primitive", "tooltip", "accessibility", "shared-component"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/hooks/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/hooks/index.ts",
+      "summary": "Barrel file re-exporting the app's custom React hooks (loading state, debounce, API calls, pagination, theme, analytics tracking, performance monitoring) from a single import point.",
+      "tags": ["barrel", "entry-point", "hooks", "re-exports"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/hooksManager.ts",
+      "type": "file",
+      "name": "hooksManager.ts",
+      "filePath": "src/lib/hooksManager.ts",
+      "summary": "Utility module providing the HooksManager class that merges, validates and sanitizes Claude Code hooks configurations across user/project/local scopes, including dangerous-command detection.",
+      "tags": ["utility", "hooks", "validation", "security"],
+      "complexity": "moderate",
+      "languageNotes": "HooksManager exposes only static methods, effectively acting as a namespace rather than an instantiable class."
+    },
+    {
+      "id": "file:src/services/tabPersistence.ts",
+      "type": "file",
+      "name": "tabPersistence.ts",
+      "filePath": "src/services/tabPersistence.ts",
+      "summary": "Service that serializes and persists open tabs to localStorage so the tab bar can be restored across app restarts, including migration from an older storage format.",
+      "tags": ["service", "persistence", "local-storage", "tabs"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/types/hooks.ts",
+      "type": "file",
+      "name": "hooks.ts",
+      "filePath": "src/types/hooks.ts",
+      "summary": "Type definitions and shared constants (common tool matchers, hook templates) for the Claude Code hooks configuration feature.",
+      "tags": ["type-definition", "hooks", "constants"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/split-pane.tsx:SplitPane",
+      "type": "function",
+      "name": "SplitPane",
+      "filePath": "src/components/ui/split-pane.tsx",
+      "lineRange": [49, 213],
+      "summary": "Component implementing draggable, resizable split-pane layout logic for two adjacent panels.",
+      "tags": ["ui-primitive", "layout"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/lib/hooksManager.ts:HooksManager",
+      "type": "class",
+      "name": "HooksManager",
+      "filePath": "src/lib/hooksManager.ts",
+      "lineRange": [14, 249],
+      "summary": "Static class with methods to merge hook configurations by priority (local > project > user), validate configuration shape, detect dangerous command patterns, and escape shell commands.",
+      "tags": ["utility", "hooks", "validation", "security"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/services/tabPersistence.ts:TabPersistenceService",
+      "type": "class",
+      "name": "TabPersistenceService",
+      "filePath": "src/services/tabPersistence.ts",
+      "lineRange": [30, 200],
+      "summary": "Static service class handling enable/disable, save, load and clear of tab state in localStorage, plus migration from an older persistence format.",
+      "tags": ["service", "persistence", "local-storage"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    { "source": "file:src/components/ui/split-pane.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ui/switch.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ui/textarea.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ui/tooltip.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/lib/hooksManager.ts", "target": "file:src/types/hooks.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/services/tabPersistence.ts", "target": "file:src/contexts/TabContext.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ui/split-pane.tsx", "target": "function:src/components/ui/split-pane.tsx:SplitPane", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ui/split-pane.tsx", "target": "function:src/components/ui/split-pane.tsx:SplitPane", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/lib/hooksManager.ts", "target": "class:src/lib/hooksManager.ts:HooksManager", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/hooksManager.ts", "target": "class:src/lib/hooksManager.ts:HooksManager", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/services/tabPersistence.ts", "target": "class:src/services/tabPersistence.ts:TabPersistenceService", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/services/tabPersistence.ts", "target": "class:src/services/tabPersistence.ts:TabPersistenceService", "type": "exports", "direction": "forward", "weight": 0.8 }
+  ]
+}
