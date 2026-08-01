@@ -458,10 +458,12 @@ mod tests {
 
 - [ ] **Step 2: Declare the module**
 
-In `src-tauri/src/commands/mod.rs`, keeping the list alphabetical, add after `pub mod claude;`:
+In `src-tauri/src/commands/mod.rs`, keeping the list alphabetical, add **before** `pub mod claude;` — `ccs` sorts ahead of `claude`, since `c` < `l` at the third character:
 
 ```rust
+pub mod agents;
 pub mod ccs;
+pub mod claude;
 ```
 
 - [ ] **Step 3: Run the new tests**
@@ -650,6 +652,8 @@ with:
             // Set the Claude directory path
             if let Ok(claude_dir) = claude_config::active_dir().canonicalize() {
 ```
+
+Only the `if let` condition changes. The block body — `let state_clone = checkpoint_state.clone();` and the `tauri::async_runtime::spawn(async move { state_clone.set_claude_dir(claude_dir).await; });` that follows — stays exactly as it is, along with its closing brace. `claude_dir` is still a `PathBuf`, so the body needs no adjustment.
 
 - [ ] **Step 6: Build both binaries**
 

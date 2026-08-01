@@ -160,7 +160,10 @@ live leak rather than a latent one. Both are reduced to logging the name only.
 
 ## CCS discovery
 
-`src-tauri/src/ccs.rs` shells out to `ccs auth list --json` and parses the result.
+`src-tauri/src/commands/ccs.rs` shells out to `ccs auth list --json` and parses the
+result. It lives under `commands/` rather than at the crate root because it also holds
+the four Tauri commands; `claude_config` stays at the root because it is core
+resolution that the web binary needs without any command surface.
 
 ```json
 { "version": "8.8.1",
