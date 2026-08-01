@@ -1,60 +1,91 @@
-name: Claude Code Review
+name: Claude Code Review (disabled)
+
+# DISABLED. This workflow needs ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN and
+# bills per token, which is not something this fork is going to pay for. Without
+# the secret it failed on every single pull request:
+#
+#   Environment variable validation failed:
+#     - Either ANTHROPIC_API_KEY, CLAUDE_CODE_OAUTH_TOKEN, or workload identity
+#       federation is required when using direct Anthropic API.
+#
+# The original definition is preserved below, commented out, so it can be
+# restored if that ever changes. To re-enable: delete this stub, uncomment the
+# block, and add the secret to the repository.
+#
+# The stub below keeps the file a valid workflow — GitHub flags a file under
+# .github/workflows that does not parse. It has no automatic trigger, so it
+# never runs on a pull request; a manual dispatch only prints this notice.
 
 on:
-  pull_request:
-    types: [opened, synchronize]
-    # Optional: Only run on specific file changes
-    # paths:
-    #   - "src/**/*.ts"
-    #   - "src/**/*.tsx"
-    #   - "src/**/*.js"
-    #   - "src/**/*.jsx"
+  workflow_dispatch:
 
-# Deny by default at the workflow level; the job below grants exactly what it
-# needs. Without this, jobs inherit whatever the repository default happens to be.
 permissions: {}
 
 jobs:
-  claude-review:
-    # Optional: Filter by PR author
-    # if: |
-    #   github.event.pull_request.user.login == 'external-contributor' ||
-    #   github.event.pull_request.user.login == 'new-developer' ||
-    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'
-
+  disabled:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-      issues: read
-      id-token: write
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
+      - run: echo "This workflow is disabled. See the comment at the top of the file."
 
-      - name: Run Claude Code Review
-        id: claude-review
-        uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          prompt: |
-            REPO: ${{ github.repository }}
-            PR NUMBER: ${{ github.event.pull_request.number }}
-
-            Please review this pull request and provide feedback on:
-            - Code quality and best practices
-            - Potential bugs or issues
-            - Performance considerations
-            - Security concerns
-            - Test coverage
-
-            Use the repository's CLAUDE.md for guidance on style and conventions. Be constructive and helpful in your feedback.
-
-            Use `gh pr comment` with your Bash tool to leave your review as a comment on the PR.
-
-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
-          # or https://docs.claude.com/en/docs/claude-code/cli-reference for available options
-          claude_args: '--allowed-tools "Bash(gh issue view:*),Bash(gh search:*),Bash(gh issue list:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr list:*)"'
+# ---------------------------------------------------------------------------
+# Original definition, kept for restoration:
+#
+# on:
+#   pull_request:
+#     types: [opened, synchronize]
+#     # Optional: Only run on specific file changes
+#     # paths:
+#     #   - "src/**/*.ts"
+#     #   - "src/**/*.tsx"
+#     #   - "src/**/*.js"
+#     #   - "src/**/*.jsx"
+#
+# # Deny by default at the workflow level; the job below grants exactly what it
+# # needs. Without this, jobs inherit whatever the repository default happens to be.
+# permissions: {}
+#
+# jobs:
+#   claude-review:
+#     # Optional: Filter by PR author
+#     # if: |
+#     #   github.event.pull_request.user.login == 'external-contributor' ||
+#     #   github.event.pull_request.user.login == 'new-developer' ||
+#     #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'
+#
+#     runs-on: ubuntu-latest
+#     permissions:
+#       contents: read
+#       pull-requests: read
+#       issues: read
+#       id-token: write
+#
+#     steps:
+#       - name: Checkout repository
+#         uses: actions/checkout@v4
+#         with:
+#           fetch-depth: 1
+#
+#       - name: Run Claude Code Review
+#         id: claude-review
+#         uses: anthropics/claude-code-action@v1
+#         with:
+#           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+#           prompt: |
+#             REPO: ${{ github.repository }}
+#             PR NUMBER: ${{ github.event.pull_request.number }}
+#
+#             Please review this pull request and provide feedback on:
+#             - Code quality and best practices
+#             - Potential bugs or issues
+#             - Performance considerations
+#             - Security concerns
+#             - Test coverage
+#
+#             Use the repository's CLAUDE.md for guidance on style and conventions. Be constructive and helpful in your feedback.
+#
+#             Use `gh pr comment` with your Bash tool to leave your review as a comment on the PR.
+#
+#           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
+#           # or https://docs.claude.com/en/docs/claude-code/cli-reference for available options
+#           claude_args: '--allowed-tools "Bash(gh issue view:*),Bash(gh search:*),Bash(gh issue list:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr list:*)"'
+# ---------------------------------------------------------------------------

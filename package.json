@@ -16,7 +16,7 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "build:dmg": "tauri build --bundles dmg",
-    "check": "tsc --noEmit && cd src-tauri && cargo check"
+    "check": "bun run build && cd src-tauri && cargo check"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
