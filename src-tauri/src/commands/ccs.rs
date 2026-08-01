@@ -8,9 +8,14 @@
 //! Only `account` profiles are supported. API and CLIProxy profiles carry
 //! credentials and are not reported by this command; see ADR-0004.
 
+use crate::checkpoint::state::CheckpointState;
+use crate::commands::agents::AgentDb;
+use crate::process::ProcessRegistryState;
+use rusqlite::params;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::process::Command;
+use tauri::State;
 
 /// A CCS account profile, reduced to the fields opcode uses.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -111,6 +116,90 @@ pub fn instance_path_for(name: &str) -> Option<PathBuf> {
             None
         }
     }
+}
+
+const ACTIVE_PROFILE_KEY: &str = "ccs_active_profile";
+
+/// Whether the UI should offer a profile selector at all.
+#[tauri::command]
+pub async fn ccs_is_available() -> bool {
+    is_available()
+}
+
+/// Every CCS account profile.
+#[tauri::command]
+pub async fn ccs_list_profiles() -> Result<Vec<CcsProfile>, String> {
+    list_profiles()
+}
+
+/// The profile name stored in settings, or `None` for the default `~/.claude`.
+///
+/// The name is stored, never the resolved path: a stored path goes stale in
+/// silence when a profile is removed, whereas a stored name fails loudly and
+/// falls back.
+#[tauri::command]
+pub async fn ccs_get_active_profile(db: State<'_, AgentDb>) -> Result<Option<String>, String> {
+    let conn = db.0.lock().map_err(|e| e.to_string())?;
+    match conn.query_row(
+        "SELECT value FROM app_settings WHERE key = ?1",
+        params![ACTIVE_PROFILE_KEY],
+        |row| row.get::<_, String>(0),
+    ) {
+        Ok(name) => Ok(Some(name)),
+        Err(rusqlite::Error::QueryReturnedNoRows) => Ok(None),
+        Err(e) => Err(format!("Failed to read the active CCS profile: {}", e)),
+    }
+}
+
+/// Switch profile. `None` selects the default `~/.claude`.
+#[tauri::command]
+pub async fn ccs_set_active_profile(
+    db: State<'_, AgentDb>,
+    registry: State<'_, ProcessRegistryState>,
+    checkpoint_state: State<'_, CheckpointState>,
+    name: Option<String>,
+) -> Result<(), String> {
+    // Refuse while a session is live. Already-spawned processes keep the
+    // environment they were given, so allowing this would leave the window
+    // listing one profile's sessions while another profile's session streams
+    // into it. The UI disables the control too; this is the part that cannot be
+    // bypassed.
+    if !registry.0.get_running_claude_sessions()?.is_empty() {
+        return Err("Cannot switch profile while a session is running".to_string());
+    }
+
+    let selected = match &name {
+        Some(n) => {
+            Some(instance_path_for(n).ok_or_else(|| format!("CCS profile '{}' was not found", n))?)
+        }
+        None => None,
+    };
+
+    {
+        let conn = db.0.lock().map_err(|e| e.to_string())?;
+        match &name {
+            Some(n) => conn.execute(
+                "INSERT INTO app_settings (key, value) VALUES (?1, ?2)
+                 ON CONFLICT(key) DO UPDATE SET value = ?2",
+                params![ACTIVE_PROFILE_KEY, n],
+            ),
+            None => conn.execute(
+                "DELETE FROM app_settings WHERE key = ?1",
+                params![ACTIVE_PROFILE_KEY],
+            ),
+        }
+        .map_err(|e| format!("Failed to store the active CCS profile: {}", e))?;
+    }
+
+    crate::claude_config::init(selected.as_deref());
+
+    // Checkpoints live under the configuration directory, so the state that was
+    // handed the old one at startup has to be told about the new one.
+    if let Ok(dir) = crate::claude_config::active_dir().canonicalize() {
+        checkpoint_state.set_claude_dir(dir).await;
+    }
+
+    Ok(())
 }
 
 #[cfg(test)]
