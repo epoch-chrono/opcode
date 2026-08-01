@@ -1,0 +1,36 @@
+# Dependabot keeps the two dependency trees and the workflow actions current.
+# The OSV job in security.yml is the gate; this is what stops it from being a
+# gate nobody can pass.
+version: 2
+
+updates:
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # One PR for the routine patch/minor churn; majors still come separately
+      # so they get read properly.
+      cargo-minor-patch:
+        update-types: [minor, patch]
+
+  # Caveat: Dependabot does not understand bun.lock. It will update
+  # package.json and package-lock.json and leave bun.lock behind — which is the
+  # lockfile CI installs from. Run `bun install` on the Dependabot branch before
+  # merging, or the update never reaches the build. The OSV job scans both
+  # lockfiles, so the drift shows up rather than passing silently.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

@@ -1,0 +1,124 @@
+# Advisory quality gates. They run on PRs and NEVER block (continue-on-error).
+# This does not replace security.yml — that one blocks by design. This is the
+# team's standardised baseline, redundant on purpose (defence in depth).
+name: Quality Gates (advisory)
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # CONTRIBUTING.md asks contributors to run clippy, but no workflow ever did.
+  # pr-check.yml already covers `bun run check`, so this closes the Rust half.
+  lint-test:
+    name: Lint + Tests (cargo)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            pkg-config \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Setup Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: cargo fmt (check)
+        continue-on-error: true
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - name: cargo clippy
+        continue-on-error: true
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets
+      - name: cargo test
+        continue-on-error: true
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+  secret-scan:
+    name: Secret Scan (gitleaks)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      # gitleaks straight from the image (--redact masks the values); advisory:
+      # the job never fails.
+      - name: gitleaks
+        continue-on-error: true
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 \
+            detect --source /repo --redact --no-banner --exit-code 0 --report-path /repo/gitleaks-report.json || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: gitleaks-report
+          path: gitleaks-report.json
+          if-no-files-found: ignore
+
+  sast:
+    name: SAST (Semgrep OSS)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    container:
+      image: semgrep/semgrep:1.169.0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: semgrep
+        continue-on-error: true
+        run: semgrep scan --config p/secrets --config p/security-audit --metrics=off . || true
+
+  # Advisory counterpart of the blocking OSV job: reports everything, including
+  # what osv-scanner.toml accepts, so an exception never quietly becomes
+  # invisible.
+  dependencies:
+    name: Dependencies (OSV, full report)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install osv-scanner
+        run: |
+          curl -sSfL -o /usr/local/bin/osv-scanner \
+            https://github.com/google/osv-scanner/releases/download/v2.4.0/osv-scanner_linux_amd64
+          chmod +x /usr/local/bin/osv-scanner
+      - name: Scan lockfiles (including accepted advisories)
+        continue-on-error: true
+        run: |
+          # Empty config: deliberately ignores osv-scanner.toml so accepted
+          # advisories still show up in this report.
+          : > /tmp/empty-osv.toml
+          osv-scanner scan source --recursive --config /tmp/empty-osv.toml . 2>&1 | tee /tmp/osv-full.txt || true
+          {
+            echo "### OSV — full report (accepted advisories included)"
+            echo '```'
+            cat /tmp/osv-full.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Second opinion on dependencies, from a different database, plus the config
+  # scanning OSV does not do (Dockerfiles, CI, IaC misconfiguration).
+  trivy:
+    name: Dependency + Config Scan (Trivy)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: trivy
+        continue-on-error: true
+        run: |
+          docker run --rm -v "$PWD:/repo" aquasec/trivy:0.72.0 \
+            fs --scanners vuln,config --severity HIGH,CRITICAL --exit-code 0 /repo || true

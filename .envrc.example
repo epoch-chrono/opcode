@@ -1,0 +1,16 @@
+# .envrc.example — direnv configuration for opcode
+# Copy and adjust: cp .envrc.example .envrc
+# Then: direnv allow
+#
+# NEVER commit .envrc — it is gitignored.
+#
+# No secrets belong here. Web-mode settings are the only thing worth keeping
+# local, and even those are optional: opcode-web generates and prints its own
+# token when OPCODE_WEB_TOKEN is unset.
+
+source_up_if_exists
+
+# Uncomment to pin a stable token for local web-mode sessions instead of a new
+# one on every start. Treat it like a password: it is the only thing between a
+# reachable port and code execution on this machine.
+# export OPCODE_WEB_TOKEN="$(openssl rand -hex 32)"

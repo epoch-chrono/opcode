@@ -11,69 +11,79 @@ on:
         required: true
         type: string
 
+# Read-only by default. Only create-release needs write, and it asks for it
+# there — the reusable build workflows never see a writable token.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   # Build jobs for each platform
   build-linux:
     uses: ./.github/workflows/build-linux.yml
     secrets: inherit
-  
+
   build-macos:
     uses: ./.github/workflows/build-macos.yml
     secrets: inherit
-  
+
 
   # Create release after all builds complete
   create-release:
     name: Create Release
     needs: [build-linux, build-macos]
     runs-on: ubuntu-latest
-    
+    permissions:
+      contents: write
+
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Determine version
         id: version
+        # Values reach the script through env, never through ${{ }}
+        # interpolation: expressions are substituted into the script text before
+        # the shell runs, so a crafted input would execute as code.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "$EVENT_NAME" = "push" ]; then
             VERSION="${GITHUB_REF#refs/tags/}"
           else
-            VERSION="${{ inputs.version }}"
+            VERSION="$INPUT_VERSION"
           fi
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Version: $VERSION"
-      
+
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
           path: artifacts
-      
+
       - name: Prepare release assets
         run: |
           mkdir -p release-assets
-          
+
           # Linux artifacts
           if [ -d "artifacts/linux-x86_64" ]; then
             cp artifacts/linux-x86_64/*.deb release-assets/opcode_${{ steps.version.outputs.version }}_linux_x86_64.deb || true
             cp artifacts/linux-x86_64/*.AppImage release-assets/opcode_${{ steps.version.outputs.version }}_linux_x86_64.AppImage || true
           fi
-          
+
           # macOS artifacts
           if [ -d "artifacts/macos-universal" ]; then
             cp artifacts/macos-universal/opcode.dmg release-assets/opcode_${{ steps.version.outputs.version }}_macos_universal.dmg || true
             cp artifacts/macos-universal/opcode.app.zip release-assets/opcode_${{ steps.version.outputs.version }}_macos_universal.app.tar.gz || true
           fi
-          
+
           # Create source code archives
           # Clean version without 'v' prefix for archive names
           CLEAN_VERSION="${{ steps.version.outputs.version }}"
           CLEAN_VERSION="${CLEAN_VERSION#v}"
-          
+
           # Create source code archives (excluding .git and other unnecessary files)
           echo "Creating source code archives..."
-          
+
           # Create a clean export of the repository
           git archive --format=tar.gz --prefix=opcode-${CLEAN_VERSION}/ -o release-assets/opcode-${CLEAN_VERSION}.tar.gz HEAD
           git archive --format=zip --prefix=opcode-${CLEAN_VERSION}/ -o release-assets/opcode-${CLEAN_VERSION}.zip HEAD
@@ -86,9 +96,9 @@ jobs:
             fi
           done
           cd ..
-      
+
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
         with:
           tag_name: ${{ steps.version.outputs.version }}
           name: opcode ${{ steps.version.outputs.version }}
@@ -117,4 +127,3 @@ jobs:
 
             - macOS: Open the `.dmg` and drag opcode to Applications.
             - Linux: `chmod +x` the `.AppImage` and run it, or install the `.deb` on Debian/Ubuntu.
-            

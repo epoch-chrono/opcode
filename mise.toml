@@ -1,0 +1,11 @@
+# mise.toml — guardrail tooling for opcode
+# Install everything: mise install
+#
+# Scoped to the security guardrails only. The build toolchain (Rust, Bun) stays
+# with shell.nix / rust-toolchain so this file never competes with it.
+
+[tools]
+pre-commit = "4.6.1"
+gitleaks = "8.30.1"
+semgrep = "1.169.0"
+actionlint = "1.7.12"

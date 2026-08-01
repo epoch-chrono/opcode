@@ -1,0 +1,116 @@
+# osv-scanner.toml — accepted dependency advisories
+#
+# Read by the blocking "Dependencies — OSV" job in .github/workflows/security.yml.
+# The advisory job in quality-gates.yml deliberately ignores this file, so
+# nothing accepted here ever becomes invisible.
+#
+# Rules for adding an entry:
+#   1. Only when there is genuinely no fixed version to move to. If a fix
+#      exists, take the fix.
+#   2. Always state why, and always set ignoreUntil so the exception expires
+#      and gets re-argued instead of rotting.
+#   3. Re-check on the review date. If Tauri has moved, delete the block.
+#
+# Everything below is the GTK3/unic/proc-macro layer that Tauri v2 pulls in
+# transitively on Linux. They are "crate is unmaintained" advisories, not
+# exploitable defects, and none of them can move without an upstream Tauri
+# change. Review: 2027-02-01.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0411"
+ignoreUntil = 2027-02-01
+reason = "gdkwayland-sys: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0412"
+ignoreUntil = 2027-02-01
+reason = "gdk: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0413"
+ignoreUntil = 2027-02-01
+reason = "atk: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0414"
+ignoreUntil = 2027-02-01
+reason = "gdkx11-sys: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0415"
+ignoreUntil = 2027-02-01
+reason = "gtk: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0416"
+ignoreUntil = 2027-02-01
+reason = "atk-sys: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0417"
+ignoreUntil = 2027-02-01
+reason = "gdkx11: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0418"
+ignoreUntil = 2027-02-01
+reason = "gdk-sys: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0419"
+ignoreUntil = 2027-02-01
+reason = "gtk3-macros: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0420"
+ignoreUntil = 2027-02-01
+reason = "gtk-sys: unmaintained gtk-rs GTK3 binding, transitive from Tauri v2 on Linux."
+
+# glib 0.18.5 — the one entry here that is a real defect rather than an
+# unmaintained notice. It is an unsoundness in the Iterator impls for
+# glib::VariantStrIter; this codebase never touches that API, and glib arrives
+# through the same frozen GTK3 stack.
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0429"
+ignoreUntil = 2027-02-01
+reason = "glib VariantStrIter unsoundness; API unused here, pinned by Tauri v2's GTK3 stack."
+
+[[IgnoredVulns]]
+id = "GHSA-wrw7-89jp-8q8g"
+ignoreUntil = 2027-02-01
+reason = "Same glib VariantStrIter unsoundness as RUSTSEC-2024-0429, under its GHSA id."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0436"
+ignoreUntil = 2027-02-01
+reason = "paste: unmaintained proc-macro crate, transitive from the Tauri dependency tree."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+ignoreUntil = 2027-02-01
+reason = "proc-macro-error: unmaintained, transitive from the Tauri dependency tree."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2025-0075"
+ignoreUntil = 2027-02-01
+reason = "unic-char-range: unmaintained, transitive from the Tauri dependency tree."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2025-0080"
+ignoreUntil = 2027-02-01
+reason = "unic-common: unmaintained, transitive from the Tauri dependency tree."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2025-0081"
+ignoreUntil = 2027-02-01
+reason = "unic-char-property: unmaintained, transitive from the Tauri dependency tree."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2025-0098"
+ignoreUntil = 2027-02-01
+reason = "unic-ucd-version: unmaintained, transitive from the Tauri dependency tree."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2025-0100"
+ignoreUntil = 2027-02-01
+reason = "unic-ucd-ident: unmaintained, transitive from the Tauri dependency tree."
