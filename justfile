@@ -63,20 +63,25 @@ quick: build-frontend
 # Full rebuild from scratch
 rebuild: clean build run
 
-# Run web server mode for phone access
+# Run web server mode (loopback only - prints the access token URL)
 web: build-frontend
     cd src-tauri && cargo run --bin opcode-web
 
-# Run web server on custom port
+# Run web server on custom port (loopback only)
 web-port PORT: build-frontend
     cd src-tauri && cargo run --bin opcode-web -- --port {{PORT}}
+
+# Expose the web server on the network for phone access (token still required)
+web-lan: build-frontend
+    cd src-tauri && cargo run --bin opcode-web -- --host 0.0.0.0
 
 # Get local IP for phone access
 ip:
     @echo "🌐 Your PC's IP addresses:"
     @ip route get 1.1.1.1 | grep -oP 'src \K\S+' || echo "Could not detect IP"
     @echo ""
-    @echo "📱 Use this IP on your phone: http://YOUR_IP:8080"
+    @echo "📱 Run 'just web-lan', then open http://YOUR_IP:8080/?token=... on your phone"
+    @echo "   (the server prints the token URL on startup)"
 
 # Show build information
 info:
@@ -89,7 +94,8 @@ info:
     @echo ""
     @echo "💡 Common commands:"
     @echo "  just run      - Build and run (desktop)"
-    @echo "  just web      - Run web server for phone access"
+    @echo "  just web      - Run web server (loopback only)"
+    @echo "  just web-lan  - Run web server on the network, for phone access"
     @echo "  just quick    - Quick build and run"
     @echo "  just rebuild  - Full clean rebuild"
     @echo "  just shell    - Enter Nix environment"

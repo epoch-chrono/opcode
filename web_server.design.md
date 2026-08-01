@@ -122,9 +122,34 @@ nix-shell --run 'just web'
 
 ### Production Considerations
 - **Binary Location**: Checks bundled binary first, falls back to system PATH
-- **CORS**: Configured for phone browser access
 - **Error Handling**: Comprehensive logging and graceful failures
 - **Session Cleanup**: Proper WebSocket session management
+
+### Security Model
+
+Every request reaches Claude through this server, so the defaults are restrictive
+and each relaxation is an explicit flag.
+
+- **Bind address**: loopback (`127.0.0.1`) by default. `--host 0.0.0.0` exposes it
+  on the network and prints a warning.
+- **Access token**: required on every route, including static assets and the
+  WebSocket. Supplied via `Authorization: Bearer`, the `opcode_token` cookie, or a
+  one-shot `?token=` query that the server trades for an HttpOnly cookie. Generated
+  at startup and printed as a ready-to-open URL; override with `--token` /
+  `OPCODE_WEB_TOKEN`.
+- **Same-origin enforcement**: requests carrying an `Origin` that does not match the
+  `Host` are rejected with 403. CORS does not cover WebSocket upgrades, so without
+  this any page the user visits could open a socket and drive Claude through it
+  (cross-site WebSocket hijacking). There is no CORS layer: the frontend is served
+  from this same origin.
+- **Permission prompts**: `--dangerously-skip-permissions` is opt-in
+  (`--dangerously-skip-permissions` / `OPCODE_WEB_DANGEROUSLY_SKIP_PERMISSIONS`).
+  With it, any client holding the token runs tools unattended, as this user, in any
+  directory it names.
+
+The token is the only thing between a reachable port and code execution. Treat
+`--host 0.0.0.0` as publishing a shell, and prefer a tunnel with its own
+authentication over exposing the port directly.
 
 ## Debugging Features
 

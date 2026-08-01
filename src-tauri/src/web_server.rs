@@ -1,8 +1,9 @@
 use axum::extract::ws::{Message, WebSocket};
-use axum::http::Method;
+use axum::http::{header, HeaderMap, StatusCode, Uri};
 use axum::{
-    extract::{Path, State as AxumState, WebSocketUpgrade},
-    response::{Html, Json, Response},
+    extract::{Path, Request, State as AxumState, WebSocketUpgrade},
+    middleware::{self, Next},
+    response::{Html, IntoResponse, Json, Response},
     routing::get,
     Router,
 };
@@ -10,11 +11,10 @@ use chrono;
 use futures_util::{SinkExt, StreamExt};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
-use std::net::SocketAddr;
+use std::net::{IpAddr, SocketAddr};
 use std::sync::Arc;
 use tokio::net::TcpListener;
 use tokio::sync::Mutex;
-use tower_http::cors::{Any, CorsLayer};
 use tower_http::services::ServeDir;
 use which;
 
@@ -64,6 +64,148 @@ pub struct AppState {
     // Track active WebSocket sessions for Claude execution
     pub active_sessions:
         Arc<Mutex<std::collections::HashMap<String, tokio::sync::mpsc::Sender<String>>>>,
+    // Shared secret required on every request (Authorization header, cookie or ?token=)
+    pub token: Arc<String>,
+    // Whether Claude may be run with --dangerously-skip-permissions from web mode
+    pub skip_permissions: bool,
+}
+
+/// Settings for the web server. Defaults are deliberately conservative: loopback
+/// only, permission prompts left enabled, access token required.
+pub struct WebServerConfig {
+    /// Interface to bind to. Use "0.0.0.0" to expose the server on the network.
+    pub host: String,
+    pub port: u16,
+    /// Access token. Generated at startup when None.
+    pub token: Option<String>,
+    /// Run Claude with --dangerously-skip-permissions. Grants every client with
+    /// the token full unattended execution rights on this machine.
+    pub skip_permissions: bool,
+}
+
+impl Default for WebServerConfig {
+    fn default() -> Self {
+        Self {
+            host: "127.0.0.1".to_string(),
+            port: 8080,
+            token: None,
+            skip_permissions: false,
+        }
+    }
+}
+
+const TOKEN_COOKIE: &str = "opcode_token";
+
+/// 256 bits of CSPRNG output, hex encoded (uuid v4 is backed by getrandom).
+fn generate_token() -> String {
+    format!(
+        "{}{}",
+        uuid::Uuid::new_v4().simple(),
+        uuid::Uuid::new_v4().simple()
+    )
+}
+
+fn constant_time_eq(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len() != b.len() {
+        return false;
+    }
+    a.iter().zip(b).fold(0u8, |acc, (x, y)| acc | (x ^ y)) == 0
+}
+
+fn token_from_authorization(headers: &HeaderMap) -> Option<String> {
+    headers
+        .get(header::AUTHORIZATION)?
+        .to_str()
+        .ok()?
+        .strip_prefix("Bearer ")
+        .map(|token| token.trim().to_string())
+}
+
+fn token_from_cookie(headers: &HeaderMap) -> Option<String> {
+    headers
+        .get(header::COOKIE)?
+        .to_str()
+        .ok()?
+        .split(';')
+        .filter_map(|cookie| cookie.split_once('='))
+        .find(|(name, _)| name.trim() == TOKEN_COOKIE)
+        .map(|(_, value)| value.trim().to_string())
+}
+
+fn token_from_query(uri: &Uri) -> Option<String> {
+    uri.query()?
+        .split('&')
+        .filter_map(|pair| pair.split_once('='))
+        .find(|(key, _)| *key == "token")
+        .map(|(_, value)| value.to_string())
+}
+
+/// Reject cross-origin browser requests. CORS does not cover WebSocket upgrades,
+/// so without this any page the user visits could open a socket to this server
+/// and drive Claude through it (cross-site WebSocket hijacking). Requests with no
+/// Origin header are not browser-initiated and are left to token authentication.
+fn origin_is_same_site(headers: &HeaderMap, uri: &Uri) -> bool {
+    let origin = match headers.get(header::ORIGIN) {
+        None => return true,
+        Some(value) => match value.to_str() {
+            Ok(origin) => origin,
+            Err(_) => return false,
+        },
+    };
+
+    let origin_authority = match origin.split_once("://") {
+        Some((_, authority)) => authority.trim_end_matches('/'),
+        None => return false,
+    };
+
+    headers
+        .get(header::HOST)
+        .and_then(|host| host.to_str().ok())
+        .or_else(|| uri.authority().map(|authority| authority.as_str()))
+        .map(|host| host.eq_ignore_ascii_case(origin_authority))
+        .unwrap_or(false)
+}
+
+/// Gate every route behind the access token and a same-origin check.
+async fn auth_middleware(
+    AxumState(state): AxumState<AppState>,
+    request: Request,
+    next: Next,
+) -> Response {
+    let headers = request.headers().clone();
+    let uri = request.uri().clone();
+
+    if !origin_is_same_site(&headers, &uri) {
+        return (StatusCode::FORBIDDEN, "cross-origin request rejected").into_response();
+    }
+
+    let query_token = token_from_query(&uri);
+    let presented = token_from_authorization(&headers)
+        .or_else(|| token_from_cookie(&headers))
+        .or_else(|| query_token.clone());
+
+    match presented {
+        Some(token) if constant_time_eq(&token, &state.token) => {}
+        _ => return (StatusCode::UNAUTHORIZED, "missing or invalid access token").into_response(),
+    }
+
+    let mut response = next.run(request).await;
+
+    // Trade the bootstrap ?token=... for a cookie so the secret stops travelling
+    // in URLs, Referer headers and browser history.
+    if query_token.is_some() {
+        if let Ok(cookie) = format!(
+            "{}={}; Path=/; HttpOnly; SameSite=Strict",
+            TOKEN_COOKIE, state.token
+        )
+        .parse()
+        {
+            response.headers_mut().insert(header::SET_COOKIE, cookie);
+        }
+    }
+
+    response
 }
 
 #[derive(Debug, Deserialize)]
@@ -441,6 +583,24 @@ async fn claude_websocket_handler(socket: WebSocket, state: AppState) {
     println!("[TRACE] WebSocket handler ended for session {}", session_id);
 }
 
+/// Flags shared by every Claude invocation in web mode.
+///
+/// --dangerously-skip-permissions is opt-in on purpose: with it, anyone holding
+/// the access token can run tools unattended, as this user, in any directory.
+fn claude_stream_args(model: &str, skip_permissions: bool) -> Vec<String> {
+    let mut args = vec![
+        "--model".to_string(),
+        model.to_string(),
+        "--output-format".to_string(),
+        "stream-json".to_string(),
+        "--verbose".to_string(),
+    ];
+    if skip_permissions {
+        args.push("--dangerously-skip-permissions".to_string());
+    }
+    args
+}
+
 // Claude command execution functions for WebSocket streaming
 async fn execute_claude_command(
     project_path: String,
@@ -483,17 +643,9 @@ async fn execute_claude_command(
     // Create Claude command
     println!("[TRACE] Creating Claude command...");
     let mut cmd = Command::new(&claude_path);
-    let args = [
-        "-p",
-        &prompt,
-        "--model",
-        &model,
-        "--output-format",
-        "stream-json",
-        "--verbose",
-        "--dangerously-skip-permissions",
-    ];
-    cmd.args(args);
+    let mut args = vec!["-p".to_string(), prompt.clone()];
+    args.extend(claude_stream_args(&model, state.skip_permissions));
+    cmd.args(&args);
     cmd.current_dir(&project_path);
     cmd.stdout(std::process::Stdio::piped());
     cmd.stderr(std::process::Stdio::piped());
@@ -595,17 +747,13 @@ async fn continue_claude_command(
 
     // Create continue command
     let mut cmd = Command::new(&claude_path);
-    cmd.args([
-        "-c", // Continue flag
-        "-p",
-        &prompt,
-        "--model",
-        &model,
-        "--output-format",
-        "stream-json",
-        "--verbose",
-        "--dangerously-skip-permissions",
-    ]);
+    let mut args = vec![
+        "-c".to_string(), // Continue flag
+        "-p".to_string(),
+        prompt.clone(),
+    ];
+    args.extend(claude_stream_args(&model, state.skip_permissions));
+    cmd.args(&args);
     cmd.current_dir(&project_path);
     cmd.stdout(std::process::Stdio::piped());
     cmd.stderr(std::process::Stdio::piped());
@@ -682,19 +830,14 @@ async fn resume_claude_command(
     // Create resume command
     println!("[resume_claude_command] Creating command...");
     let mut cmd = Command::new(&claude_path);
-    let args = [
-        "--resume",
-        &claude_session_id,
-        "-p",
-        &prompt,
-        "--model",
-        &model,
-        "--output-format",
-        "stream-json",
-        "--verbose",
-        "--dangerously-skip-permissions",
+    let mut args = vec![
+        "--resume".to_string(),
+        claude_session_id.clone(),
+        "-p".to_string(),
+        prompt.clone(),
     ];
-    cmd.args(args);
+    args.extend(claude_stream_args(&model, state.skip_permissions));
+    cmd.args(&args);
     cmd.current_dir(&project_path);
     cmd.stdout(std::process::Stdio::piped());
     cmd.stderr(std::process::Stdio::piped());
@@ -767,16 +910,29 @@ async fn send_to_session(state: &AppState, session_id: &str, message: String) {
 }
 
 /// Create the web server
-pub async fn create_web_server(port: u16) -> Result<(), Box<dyn std::error::Error>> {
-    let state = AppState {
-        active_sessions: Arc::new(Mutex::new(std::collections::HashMap::new())),
+pub async fn create_web_server(config: WebServerConfig) -> Result<(), Box<dyn std::error::Error>> {
+    let host: IpAddr = config
+        .host
+        .parse()
+        .map_err(|_| format!("invalid host '{}' - expected an IP address", config.host))?;
+
+    let token = match config.token {
+        Some(token) if token.trim().len() < 16 => {
+            return Err("access token must be at least 16 characters".into())
+        }
+        Some(token) => token.trim().to_string(),
+        None => generate_token(),
     };
 
-    // CORS layer to allow requests from phone browsers
-    let cors = CorsLayer::new()
-        .allow_origin(Any)
-        .allow_methods([Method::GET, Method::POST, Method::PUT, Method::DELETE])
-        .allow_headers(Any);
+    let state = AppState {
+        active_sessions: Arc::new(Mutex::new(std::collections::HashMap::new())),
+        token: Arc::new(token.clone()),
+        skip_permissions: config.skip_permissions,
+    };
+
+    // No CORS layer: the frontend is served from this same origin, and every
+    // request is required to be same-origin by auth_middleware. A permissive
+    // CORS policy here would only widen the attack surface.
 
     // Create router with API endpoints
     let app = Router::new()
@@ -825,12 +981,38 @@ pub async fn create_web_server(port: u16) -> Result<(), Box<dyn std::error::Erro
         // Serve static assets
         .nest_service("/assets", ServeDir::new("../dist/assets"))
         .nest_service("/vite.svg", ServeDir::new("../dist/vite.svg"))
-        .layer(cors)
+        .layer(middleware::from_fn_with_state(
+            state.clone(),
+            auth_middleware,
+        ))
         .with_state(state);
 
-    let addr = SocketAddr::from(([0, 0, 0, 0], port));
-    println!("🌐 Web server running on http://0.0.0.0:{}", port);
-    println!("📱 Access from phone: http://YOUR_PC_IP:{}", port);
+    let addr = SocketAddr::new(host, config.port);
+    let display_host = if host.is_unspecified() {
+        "YOUR_PC_IP".to_string()
+    } else {
+        host.to_string()
+    };
+
+    println!("🌐 Web server running on http://{}", addr);
+    println!("🔑 Open this URL - the token is required on every request:");
+    println!(
+        "   http://{}:{}/?token={}",
+        display_host, config.port, token
+    );
+
+    if host.is_unspecified() {
+        println!(
+            "⚠️  Bound to all interfaces: anyone who can reach this port and learns \
+             the token can drive Claude on this machine."
+        );
+    }
+    if config.skip_permissions {
+        println!(
+            "⚠️  --dangerously-skip-permissions is ON: authenticated clients run tools \
+             unattended, as this user, in any directory they name."
+        );
+    }
 
     let listener = TcpListener::bind(addr).await?;
     axum::serve(listener, app).await?;
@@ -839,9 +1021,105 @@ pub async fn create_web_server(port: u16) -> Result<(), Box<dyn std::error::Erro
 }
 
 /// Start web server mode (alternative to Tauri GUI)
-pub async fn start_web_mode(port: Option<u16>) -> Result<(), Box<dyn std::error::Error>> {
-    let port = port.unwrap_or(8080);
-
+pub async fn start_web_mode(config: WebServerConfig) -> Result<(), Box<dyn std::error::Error>> {
     println!("🚀 Starting Opcode in web server mode...");
-    create_web_server(port).await
+    create_web_server(config).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn headers(pairs: &[(&str, &str)]) -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        for (name, value) in pairs {
+            headers.insert(
+                axum::http::HeaderName::from_bytes(name.as_bytes()).unwrap(),
+                value.parse().unwrap(),
+            );
+        }
+        headers
+    }
+
+    #[test]
+    fn permission_prompts_stay_on_by_default() {
+        let args = claude_stream_args("sonnet", false);
+        assert!(!args.iter().any(|a| a == "--dangerously-skip-permissions"));
+    }
+
+    #[test]
+    fn permission_prompts_can_be_waived_explicitly() {
+        let args = claude_stream_args("sonnet", true);
+        assert!(args.iter().any(|a| a == "--dangerously-skip-permissions"));
+    }
+
+    #[test]
+    fn web_server_defaults_to_loopback_without_skipping_permissions() {
+        let config = WebServerConfig::default();
+        assert_eq!(config.host, "127.0.0.1");
+        assert!(!config.skip_permissions);
+    }
+
+    #[test]
+    fn tokens_compare_without_early_exit() {
+        assert!(constant_time_eq("abc", "abc"));
+        assert!(!constant_time_eq("abc", "abd"));
+        assert!(!constant_time_eq("abc", "abcd"));
+    }
+
+    #[test]
+    fn token_is_read_from_every_supported_carrier() {
+        assert_eq!(
+            token_from_authorization(&headers(&[("authorization", "Bearer secret")])),
+            Some("secret".to_string())
+        );
+        assert_eq!(
+            token_from_cookie(&headers(&[("cookie", "other=1; opcode_token=secret")])),
+            Some("secret".to_string())
+        );
+        assert_eq!(
+            token_from_query(&"/?a=1&token=secret".parse::<Uri>().unwrap()),
+            Some("secret".to_string())
+        );
+        assert_eq!(token_from_query(&"/".parse::<Uri>().unwrap()), None);
+    }
+
+    #[test]
+    fn cross_origin_requests_are_rejected() {
+        let uri = "/ws/claude".parse::<Uri>().unwrap();
+
+        // Browser page on another site trying to open our WebSocket.
+        assert!(!origin_is_same_site(
+            &headers(&[("origin", "http://evil.com"), ("host", "127.0.0.1:8080")]),
+            &uri
+        ));
+
+        // The app's own frontend, served from this server.
+        assert!(origin_is_same_site(
+            &headers(&[
+                ("origin", "http://127.0.0.1:8080"),
+                ("host", "127.0.0.1:8080")
+            ]),
+            &uri
+        ));
+
+        // Behind a TLS proxy the scheme differs but the authority still matches.
+        assert!(origin_is_same_site(
+            &headers(&[
+                ("origin", "https://opcode.ngrok.app"),
+                ("host", "opcode.ngrok.app")
+            ]),
+            &uri
+        ));
+
+        // Non-browser client: no Origin to check, token auth still applies.
+        assert!(origin_is_same_site(&headers(&[("host", "x:8080")]), &uri));
+    }
+
+    #[test]
+    fn generated_tokens_are_long_and_unique() {
+        let (a, b) = (generate_token(), generate_token());
+        assert_eq!(a.len(), 64);
+        assert_ne!(a, b);
+    }
 }
