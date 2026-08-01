@@ -131,8 +131,11 @@ packages first, without which `cargo check` dies on `glib-2.0 not found`.
 
 `build-macos.yml` runs only on a release tag: it imports an Apple certificate,
 and this fork has no Actions secrets, so it fails anywhere else.
-`claude-code-review.yml` is a disabled stub — it needs a paid API key; the
-original definition is preserved as comments in the file.
+`claude-code-review.yml` and `claude.yml` are disabled stubs — both need a paid
+API key; each original definition is preserved as comments in its file. `claude.yml`
+also had an open trigger surface: it fired on issues and comments containing
+`@claude`, and the issue tracker is public, so any outsider could start a run. It
+only ever cost nothing because the repository has no Actions secrets.
 
 Known, deliberately unfixed: `.github/actionlint.yaml` registers the retired
 `macos-13` runner so the linter passes. The Intel leg of the macOS build has no
