@@ -18,8 +18,11 @@
 - Never use `--no-verify`. If a pre-commit hook fires, fix the cause.
 - `cargo check` and `cargo build` need `dist/` to exist. It exists now; if a clean checkout is used, run `bun run build` first.
 - The existing 41 Rust tests must still pass at every commit.
+- **Test counts multiply across targets.** `cargo test` builds three test binaries — `src/lib.rs` (16), `src/main.rs` (9), `src/web_main.rs` (16) — and `main.rs` is the smaller one only because it does not declare `web_server`. Both `claude_config` and `commands` are declared in all three crate roots, so **every test added to them is counted three times**. Five new tests raise the total by fifteen, not five. The "Expected" counts below already account for this; a lower number means a module declaration was missed.
 - Tests use `std` only — `src-tauri/Cargo.toml` has no `[dev-dependencies]` section, and this plan does not add one.
 - **Only user-scoped `.claude` paths change.** The seven project-scoped ones (`commands/claude.rs:2074,2078,2124,2131`, `commands/slash_commands.rs:260,358`, `commands/agents.rs:698`) build `<project>/.claude` and must be left exactly as they are.
+- **Binary discovery does not follow the configuration directory.** `claude_binary.rs:370` and `:443` build `~/.claude/local/claude` to find the *executable*. No CCS instance directory contains a `local/claude`, so pointing these at the active profile would search where the binary is never installed and would break discovery for anyone using the `~/.claude/local` installer. Leave both alone — this is decided, not overlooked.
+- **`commands/mcp.rs:472-484` is Claude Desktop, not Claude Code.** It reads `claude_desktop_config.json` under `Library/Application Support/Claude`. Home-based and named "Claude", so it reads like a missed user-scoped site. It is a different application. Leave it alone.
 - `src-tauri/src/main.rs`, `src-tauri/src/web_main.rs` and `src-tauri/src/lib.rs` each declare the module list separately. A new root module must be added to **all three** or one of the two binaries fails to compile.
 
 ---
@@ -35,9 +38,9 @@
 | `src-tauri/src/main.rs` | Add `mod claude_config;`, resolve the stored profile at startup, register the four commands |
 | `src-tauri/src/web_main.rs` | Add `mod claude_config;`, initialise from the environment only |
 | `src-tauri/src/commands/claude.rs` | `get_claude_dir` delegates; spawn sets `CLAUDE_CONFIG_DIR`; debug log stops printing values |
-| `src-tauri/src/claude_binary.rs` | Spawn sets `CLAUDE_CONFIG_DIR` |
+| `src-tauri/src/claude_binary.rs` | Spawn sets `CLAUDE_CONFIG_DIR`; debug log stops printing values (this allowlist admits the proxy variables) |
 | `src-tauri/src/commands/usage.rs` | Four sites delegate |
-| `src-tauri/src/commands/agents.rs` | Four sites delegate |
+| `src-tauri/src/commands/agents.rs` | Four sites delegate; **its own** spawn allowlist sets `CLAUDE_CONFIG_DIR` |
 | `src-tauri/src/commands/slash_commands.rs` | Two sites delegate |
 | `src/lib/api.ts` | `CcsProfile` type and four methods |
 | `src/components/CcsProfileSelector.tsx` | **Create.** The Popover. |
@@ -223,12 +226,12 @@ mod claude_config;
 - [ ] **Step 3: Run the new tests**
 
 Run: `cargo test --manifest-path src-tauri/Cargo.toml -- claude_config::tests`
-Expected: 5 passed.
+Expected: 5 passed in each of the three targets, 15 in total.
 
 - [ ] **Step 4: Run the whole suite**
 
 Run: `cargo test --manifest-path src-tauri/Cargo.toml`
-Expected: 46 passed (41 existing + 5 new), 0 failed.
+Expected: **56** passed, 0 failed — 41 existing plus 5 new counted once per target. If you see 46, the module was declared in only one crate root.
 
 - [ ] **Step 5: Commit**
 
@@ -464,12 +467,12 @@ pub mod ccs;
 - [ ] **Step 3: Run the new tests**
 
 Run: `cargo test --manifest-path src-tauri/Cargo.toml -- commands::ccs::tests`
-Expected: 6 passed.
+Expected: 6 passed in each of the three targets, 18 in total.
 
 - [ ] **Step 4: Run the whole suite**
 
 Run: `cargo test --manifest-path src-tauri/Cargo.toml`
-Expected: 52 passed, 0 failed.
+Expected: **74** passed, 0 failed.
 
 - [ ] **Step 5: Commit**
 
@@ -656,7 +659,7 @@ Expected: no errors. Unused-import warnings for `dirs` in a file where it is no 
 - [ ] **Step 7: Run the whole suite**
 
 Run: `cargo test --manifest-path src-tauri/Cargo.toml`
-Expected: 52 passed, 0 failed.
+Expected: **74** passed, 0 failed.
 
 - [ ] **Step 8: Commit**
 
@@ -680,13 +683,26 @@ from a project path and have nothing to do with which profile is active."
 
 **Files:**
 - Modify: `src-tauri/src/commands/claude.rs:234-290`
+- Modify: `src-tauri/src/commands/agents.rs:1646-1700`
 - Modify: `src-tauri/src/claude_binary.rs:621-660`
 
 **Interfaces:**
 - Consumes: `crate::claude_config::active_dir()` from Task 1.
 - Produces: nothing new.
 
-> This is the step without which none of the rest has any effect. Both functions filter the environment through an allowlist that drops `CLAUDE_CONFIG_DIR`, and a profile picked in the UI never reaches the environment at all — so the variable has to be set, not inherited.
+> This is the step without which none of the rest has any effect. Each of these functions filters the environment through its own allowlist that drops `CLAUDE_CONFIG_DIR`, and a profile picked in the UI never reaches the environment at all — so the variable has to be set, not inherited.
+
+**There are three independent copies of `create_command_with_env`, not one.** They were hand-copied and have already drifted: `claude_binary.rs` allows the four proxy variables through, `claude.rs` and `agents.rs` do not. Patching one and missing another is not hypothetical — it is what already happened to the proxy variables.
+
+| Copy | Feeds | Miss it and… |
+|---|---|---|
+| `commands/claude.rs:234` | `execute`/`continue`/`resume_claude_code` | the main session flow ignores the profile |
+| `commands/agents.rs:1646` | `execute_agent_run` via `create_agent_system_command` | agent runs silently use `~/.claude` |
+| `claude_binary.rs:621` | version probing, and `commands/mcp.rs:13` which delegates to it | `claude mcp add` writes servers into the wrong profile's config |
+
+`commands/mcp.rs:13` is a one-line delegate to the `claude_binary.rs` copy, so it needs no change of its own — but it is the reason that copy matters more than "version probing" suggests: every `claude mcp` invocation **writes** to the configuration directory.
+
+`web_server.rs:645/749/832` need no change: they call no `.env()` method at all, so they inherit the parent environment wholesale.
 
 - [ ] **Step 1: `commands/claude.rs` — stop logging values**
 
@@ -714,40 +730,80 @@ Immediately after the `for (key, value) in std::env::vars()` loop closes, and be
     tokio_cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
 ```
 
-- [ ] **Step 3: `claude_binary.rs` — set the variable**
+- [ ] **Step 3: `commands/agents.rs` — set the variable**
 
-In `create_command_with_env`, immediately after the `for (key, value) in std::env::vars()` loop closes, insert:
+In the `create_command_with_env` at line 1646, immediately after the `for (key, value) in std::env::vars()` loop closes, insert:
 
 ```rust
-    // Same reasoning as commands::claude::create_command_with_env: the allowlist
-    // drops this variable, so it has to be set rather than inherited.
+    // Same reasoning as commands::claude::create_command_with_env. Missing this
+    // copy would leave agent runs spawning against ~/.claude while every other
+    // part of the app followed the selected profile.
+    tokio_cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
+```
+
+This copy logs nothing inside its loop, so it needs no redaction step.
+
+- [ ] **Step 4: `claude_binary.rs` — set the variable and stop logging values**
+
+In `create_command_with_env`, replace:
+
+```rust
+            debug!("Inheriting env var: {}={}", key, value);
+```
+
+with:
+
+```rust
+            // Name only — this allowlist admits HTTP_PROXY and ALL_PROXY, whose
+            // values routinely carry credentials in the user:pass@host form.
+            debug!("Inheriting env var: {}", key);
+```
+
+Then, immediately after the `for (key, value) in std::env::vars()` loop closes, insert:
+
+```rust
+    // Same reasoning as commands::claude::create_command_with_env. This copy also
+    // backs commands::mcp, so without it `claude mcp add` writes servers into the
+    // wrong profile's configuration directory.
     cmd.env("CLAUDE_CONFIG_DIR", crate::claude_config::active_dir());
 ```
 
-- [ ] **Step 4: Verify no value-printing log remains**
+- [ ] **Step 5: Verify all three copies were changed and no value-printing log remains**
+
+Run: `rg -n 'CLAUDE_CONFIG_DIR' src-tauri/src/commands/claude.rs src-tauri/src/commands/agents.rs src-tauri/src/claude_binary.rs`
+Expected: one match in each of the three files.
 
 Run: `rg -n 'Inheriting env var' src-tauri/src`
-Expected: two matches at most, neither containing `{}={}`.
+Expected: two matches, neither containing `{}={}`.
 
-- [ ] **Step 5: Build and test**
+- [ ] **Step 6: Build and test**
 
 Run: `cargo test --manifest-path src-tauri/Cargo.toml`
-Expected: 52 passed, 0 failed.
+Expected: **74** passed, 0 failed.
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
-git add src-tauri/src/commands/claude.rs src-tauri/src/claude_binary.rs
-git commit -m "fix: pass the configuration directory to the spawned process
+git add src-tauri/src/commands/claude.rs src-tauri/src/commands/agents.rs \
+        src-tauri/src/claude_binary.rs
+git commit -m "fix: pass the configuration directory to every spawned process
 
-Both spawn paths filter the environment through an allowlist that does not
-include CLAUDE_CONFIG_DIR, so the variable was dropped on the way to the child
-and launching opcode from a shell that had already chosen a profile gave the
-child ~/.claude anyway. It is now set explicitly, which is also the only way a
-profile picked in the UI can reach the process.
+Three hand-copied allowlists filter the child environment, and none included
+CLAUDE_CONFIG_DIR, so the variable was dropped on the way to the child and
+launching opcode from a shell that had already chosen a profile gave the child
+~/.claude anyway. Setting it explicitly is also the only way a profile picked
+in the UI can reach the process.
 
-I also stopped logging inherited values. Nothing secret passes the allowlist
-today; this is so the log cannot become a leak if it ever widens."
+All three needed it, for different reasons: claude.rs backs the session flow,
+agents.rs backs agent runs, and claude_binary.rs backs commands::mcp, where
+\`claude mcp add\` writes to the configuration directory rather than only
+reading it. The copies have already drifted once — only claude_binary.rs lets
+the proxy variables through — so patching one and missing another is the
+failure mode with precedent here.
+
+I also stopped logging inherited values in the claude_binary.rs copy, whose
+allowlist admits HTTP_PROXY and ALL_PROXY; those values routinely carry
+credentials as user:pass@host."
 ```
 
 ---
@@ -926,7 +982,7 @@ Expected: no errors.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `cargo test --manifest-path src-tauri/Cargo.toml`
-Expected: 52 passed, 0 failed.
+Expected: **74** passed, 0 failed.
 
 - [ ] **Step 6: Commit**
 
@@ -1328,7 +1384,7 @@ cargo fmt --manifest-path src-tauri/Cargo.toml --check
 pre-commit run --all-files
 ```
 
-Expected: build clean; 52 tests passed; fmt clean; every hook passing.
+Expected: build clean; 74 tests passed; fmt clean; every hook passing.
 
 - [ ] **Step 4: Manual smoke test**
 

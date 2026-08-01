@@ -80,8 +80,9 @@ diff proportional to the change and lets both binaries share one resolution path
 
 ## Call sites
 
-Of the nineteen `.claude` path constructions in the Rust source, **twelve are
-user-scoped and change; the other seven are project-scoped and must not.**
+Of the twenty-one `.claude` path constructions in the Rust source, **twelve are
+user-scoped and change. Seven are project-scoped and two locate the binary; neither
+group moves.**
 
 Getting this wrong is the way this change breaks the app, so it is the thing to look
 at in review.
@@ -109,19 +110,53 @@ Both hook-settings functions also have a `"user"` arm — `commands/claude.rs:20
 `:2119` — which reaches user scope through `get_claude_dir()`. Changing that one
 helper covers both.
 
+Binary discovery — `claude_binary.rs:370` and `:443` — also stays as it is:
+
+| File | Line | What |
+|---|---|---|
+| `claude_binary.rs` | 370, 443 | `~/.claude/local/claude`, the local-installer path |
+
+These build a path to the **executable**, not to configuration. The configuration
+directory moving does not move the binary: no CCS instance directory contains a
+`local/claude`, and the binary on this machine lives at `/opt/homebrew/bin/claude`.
+Pointing discovery at the active profile's directory would search somewhere the
+binary is never installed, and would break discovery for anyone who does use the
+`~/.claude/local` installer. It is listed here because it is the one site that looks
+like it was missed rather than decided.
+
+Two further matches are neither: `commands/claude.rs:1380` compares a filename
+against the literal `".claude"` in a directory listing filter, and
+`commands/mcp.rs:472-484` reads Claude *Desktop*'s `claude_desktop_config.json` under
+`Library/Application Support/Claude` — a different application, and easy to misread
+as user-scoped because it is home-based and named "Claude".
+
 Checkpoints need no change. `CheckpointPaths::new` already takes `claude_dir` as a
 parameter (`checkpoint/mod.rs:222`) and inherits whatever the caller resolved.
 
 ## Spawning
 
-`CLAUDE_CONFIG_DIR` is added to the allowlist in both `create_command_with_env`
-functions, and is **set explicitly** to the active directory rather than merely
-inherited — inheriting alone would leave the UI selection with no effect.
+`CLAUDE_CONFIG_DIR` is **set explicitly** to the active directory rather than merely
+inherited — inheriting alone would leave the UI selection with no effect, since a
+profile picked in the UI is never in the environment to begin with.
 
-While editing that function: `commands/claude.rs:256` logs every inherited variable
-as `key=value` at debug level. Today that is harmless, because the allowlist only
-admits public values. It is redacted here as cheap defence, so the log cannot become
-a leak if the allowlist ever widens.
+There are **three** independent copies of `create_command_with_env`, not one:
+`commands/claude.rs:234` (the session flow), `commands/agents.rs:1646` (agent runs)
+and `claude_binary.rs:621` (version probing, and `commands/mcp.rs:13` which delegates
+to it). All three need the change. The last one matters more than "version probing"
+suggests, because every `claude mcp` invocation **writes** to the configuration
+directory.
+
+The copies were hand-written and have already drifted: only `claude_binary.rs` lets
+`HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY`/`ALL_PROXY` through. Patching one and missing
+another is the failure mode with precedent in this file set.
+
+`web_server.rs:645/749/832` need no change: they call no `.env()` method at all and
+inherit the parent environment wholesale.
+
+While editing: `commands/claude.rs:256` and `claude_binary.rs:647` log every inherited
+variable as `key=value` at debug level. The `claude_binary.rs` one admits the proxy
+variables, whose values routinely carry credentials as `user:pass@host`, so it is a
+live leak rather than a latent one. Both are reduced to logging the name only.
 
 ## CCS discovery
 
