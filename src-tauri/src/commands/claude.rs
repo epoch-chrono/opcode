@@ -134,13 +134,11 @@ fn find_claude_binary(app_handle: &AppHandle) -> Result<String, String> {
     crate::claude_binary::find_claude_binary(app_handle)
 }
 
-/// Gets the path to the ~/.claude directory
+/// Gets the path to the active Claude configuration directory
 fn get_claude_dir() -> Result<PathBuf> {
-    dirs::home_dir()
-        .context("Could not find home directory")?
-        .join(".claude")
+    crate::claude_config::active_dir()
         .canonicalize()
-        .context("Could not find ~/.claude directory")
+        .context("Could not find the active Claude configuration directory")
 }
 
 /// Gets the actual project path by reading the cwd from the JSONL entries
