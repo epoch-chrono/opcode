@@ -1,0 +1,3312 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 19,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": "src/components/AgentRunsList.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 201,
+      "nonEmptyLines": 182,
+      "functions": [
+        {
+          "name": "AgentRunsList",
+          "startLine": 39,
+          "endLine": 201,
+          "params": [
+            "{\n  runs,\n  onRunClick,\n  className,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AgentRunsList",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AgentRunsList",
+          "callee": "useState",
+          "lineNumber": 44
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "useTabState",
+          "lineNumber": 45
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "Math.ceil",
+          "lineNumber": 48
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "runs.slice",
+          "lineNumber": 51
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "React.useEffect",
+          "lineNumber": 54
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "setCurrentPage",
+          "lineNumber": 55
+        },
+        {
+          "caller": "formatDuration",
+          "callee": "Math.floor",
+          "lineNumber": 65
+        },
+        {
+          "caller": "formatDuration",
+          "callee": "Math.floor",
+          "lineNumber": 67
+        },
+        {
+          "caller": "formatTokens",
+          "callee": "(tokens / 1000).toFixed",
+          "lineNumber": 75
+        },
+        {
+          "caller": "formatTokens",
+          "callee": "tokens.toString",
+          "lineNumber": 77
+        },
+        {
+          "caller": "handleRunClick",
+          "callee": "onRunClick",
+          "lineNumber": 83
+        },
+        {
+          "caller": "handleRunClick",
+          "callee": "createAgentTab",
+          "lineNumber": 86
+        },
+        {
+          "caller": "handleRunClick",
+          "callee": "run.id.toString",
+          "lineNumber": 86
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "cn",
+          "lineNumber": 92
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "cn",
+          "lineNumber": 101
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "currentRuns.map",
+          "lineNumber": 103
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "cn",
+          "lineNumber": 116
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "handleRunClick",
+          "lineNumber": 120
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "renderIcon",
+          "lineNumber": 125
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "formatISOTimestamp",
+          "lineNumber": 148
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "formatDuration",
+          "lineNumber": 152
+        },
+        {
+          "caller": "AgentRunsList",
+          "callee": "formatTokens",
+          "lineNumber": 158
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Agents.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 476,
+      "nonEmptyLines": 443,
+      "functions": [
+        {
+          "name": "Agents",
+          "startLine": 22,
+          "endLine": 476,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Agents",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "Agents",
+          "callee": "useState",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Agents",
+          "callee": "useTabState",
+          "lineNumber": 33
+        },
+        {
+          "caller": "Agents",
+          "callee": "useEffect",
+          "lineNumber": 36
+        },
+        {
+          "caller": "Agents",
+          "callee": "loadAgents",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Agents",
+          "callee": "loadRunningAgents",
+          "lineNumber": 38
+        },
+        {
+          "caller": "Agents",
+          "callee": "useEffect",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Agents",
+          "callee": "setInterval",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Agents",
+          "callee": "loadRunningAgents",
+          "lineNumber": 44
+        },
+        {
+          "caller": "Agents",
+          "callee": "clearInterval",
+          "lineNumber": 47
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setLoading",
+          "lineNumber": 52
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "api.listAgents",
+          "lineNumber": 53
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setAgents",
+          "lineNumber": 54
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "console.error",
+          "lineNumber": 56
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setToast",
+          "lineNumber": 57
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setLoading",
+          "lineNumber": 59
+        },
+        {
+          "caller": "loadRunningAgents",
+          "callee": "api.listAgentRunsWithMetrics",
+          "lineNumber": 65
+        },
+        {
+          "caller": "loadRunningAgents",
+          "callee": "setRunningAgents",
+          "lineNumber": 66
+        },
+        {
+          "caller": "loadRunningAgents",
+          "callee": "console.error",
+          "lineNumber": 68
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "setToast",
+          "lineNumber": 74
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "import",
+          "lineNumber": 79
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "open",
+          "lineNumber": 83
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "Date.now",
+          "lineNumber": 95
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 96
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "setToast",
+          "lineNumber": 100
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "console.error",
+          "lineNumber": 102
+        },
+        {
+          "caller": "handleRunAgent",
+          "callee": "setToast",
+          "lineNumber": 103
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "api.deleteAgent",
+          "lineNumber": 111
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "setToast",
+          "lineNumber": 112
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "setAgents",
+          "lineNumber": 113
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "prev.filter",
+          "lineNumber": 113
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "setShowDeleteDialog",
+          "lineNumber": 114
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "setAgentToDelete",
+          "lineNumber": 115
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "console.error",
+          "lineNumber": 117
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "setToast",
+          "lineNumber": 118
+        },
+        {
+          "caller": "handleImportFromFile",
+          "callee": "openDialog",
+          "lineNumber": 124
+        },
+        {
+          "caller": "handleImportFromFile",
+          "callee": "api.importAgentFromFile",
+          "lineNumber": 133
+        },
+        {
+          "caller": "handleImportFromFile",
+          "callee": "setToast",
+          "lineNumber": 134
+        },
+        {
+          "caller": "handleImportFromFile",
+          "callee": "loadAgents",
+          "lineNumber": 135
+        },
+        {
+          "caller": "handleImportFromFile",
+          "callee": "console.error",
+          "lineNumber": 138
+        },
+        {
+          "caller": "handleImportFromFile",
+          "callee": "setToast",
+          "lineNumber": 139
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "save",
+          "lineNumber": 145
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "agent.name.toLowerCase().replace",
+          "lineNumber": 146
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "agent.name.toLowerCase",
+          "lineNumber": 146
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "invoke",
+          "lineNumber": 153
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "setToast",
+          "lineNumber": 154
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "console.error",
+          "lineNumber": 157
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "setToast",
+          "lineNumber": 158
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowCreateAgent",
+          "lineNumber": 179
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowCreateAgent",
+          "lineNumber": 181
+        },
+        {
+          "caller": "Agents",
+          "callee": "loadAgents",
+          "lineNumber": 182
+        },
+        {
+          "caller": "Agents",
+          "callee": "setEditingAgent",
+          "lineNumber": 193
+        },
+        {
+          "caller": "Agents",
+          "callee": "setEditingAgent",
+          "lineNumber": 195
+        },
+        {
+          "caller": "Agents",
+          "callee": "loadAgents",
+          "lineNumber": 196
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowGitHubBrowser",
+          "lineNumber": 228
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowCreateAgent",
+          "lineNumber": 235
+        },
+        {
+          "caller": "Agents",
+          "callee": "setToast",
+          "lineNumber": 255
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowGitHubBrowser",
+          "lineNumber": 264
+        },
+        {
+          "caller": "Agents",
+          "callee": "loadAgents",
+          "lineNumber": 266
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowGitHubBrowser",
+          "lineNumber": 267
+        },
+        {
+          "caller": "Agents",
+          "callee": "setToast",
+          "lineNumber": 268
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowDeleteDialog",
+          "lineNumber": 280
+        },
+        {
+          "caller": "Agents",
+          "callee": "e.stopPropagation",
+          "lineNumber": 287
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowDeleteDialog",
+          "lineNumber": 296
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowCreateAgent",
+          "lineNumber": 338
+        },
+        {
+          "caller": "Agents",
+          "callee": "agents.map",
+          "lineNumber": 345
+        },
+        {
+          "caller": "Agents",
+          "callee": "setEditingAgent",
+          "lineNumber": 362
+        },
+        {
+          "caller": "Agents",
+          "callee": "handleRunAgent",
+          "lineNumber": 366
+        },
+        {
+          "caller": "Agents",
+          "callee": "handleExportAgent",
+          "lineNumber": 370
+        },
+        {
+          "caller": "Agents",
+          "callee": "setAgentToDelete",
+          "lineNumber": 376
+        },
+        {
+          "caller": "Agents",
+          "callee": "setShowDeleteDialog",
+          "lineNumber": 377
+        },
+        {
+          "caller": "Agents",
+          "callee": "handleRunAgent",
+          "lineNumber": 398
+        },
+        {
+          "caller": "Agents",
+          "callee": "runningAgents.map",
+          "lineNumber": 423
+        },
+        {
+          "caller": "Agents",
+          "callee": "getStatusIcon",
+          "lineNumber": 430
+        },
+        {
+          "caller": "Agents",
+          "callee": "createAgentTab",
+          "lineNumber": 439
+        },
+        {
+          "caller": "Agents",
+          "callee": "run.id?.toString",
+          "lineNumber": 439
+        },
+        {
+          "caller": "Agents",
+          "callee": "new Date(run.created_at).toLocaleString",
+          "lineNumber": 449
+        },
+        {
+          "caller": "Agents",
+          "callee": "(run.metrics.duration_ms / 1000).toFixed",
+          "lineNumber": 453
+        },
+        {
+          "caller": "Agents",
+          "callee": "(run.duration_ms / 1000).toFixed",
+          "lineNumber": 453
+        },
+        {
+          "caller": "Agents",
+          "callee": "run.metrics.total_tokens.toLocaleString",
+          "lineNumber": 457
+        },
+        {
+          "caller": "Agents",
+          "callee": "run.total_tokens.toLocaleString",
+          "lineNumber": 457
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/AnalyticsConsent.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 235,
+      "nonEmptyLines": 212,
+      "functions": [
+        {
+          "name": "AnalyticsConsent",
+          "startLine": 16,
+          "endLine": 144,
+          "params": [
+            "{\n  open: controlledOpen,\n  onOpenChange,\n  onComplete,\n}"
+          ]
+        },
+        {
+          "name": "AnalyticsConsentBanner",
+          "startLine": 150,
+          "endLine": 235,
+          "params": [
+            "{\n  className,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AnalyticsConsent",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "AnalyticsConsentBanner",
+          "line": 150,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AnalyticsConsent",
+          "callee": "useState",
+          "lineNumber": 21
+        },
+        {
+          "caller": "AnalyticsConsent",
+          "callee": "useState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "AnalyticsConsent",
+          "callee": "useEffect",
+          "lineNumber": 27
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "analytics.initialize",
+          "lineNumber": 30
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "analytics.getSettings",
+          "lineNumber": 31
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "setInternalOpen",
+          "lineNumber": 35
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "setHasShownConsent",
+          "lineNumber": 37
+        },
+        {
+          "caller": "AnalyticsConsent",
+          "callee": "checkConsent",
+          "lineNumber": 41
+        },
+        {
+          "caller": "handleOpenChange",
+          "callee": "onOpenChange",
+          "lineNumber": 46
+        },
+        {
+          "caller": "handleOpenChange",
+          "callee": "setInternalOpen",
+          "lineNumber": 48
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "analytics.enable",
+          "lineNumber": 53
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "handleOpenChange",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "onComplete",
+          "lineNumber": 55
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "analytics.disable",
+          "lineNumber": 59
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "handleOpenChange",
+          "lineNumber": 60
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "onComplete",
+          "lineNumber": 61
+        },
+        {
+          "caller": "AnalyticsConsentBanner",
+          "callee": "useState",
+          "lineNumber": 153
+        },
+        {
+          "caller": "AnalyticsConsentBanner",
+          "callee": "useState",
+          "lineNumber": 154
+        },
+        {
+          "caller": "AnalyticsConsentBanner",
+          "callee": "useEffect",
+          "lineNumber": 156
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "analytics.initialize",
+          "lineNumber": 160
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "analytics.getSettings",
+          "lineNumber": 161
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "setVisible",
+          "lineNumber": 164
+        },
+        {
+          "caller": "checkConsent",
+          "callee": "setHasChecked",
+          "lineNumber": 166
+        },
+        {
+          "caller": "AnalyticsConsentBanner",
+          "callee": "setTimeout",
+          "lineNumber": 170
+        },
+        {
+          "caller": "AnalyticsConsentBanner",
+          "callee": "clearTimeout",
+          "lineNumber": 171
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "analytics.enable",
+          "lineNumber": 175
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "setVisible",
+          "lineNumber": 176
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "analytics.disable",
+          "lineNumber": 180
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "setVisible",
+          "lineNumber": 181
+        },
+        {
+          "caller": "AnalyticsConsentBanner",
+          "callee": "cn",
+          "lineNumber": 192
+        },
+        {
+          "caller": "AnalyticsConsentBanner",
+          "callee": "setVisible",
+          "lineNumber": 224
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/CCAgents.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 582,
+      "nonEmptyLines": 542,
+      "functions": [
+        {
+          "name": "CCAgents",
+          "startLine": 66,
+          "endLine": 582,
+          "params": [
+            "{ onBack, className }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AGENT_ICONS",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "CCAgents",
+          "line": 66,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 67
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 68
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 69
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 70
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 71
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 72
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 73
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 74
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 75
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 77
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 78
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 79
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useState",
+          "lineNumber": 80
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "useEffect",
+          "lineNumber": 84
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "loadAgents",
+          "lineNumber": 85
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "loadRuns",
+          "lineNumber": 86
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setLoading",
+          "lineNumber": 91
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setError",
+          "lineNumber": 92
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "api.listAgents",
+          "lineNumber": 93
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setAgents",
+          "lineNumber": 94
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "console.error",
+          "lineNumber": 96
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setError",
+          "lineNumber": 97
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setToast",
+          "lineNumber": 98
+        },
+        {
+          "caller": "loadAgents",
+          "callee": "setLoading",
+          "lineNumber": 100
+        },
+        {
+          "caller": "loadRuns",
+          "callee": "setRunsLoading",
+          "lineNumber": 106
+        },
+        {
+          "caller": "loadRuns",
+          "callee": "api.listAgentRuns",
+          "lineNumber": 107
+        },
+        {
+          "caller": "loadRuns",
+          "callee": "setRuns",
+          "lineNumber": 108
+        },
+        {
+          "caller": "loadRuns",
+          "callee": "console.error",
+          "lineNumber": 110
+        },
+        {
+          "caller": "loadRuns",
+          "callee": "setRunsLoading",
+          "lineNumber": 112
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "setAgentToDelete",
+          "lineNumber": 121
+        },
+        {
+          "caller": "handleDeleteAgent",
+          "callee": "setShowDeleteDialog",
+          "lineNumber": 122
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "setIsDeleting",
+          "lineNumber": 133
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "api.deleteAgent",
+          "lineNumber": 134
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "setToast",
+          "lineNumber": 135
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "loadAgents",
+          "lineNumber": 136
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "loadRuns",
+          "lineNumber": 137
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "console.error",
+          "lineNumber": 139
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "setToast",
+          "lineNumber": 140
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "setIsDeleting",
+          "lineNumber": 142
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "setShowDeleteDialog",
+          "lineNumber": 143
+        },
+        {
+          "caller": "confirmDeleteAgent",
+          "callee": "setAgentToDelete",
+          "lineNumber": 144
+        },
+        {
+          "caller": "cancelDeleteAgent",
+          "callee": "setShowDeleteDialog",
+          "lineNumber": 152
+        },
+        {
+          "caller": "cancelDeleteAgent",
+          "callee": "setAgentToDelete",
+          "lineNumber": 153
+        },
+        {
+          "caller": "handleEditAgent",
+          "callee": "setSelectedAgent",
+          "lineNumber": 157
+        },
+        {
+          "caller": "handleEditAgent",
+          "callee": "setView",
+          "lineNumber": 158
+        },
+        {
+          "caller": "handleExecuteAgent",
+          "callee": "setSelectedAgent",
+          "lineNumber": 162
+        },
+        {
+          "caller": "handleExecuteAgent",
+          "callee": "setView",
+          "lineNumber": 163
+        },
+        {
+          "caller": "handleAgentCreated",
+          "callee": "setView",
+          "lineNumber": 167
+        },
+        {
+          "caller": "handleAgentCreated",
+          "callee": "loadAgents",
+          "lineNumber": 168
+        },
+        {
+          "caller": "handleAgentCreated",
+          "callee": "setToast",
+          "lineNumber": 169
+        },
+        {
+          "caller": "handleAgentUpdated",
+          "callee": "setView",
+          "lineNumber": 173
+        },
+        {
+          "caller": "handleAgentUpdated",
+          "callee": "loadAgents",
+          "lineNumber": 174
+        },
+        {
+          "caller": "handleAgentUpdated",
+          "callee": "setToast",
+          "lineNumber": 175
+        },
+        {
+          "caller": "handleExecutionComplete",
+          "callee": "loadRuns",
+          "lineNumber": 187
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "save",
+          "lineNumber": 193
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "agent.name.toLowerCase().replace",
+          "lineNumber": 194
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "agent.name.toLowerCase",
+          "lineNumber": 194
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "invoke",
+          "lineNumber": 207
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "setToast",
+          "lineNumber": 212
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "console.error",
+          "lineNumber": 214
+        },
+        {
+          "caller": "handleExportAgent",
+          "callee": "setToast",
+          "lineNumber": 215
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "open",
+          "lineNumber": 222
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "api.importAgentFromFile",
+          "lineNumber": 236
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "setToast",
+          "lineNumber": 238
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "loadAgents",
+          "lineNumber": 239
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "console.error",
+          "lineNumber": 241
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "setToast",
+          "lineNumber": 243
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "Math.ceil",
+          "lineNumber": 248
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "agents.slice",
+          "lineNumber": 250
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setView",
+          "lineNumber": 260
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setView",
+          "lineNumber": 270
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setView",
+          "lineNumber": 281
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "handleExecutionComplete",
+          "lineNumber": 282
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "cn",
+          "lineNumber": 291
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setShowGitHubBrowser",
+          "lineNumber": 335
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setView",
+          "lineNumber": 342
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setView",
+          "lineNumber": 387
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "paginatedAgents.map",
+          "lineNumber": 396
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "renderIcon",
+          "lineNumber": 407
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "new Date(agent.created_at).toLocaleDateString",
+          "lineNumber": 413
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "handleExecuteAgent",
+          "lineNumber": 420
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "handleEditAgent",
+          "lineNumber": 430
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "handleExportAgent",
+          "lineNumber": 440
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "handleDeleteAgent",
+          "lineNumber": 450
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setCurrentPage",
+          "lineNumber": 470
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "Math.max",
+          "lineNumber": 470
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setCurrentPage",
+          "lineNumber": 481
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "Math.min",
+          "lineNumber": 481
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setToast",
+          "lineNumber": 521
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setShowGitHubBrowser",
+          "lineNumber": 529
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setShowGitHubBrowser",
+          "lineNumber": 531
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "loadAgents",
+          "lineNumber": 532
+        },
+        {
+          "caller": "CCAgents",
+          "callee": "setToast",
+          "lineNumber": 533
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ClaudeMemoriesDropdown.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 158,
+      "nonEmptyLines": 151,
+      "functions": [
+        {
+          "name": "ClaudeMemoriesDropdown",
+          "startLine": 34,
+          "endLine": 158,
+          "params": [
+            "{\n  projectPath,\n  onEditFile,\n  className,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ClaudeMemoriesDropdown",
+          "line": 34,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "useState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "useState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "useState",
+          "lineNumber": 42
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "useEffect",
+          "lineNumber": 45
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "loadClaudeMdFiles",
+          "lineNumber": 47
+        },
+        {
+          "caller": "loadClaudeMdFiles",
+          "callee": "setLoading",
+          "lineNumber": 53
+        },
+        {
+          "caller": "loadClaudeMdFiles",
+          "callee": "setError",
+          "lineNumber": 54
+        },
+        {
+          "caller": "loadClaudeMdFiles",
+          "callee": "api.findClaudeMdFiles",
+          "lineNumber": 55
+        },
+        {
+          "caller": "loadClaudeMdFiles",
+          "callee": "setFiles",
+          "lineNumber": 56
+        },
+        {
+          "caller": "loadClaudeMdFiles",
+          "callee": "console.error",
+          "lineNumber": 58
+        },
+        {
+          "caller": "loadClaudeMdFiles",
+          "callee": "setError",
+          "lineNumber": 59
+        },
+        {
+          "caller": "loadClaudeMdFiles",
+          "callee": "setLoading",
+          "lineNumber": 61
+        },
+        {
+          "caller": "formatFileSize",
+          "callee": "(bytes / 1024).toFixed",
+          "lineNumber": 67
+        },
+        {
+          "caller": "formatFileSize",
+          "callee": "(bytes / (1024 * 1024)).toFixed",
+          "lineNumber": 68
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "cn",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "setIsOpen",
+          "lineNumber": 76
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "files.map",
+          "lineNumber": 117
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "formatFileSize",
+          "lineNumber": 129
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "formatUnixTimestamp",
+          "lineNumber": 132
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "e.stopPropagation",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ClaudeMemoriesDropdown",
+          "callee": "onEditFile",
+          "lineNumber": 142
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/CreateAgent.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 357,
+      "nonEmptyLines": 336,
+      "functions": [
+        {
+          "name": "CreateAgent",
+          "startLine": 41,
+          "endLine": 357,
+          "params": [
+            "{\n  agent,\n  onBack,\n  onAgentCreated,\n  className,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateAgent",
+          "line": 41,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 49
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 50
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 51
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 52
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 53
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 54
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "useState",
+          "lineNumber": 55
+        },
+        {
+          "caller": "handleSave",
+          "callee": "name.trim",
+          "lineNumber": 60
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setError",
+          "lineNumber": 61
+        },
+        {
+          "caller": "handleSave",
+          "callee": "systemPrompt.trim",
+          "lineNumber": 65
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setError",
+          "lineNumber": 66
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setSaving",
+          "lineNumber": 71
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setError",
+          "lineNumber": 72
+        },
+        {
+          "caller": "handleSave",
+          "callee": "api.updateAgent",
+          "lineNumber": 75
+        },
+        {
+          "caller": "handleSave",
+          "callee": "api.createAgent",
+          "lineNumber": 84
+        },
+        {
+          "caller": "handleSave",
+          "callee": "onAgentCreated",
+          "lineNumber": 93
+        },
+        {
+          "caller": "handleSave",
+          "callee": "console.error",
+          "lineNumber": 95
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setError",
+          "lineNumber": 96
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setToast",
+          "lineNumber": 97
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setSaving",
+          "lineNumber": 102
+        },
+        {
+          "caller": "handleBack",
+          "callee": "confirm",
+          "lineNumber": 112
+        },
+        {
+          "caller": "handleBack",
+          "callee": "onBack",
+          "lineNumber": 115
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "cn",
+          "lineNumber": 123
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "name.trim",
+          "lineNumber": 160
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "systemPrompt.trim",
+          "lineNumber": 160
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setName",
+          "lineNumber": 207
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setShowIconPicker",
+          "lineNumber": 219
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "(() => {\n                        const Icon = ICON_MAP[selectedIcon] || ICON_MAP.bot;\n                        return (\n                          <>\n                            <Icon className=\"h-4 w-4\" />\n                            <span className=\"text-sm\">{selectedIcon}</span>\n                          </>\n                        );\n                      })",
+          "lineNumber": 223
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setModel",
+          "lineNumber": 244
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "cn",
+          "lineNumber": 247
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "cn",
+          "lineNumber": 255
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setModel",
+          "lineNumber": 268
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "cn",
+          "lineNumber": 271
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "cn",
+          "lineNumber": 279
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setDefaultTask",
+          "lineNumber": 303
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setSystemPrompt",
+          "lineNumber": 323
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setToast",
+          "lineNumber": 340
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setSelectedIcon",
+          "lineNumber": 349
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setShowIconPicker",
+          "lineNumber": 350
+        },
+        {
+          "caller": "CreateAgent",
+          "callee": "setShowIconPicker",
+          "lineNumber": 353
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ExecutionControlBar.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 92,
+      "functions": [
+        {
+          "name": "ExecutionControlBar",
+          "startLine": 19,
+          "endLine": 102,
+          "params": [
+            "{ \n  isExecuting, \n  onStop, \n  totalTokens = 0,\n  elapsedTime = 0,\n  className \n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ExecutionControlBar",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatTime",
+          "callee": "Math.floor",
+          "lineNumber": 28
+        },
+        {
+          "caller": "formatTime",
+          "callee": "secs.toFixed",
+          "lineNumber": 31
+        },
+        {
+          "caller": "formatTime",
+          "callee": "secs.toFixed",
+          "lineNumber": 33
+        },
+        {
+          "caller": "formatTokens",
+          "callee": "(tokens / 1000).toFixed",
+          "lineNumber": 39
+        },
+        {
+          "caller": "formatTokens",
+          "callee": "tokens.toString",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ExecutionControlBar",
+          "callee": "cn",
+          "lineNumber": 52
+        },
+        {
+          "caller": "ExecutionControlBar",
+          "callee": "formatTime",
+          "lineNumber": 75
+        },
+        {
+          "caller": "ExecutionControlBar",
+          "callee": "formatTokens",
+          "lineNumber": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/GitHubAgentBrowser.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 390,
+      "nonEmptyLines": 360,
+      "functions": [
+        {
+          "name": "GitHubAgentBrowser",
+          "startLine": 36,
+          "endLine": 390,
+          "params": [
+            "{\n  isOpen,\n  onClose,\n  onImportSuccess,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GitHubAgentBrowser",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useState",
+          "lineNumber": 42
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useState",
+          "lineNumber": 43
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useState",
+          "lineNumber": 44
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useState",
+          "lineNumber": 45
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useState",
+          "lineNumber": 46
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "useEffect",
+          "lineNumber": 49
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "fetchAgents",
+          "lineNumber": 51
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "fetchExistingAgents",
+          "lineNumber": 52
+        },
+        {
+          "caller": "fetchExistingAgents",
+          "callee": "api.listAgents",
+          "lineNumber": 58
+        },
+        {
+          "caller": "fetchExistingAgents",
+          "callee": "setExistingAgents",
+          "lineNumber": 59
+        },
+        {
+          "caller": "fetchExistingAgents",
+          "callee": "console.error",
+          "lineNumber": 61
+        },
+        {
+          "caller": "fetchAgents",
+          "callee": "setLoading",
+          "lineNumber": 67
+        },
+        {
+          "caller": "fetchAgents",
+          "callee": "setError",
+          "lineNumber": 68
+        },
+        {
+          "caller": "fetchAgents",
+          "callee": "api.fetchGitHubAgents",
+          "lineNumber": 69
+        },
+        {
+          "caller": "fetchAgents",
+          "callee": "setAgents",
+          "lineNumber": 70
+        },
+        {
+          "caller": "fetchAgents",
+          "callee": "console.error",
+          "lineNumber": 72
+        },
+        {
+          "caller": "fetchAgents",
+          "callee": "setError",
+          "lineNumber": 73
+        },
+        {
+          "caller": "fetchAgents",
+          "callee": "setLoading",
+          "lineNumber": 75
+        },
+        {
+          "caller": "handlePreviewAgent",
+          "callee": "setSelectedAgent",
+          "lineNumber": 80
+        },
+        {
+          "caller": "handlePreviewAgent",
+          "callee": "api.fetchGitHubAgentContent",
+          "lineNumber": 88
+        },
+        {
+          "caller": "handlePreviewAgent",
+          "callee": "setSelectedAgent",
+          "lineNumber": 89
+        },
+        {
+          "caller": "handlePreviewAgent",
+          "callee": "console.error",
+          "lineNumber": 96
+        },
+        {
+          "caller": "handlePreviewAgent",
+          "callee": "setSelectedAgent",
+          "lineNumber": 97
+        },
+        {
+          "caller": "isAgentImported",
+          "callee": "getAgentDisplayName",
+          "lineNumber": 107
+        },
+        {
+          "caller": "isAgentImported",
+          "callee": "existingAgents.some",
+          "lineNumber": 108
+        },
+        {
+          "caller": "isAgentImported",
+          "callee": "agent.name.toLowerCase",
+          "lineNumber": 109
+        },
+        {
+          "caller": "isAgentImported",
+          "callee": "agentName.toLowerCase",
+          "lineNumber": 109
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "setImporting",
+          "lineNumber": 117
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "api.importAgentFromGitHub",
+          "lineNumber": 118
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "fetchExistingAgents",
+          "lineNumber": 121
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "setSelectedAgent",
+          "lineNumber": 124
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "onImportSuccess",
+          "lineNumber": 127
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "console.error",
+          "lineNumber": 129
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "alert",
+          "lineNumber": 130
+        },
+        {
+          "caller": "handleImportAgent",
+          "callee": "setImporting",
+          "lineNumber": 132
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "agents.filter",
+          "lineNumber": 136
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "agent.name.toLowerCase().includes",
+          "lineNumber": 137
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "agent.name.toLowerCase",
+          "lineNumber": 137
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "searchQuery.toLowerCase",
+          "lineNumber": 137
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "fileName.replace(\".opcode.json\", \"\").replace(/-/g, \" \")\n      .split(\" \")\n      .map(word => word.charAt(0).toUpperCase() + word.slice(1))\n      .join",
+          "lineNumber": 141
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "fileName.replace(\".opcode.json\", \"\").replace(/-/g, \" \")\n      .split(\" \")\n      .map",
+          "lineNumber": 141
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "fileName.replace(\".opcode.json\", \"\").replace(/-/g, \" \")\n      .split",
+          "lineNumber": 141
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "fileName.replace(\".opcode.json\", \"\").replace",
+          "lineNumber": 141
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "fileName.replace",
+          "lineNumber": 141
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "word.charAt(0).toUpperCase",
+          "lineNumber": 143
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "word.charAt",
+          "lineNumber": 143
+        },
+        {
+          "caller": "getAgentDisplayName",
+          "callee": "word.slice",
+          "lineNumber": 143
+        },
+        {
+          "caller": "handleGitHubLinkClick",
+          "callee": "e.preventDefault",
+          "lineNumber": 153
+        },
+        {
+          "caller": "handleGitHubLinkClick",
+          "callee": "open",
+          "lineNumber": 155
+        },
+        {
+          "caller": "handleGitHubLinkClick",
+          "callee": "console.error",
+          "lineNumber": 157
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "setSearchQuery",
+          "lineNumber": 196
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "filteredAgents.map",
+          "lineNumber": 226
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "handlePreviewAgent",
+          "lineNumber": 235
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "(() => {\n                                  const Icon = ICON_MAP.bot;\n                                  return <Icon className=\"h-6 w-6\" />;\n                                })",
+          "lineNumber": 241
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "getAgentDisplayName",
+          "lineNumber": 247
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "isAgentImported",
+          "lineNumber": 250
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "(agent.size / 1024).toFixed",
+          "lineNumber": 258
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "e.stopPropagation",
+          "lineNumber": 267
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "handlePreviewAgent",
+          "lineNumber": 268
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "setSelectedAgent",
+          "lineNumber": 288
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "renderIcon",
+          "lineNumber": 309
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "new Date(selectedAgent.data.exported_at).toLocaleDateString",
+          "lineNumber": 346
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "setSelectedAgent",
+          "lineNumber": 357
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "isAgentImported",
+          "lineNumber": 363
+        },
+        {
+          "caller": "GitHubAgentBrowser",
+          "callee": "isAgentImported",
+          "lineNumber": 370
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/IconPicker.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 463,
+      "nonEmptyLines": 447,
+      "functions": [
+        {
+          "name": "IconPicker",
+          "startLine": 328,
+          "endLine": 453,
+          "params": [
+            "{\n  value,\n  onSelect,\n  isOpen,\n  onClose,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "IconPicker",
+          "line": 328,
+          "isDefault": false
+        },
+        {
+          "name": "AVAILABLE_ICONS",
+          "line": 456,
+          "isDefault": false
+        },
+        {
+          "name": "ICON_MAP",
+          "line": 461,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "IconPicker",
+          "callee": "useState",
+          "lineNumber": 334
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "useState",
+          "lineNumber": 335
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "useMemo",
+          "lineNumber": 338
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "searchQuery.trim",
+          "lineNumber": 339
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "searchQuery.toLowerCase",
+          "lineNumber": 341
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "Object.entries(ICON_CATEGORIES).forEach",
+          "lineNumber": 344
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "Object.entries",
+          "lineNumber": 344
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "icons.filter",
+          "lineNumber": 345
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "name.toLowerCase().includes",
+          "lineNumber": 346
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "name.toLowerCase",
+          "lineNumber": 346
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "useMemo",
+          "lineNumber": 357
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "Object.values(ICON_CATEGORIES).flat",
+          "lineNumber": 358
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "Object.values",
+          "lineNumber": 358
+        },
+        {
+          "caller": "handleSelect",
+          "callee": "onSelect",
+          "lineNumber": 362
+        },
+        {
+          "caller": "handleSelect",
+          "callee": "onClose",
+          "lineNumber": 363
+        },
+        {
+          "caller": "handleSelect",
+          "callee": "setSearchQuery",
+          "lineNumber": 364
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "setSearchQuery",
+          "lineNumber": 381
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "Object.keys",
+          "lineNumber": 390
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "Object.entries(filteredCategories).map",
+          "lineNumber": 399
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "Object.entries",
+          "lineNumber": 399
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "icons.map",
+          "lineNumber": 411
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "handleSelect",
+          "lineNumber": 418
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "setHoveredIcon",
+          "lineNumber": 419
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "setHoveredIcon",
+          "lineNumber": 420
+        },
+        {
+          "caller": "IconPicker",
+          "callee": "cn",
+          "lineNumber": 421
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/PreviewPromptDialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 113,
+      "nonEmptyLines": 106,
+      "functions": [
+        {
+          "name": "PreviewPromptDialog",
+          "startLine": 44,
+          "endLine": 113,
+          "params": [
+            "{\n  isOpen,\n  url,\n  onConfirm,\n  onCancel,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PreviewPromptDialog",
+          "line": 44,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "PreviewPromptDialog",
+          "callee": "getDomain",
+          "lineNumber": 60
+        },
+        {
+          "caller": "PreviewPromptDialog",
+          "callee": "domain.includes",
+          "lineNumber": 61
+        },
+        {
+          "caller": "PreviewPromptDialog",
+          "callee": "domain.includes",
+          "lineNumber": 61
+        },
+        {
+          "caller": "PreviewPromptDialog",
+          "callee": "onCancel",
+          "lineNumber": 64
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/RunningClaudeSessions.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 175,
+      "nonEmptyLines": 156,
+      "functions": [
+        {
+          "name": "RunningClaudeSessions",
+          "startLine": 24,
+          "endLine": 175,
+          "params": [
+            "{\n  onSessionClick,\n  className,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RunningClaudeSessions",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "useEffect",
+          "lineNumber": 32
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "loadRunningSessions",
+          "lineNumber": 33
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "setInterval",
+          "lineNumber": 36
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "clearInterval",
+          "lineNumber": 37
+        },
+        {
+          "caller": "loadRunningSessions",
+          "callee": "api.listRunningClaudeSessions",
+          "lineNumber": 42
+        },
+        {
+          "caller": "loadRunningSessions",
+          "callee": "setRunningSessions",
+          "lineNumber": 43
+        },
+        {
+          "caller": "loadRunningSessions",
+          "callee": "setError",
+          "lineNumber": 44
+        },
+        {
+          "caller": "loadRunningSessions",
+          "callee": "console.error",
+          "lineNumber": 46
+        },
+        {
+          "caller": "loadRunningSessions",
+          "callee": "setError",
+          "lineNumber": 47
+        },
+        {
+          "caller": "loadRunningSessions",
+          "callee": "setLoading",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleResumeSession",
+          "callee": "processInfo.project_path.replace",
+          "lineNumber": 61
+        },
+        {
+          "caller": "handleResumeSession",
+          "callee": "new Date(processInfo.started_at).getTime",
+          "lineNumber": 63
+        },
+        {
+          "caller": "handleResumeSession",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 70
+        },
+        {
+          "caller": "handleResumeSession",
+          "callee": "onSessionClick",
+          "lineNumber": 72
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "cn",
+          "lineNumber": 78
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "cn",
+          "lineNumber": 86
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "cn",
+          "lineNumber": 98
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "runningSessions.map",
+          "lineNumber": 110
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "handleResumeSession",
+          "lineNumber": 127
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "sessionId.substring",
+          "lineNumber": 135
+        },
+        {
+          "caller": "RunningClaudeSessions",
+          "callee": "formatISOTimestamp",
+          "lineNumber": 147
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/SessionList.optimized.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 209,
+      "nonEmptyLines": 195,
+      "exports": [
+        {
+          "name": "SessionList",
+          "line": 104,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/SessionList.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 183,
+      "nonEmptyLines": 173,
+      "functions": [
+        {
+          "name": "SessionList",
+          "startLine": 52,
+          "endLine": 183,
+          "params": [
+            "{\n  sessions,\n  projectPath,\n  onSessionClick,\n  onEditClaudeFile,\n  className,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SessionList",
+          "line": 52,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SessionList",
+          "callee": "useState",
+          "lineNumber": 59
+        },
+        {
+          "caller": "SessionList",
+          "callee": "Math.ceil",
+          "lineNumber": 62
+        },
+        {
+          "caller": "SessionList",
+          "callee": "sessions.slice",
+          "lineNumber": 65
+        },
+        {
+          "caller": "SessionList",
+          "callee": "React.useEffect",
+          "lineNumber": 68
+        },
+        {
+          "caller": "SessionList",
+          "callee": "setCurrentPage",
+          "lineNumber": 69
+        },
+        {
+          "caller": "SessionList",
+          "callee": "cn",
+          "lineNumber": 74
+        },
+        {
+          "caller": "SessionList",
+          "callee": "currentSessions.map",
+          "lineNumber": 91
+        },
+        {
+          "caller": "SessionList",
+          "callee": "cn",
+          "lineNumber": 104
+        },
+        {
+          "caller": "SessionList",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 113
+        },
+        {
+          "caller": "SessionList",
+          "callee": "onSessionClick",
+          "lineNumber": 114
+        },
+        {
+          "caller": "SessionList",
+          "callee": "new Date(session.message_timestamp).toLocaleDateString",
+          "lineNumber": 126
+        },
+        {
+          "caller": "SessionList",
+          "callee": "new Date(session.created_at * 1000).toLocaleDateString",
+          "lineNumber": 131
+        },
+        {
+          "caller": "SessionList",
+          "callee": "truncateText",
+          "lineNumber": 150
+        },
+        {
+          "caller": "SessionList",
+          "callee": "getFirstLine",
+          "lineNumber": 150
+        },
+        {
+          "caller": "SessionList",
+          "callee": "session.id.slice",
+          "lineNumber": 162
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 61,
+      "exports": [
+        {
+          "name": "Button",
+          "line": 65,
+          "isDefault": false
+        },
+        {
+          "name": "buttonVariants",
+          "line": 65,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 112,
+      "nonEmptyLines": 105,
+      "exports": [
+        {
+          "name": "Card",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "CardHeader",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "CardFooter",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "CardTitle",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "CardDescription",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "CardContent",
+          "line": 112,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 119,
+      "nonEmptyLines": 108,
+      "functions": [
+        {
+          "name": "DialogHeader",
+          "startLine": 53,
+          "endLine": 64,
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "DialogFooter",
+          "startLine": 67,
+          "endLine": 78,
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Dialog",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogPortal",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogOverlay",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogClose",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogTrigger",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogContent",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogHeader",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogFooter",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogTitle",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "DialogDescription",
+          "line": 108,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DialogHeader",
+          "callee": "cn",
+          "lineNumber": 58
+        },
+        {
+          "caller": "DialogFooter",
+          "callee": "cn",
+          "lineNumber": 72
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 10,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/pagination.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 72,
+      "nonEmptyLines": 67,
+      "functions": [
+        {
+          "name": "Pagination",
+          "startLine": 35,
+          "endLine": 72,
+          "params": [
+            "{\n  currentPage,\n  totalPages,\n  onPageChange,\n  className,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Pagination",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Pagination",
+          "callee": "cn",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Pagination",
+          "callee": "onPageChange",
+          "lineNumber": 50
+        },
+        {
+          "caller": "Pagination",
+          "callee": "onPageChange",
+          "lineNumber": 64
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/usePagination.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 123,
+      "nonEmptyLines": 104,
+      "functions": [
+        {
+          "name": "usePagination",
+          "startLine": 28,
+          "endLine": 123,
+          "params": [
+            "data",
+            "options"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "usePagination",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "usePagination",
+          "callee": "useState",
+          "lineNumber": 38
+        },
+        {
+          "caller": "usePagination",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "usePagination",
+          "callee": "Math.ceil",
+          "lineNumber": 42
+        },
+        {
+          "caller": "usePagination",
+          "callee": "useMemo",
+          "lineNumber": 45
+        },
+        {
+          "caller": "usePagination",
+          "callee": "data.slice",
+          "lineNumber": 48
+        },
+        {
+          "caller": "usePagination",
+          "callee": "useCallback",
+          "lineNumber": 52
+        },
+        {
+          "caller": "usePagination",
+          "callee": "setCurrentPage",
+          "lineNumber": 53
+        },
+        {
+          "caller": "usePagination",
+          "callee": "Math.max",
+          "lineNumber": 53
+        },
+        {
+          "caller": "usePagination",
+          "callee": "Math.min",
+          "lineNumber": 53
+        },
+        {
+          "caller": "usePagination",
+          "callee": "useCallback",
+          "lineNumber": 56
+        },
+        {
+          "caller": "usePagination",
+          "callee": "goToPage",
+          "lineNumber": 57
+        },
+        {
+          "caller": "usePagination",
+          "callee": "useCallback",
+          "lineNumber": 60
+        },
+        {
+          "caller": "usePagination",
+          "callee": "goToPage",
+          "lineNumber": 61
+        },
+        {
+          "caller": "usePagination",
+          "callee": "useCallback",
+          "lineNumber": 64
+        },
+        {
+          "caller": "usePagination",
+          "callee": "setPageSize",
+          "lineNumber": 65
+        },
+        {
+          "caller": "usePagination",
+          "callee": "setCurrentPage",
+          "lineNumber": 67
+        },
+        {
+          "caller": "usePagination",
+          "callee": "useMemo",
+          "lineNumber": 71
+        },
+        {
+          "caller": "usePagination",
+          "callee": "range.push",
+          "lineNumber": 78
+        },
+        {
+          "caller": "usePagination",
+          "callee": "range.push",
+          "lineNumber": 82
+        },
+        {
+          "caller": "usePagination",
+          "callee": "range.push",
+          "lineNumber": 85
+        },
+        {
+          "caller": "usePagination",
+          "callee": "Math.max",
+          "lineNumber": 89
+        },
+        {
+          "caller": "usePagination",
+          "callee": "Math.min",
+          "lineNumber": 90
+        },
+        {
+          "caller": "usePagination",
+          "callee": "range.push",
+          "lineNumber": 93
+        },
+        {
+          "caller": "usePagination",
+          "callee": "range.push",
+          "lineNumber": 97
+        },
+        {
+          "caller": "usePagination",
+          "callee": "range.push",
+          "lineNumber": 102
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/date-utils.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 152,
+      "nonEmptyLines": 135,
+      "functions": [
+        {
+          "name": "formatUnixTimestamp",
+          "startLine": 9,
+          "endLine": 42,
+          "params": [
+            "timestamp"
+          ]
+        },
+        {
+          "name": "formatISOTimestamp",
+          "startLine": 52,
+          "endLine": 55,
+          "params": [
+            "isoString"
+          ]
+        },
+        {
+          "name": "truncateText",
+          "startLine": 63,
+          "endLine": 66,
+          "params": [
+            "text",
+            "maxLength"
+          ]
+        },
+        {
+          "name": "getFirstLine",
+          "startLine": 73,
+          "endLine": 76,
+          "params": [
+            "text"
+          ]
+        },
+        {
+          "name": "formatTime",
+          "startLine": 79,
+          "endLine": 85,
+          "params": [
+            "date"
+          ]
+        },
+        {
+          "name": "isToday",
+          "startLine": 87,
+          "endLine": 90,
+          "params": [
+            "date"
+          ]
+        },
+        {
+          "name": "isYesterday",
+          "startLine": 92,
+          "endLine": 96,
+          "params": [
+            "date"
+          ]
+        },
+        {
+          "name": "isWithinWeek",
+          "startLine": 98,
+          "endLine": 102,
+          "params": [
+            "date"
+          ]
+        },
+        {
+          "name": "getDayName",
+          "startLine": 104,
+          "endLine": 106,
+          "params": [
+            "date"
+          ]
+        },
+        {
+          "name": "formatTimeAgo",
+          "startLine": 117,
+          "endLine": 152,
+          "params": [
+            "timestamp"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "formatUnixTimestamp",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "formatISOTimestamp",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "truncateText",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "getFirstLine",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "formatTimeAgo",
+          "line": 117,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "isToday",
+          "lineNumber": 14
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "formatTime",
+          "lineNumber": 15
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "isYesterday",
+          "lineNumber": 19
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "formatTime",
+          "lineNumber": 20
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "isWithinWeek",
+          "lineNumber": 24
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "getDayName",
+          "lineNumber": 25
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "formatTime",
+          "lineNumber": 25
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "date.getFullYear",
+          "lineNumber": 29
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "now.getFullYear",
+          "lineNumber": 29
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "date.toLocaleDateString",
+          "lineNumber": 30
+        },
+        {
+          "caller": "formatUnixTimestamp",
+          "callee": "date.toLocaleDateString",
+          "lineNumber": 37
+        },
+        {
+          "caller": "formatISOTimestamp",
+          "callee": "formatUnixTimestamp",
+          "lineNumber": 54
+        },
+        {
+          "caller": "formatISOTimestamp",
+          "callee": "Math.floor",
+          "lineNumber": 54
+        },
+        {
+          "caller": "formatISOTimestamp",
+          "callee": "date.getTime",
+          "lineNumber": 54
+        },
+        {
+          "caller": "truncateText",
+          "callee": "text.slice",
+          "lineNumber": 65
+        },
+        {
+          "caller": "getFirstLine",
+          "callee": "text.split",
+          "lineNumber": 74
+        },
+        {
+          "caller": "formatTime",
+          "callee": "date.toLocaleTimeString",
+          "lineNumber": 80
+        },
+        {
+          "caller": "isToday",
+          "callee": "date.toDateString",
+          "lineNumber": 89
+        },
+        {
+          "caller": "isToday",
+          "callee": "today.toDateString",
+          "lineNumber": 89
+        },
+        {
+          "caller": "isYesterday",
+          "callee": "yesterday.setDate",
+          "lineNumber": 94
+        },
+        {
+          "caller": "isYesterday",
+          "callee": "yesterday.getDate",
+          "lineNumber": 94
+        },
+        {
+          "caller": "isYesterday",
+          "callee": "date.toDateString",
+          "lineNumber": 95
+        },
+        {
+          "caller": "isYesterday",
+          "callee": "yesterday.toDateString",
+          "lineNumber": 95
+        },
+        {
+          "caller": "isWithinWeek",
+          "callee": "weekAgo.setDate",
+          "lineNumber": 100
+        },
+        {
+          "caller": "isWithinWeek",
+          "callee": "weekAgo.getDate",
+          "lineNumber": 100
+        },
+        {
+          "caller": "getDayName",
+          "callee": "date.toLocaleDateString",
+          "lineNumber": 105
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Date.now",
+          "lineNumber": 118
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Math.floor",
+          "lineNumber": 121
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Math.floor",
+          "lineNumber": 122
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Math.floor",
+          "lineNumber": 123
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Math.floor",
+          "lineNumber": 124
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Math.floor",
+          "lineNumber": 125
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Math.floor",
+          "lineNumber": 126
+        },
+        {
+          "caller": "formatTimeAgo",
+          "callee": "Math.floor",
+          "lineNumber": 127
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1400 @@
+{
+  "nodes": [
+    {
+      "id": "file:src-tauri/src/checkpoint/manager.rs",
+      "type": "file",
+      "name": "manager.rs",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "summary": "Core service that tracks file and message state for a Claude Code session and coordinates checkpoint creation, restoration, and forking via CheckpointStorage.",
+      "tags": [
+        "checkpoint",
+        "state-management",
+        "service",
+        "session"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:new",
+      "type": "function",
+      "name": "new",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        29,
+        61
+      ],
+      "summary": "Constructs a CheckpointManager for a given project/session, initializing its file tracker, storage backend, and timeline.",
+      "tags": [
+        "constructor",
+        "checkpoint"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:track_message",
+      "type": "function",
+      "name": "track_message",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        64,
+        86
+      ],
+      "summary": "Records an incoming JSONL session message into the manager's in-memory buffer for later checkpoint metadata extraction.",
+      "tags": [
+        "checkpoint",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:track_tool_operation",
+      "type": "function",
+      "name": "track_tool_operation",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        89,
+        105
+      ],
+      "summary": "Tracks a tool invocation (name and input) as part of the current checkpoint's activity log.",
+      "tags": [
+        "checkpoint",
+        "tool-tracking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:track_file_modification",
+      "type": "function",
+      "name": "track_file_modification",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        108,
+        162
+      ],
+      "summary": "Updates the file tracker's state for a modified file, computing its content hash and marking it dirty ahead of the next checkpoint.",
+      "tags": [
+        "checkpoint",
+        "file-tracking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:track_bash_side_effects",
+      "type": "function",
+      "name": "track_bash_side_effects",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        165,
+        185
+      ],
+      "summary": "Records the side effects of an executed bash command for inclusion in checkpoint metadata.",
+      "tags": [
+        "checkpoint",
+        "tool-tracking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:create_checkpoint",
+      "type": "function",
+      "name": "create_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        188,
+        302
+      ],
+      "summary": "Creates a new checkpoint by snapshotting all tracked/modified files, extracting metadata from accumulated messages, and persisting it via CheckpointStorage.",
+      "tags": [
+        "checkpoint",
+        "core-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:extract_checkpoint_metadata",
+      "type": "function",
+      "name": "extract_checkpoint_metadata",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        305,
+        398
+      ],
+      "summary": "Derives checkpoint metadata (token counts, model used, user prompt, file change summary) from the session's accumulated JSONL messages.",
+      "tags": [
+        "checkpoint",
+        "metadata"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:create_file_snapshots",
+      "type": "function",
+      "name": "create_file_snapshots",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        401,
+        449
+      ],
+      "summary": "Builds FileSnapshot records for all currently tracked/modified files ahead of a checkpoint save.",
+      "tags": [
+        "checkpoint",
+        "file-tracking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:restore_checkpoint",
+      "type": "function",
+      "name": "restore_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        452,
+        599
+      ],
+      "summary": "Restores project files and session state to a previous checkpoint, rewriting file contents on disk from stored snapshots.",
+      "tags": [
+        "checkpoint",
+        "core-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:restore_file_snapshot",
+      "type": "function",
+      "name": "restore_file_snapshot",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        602,
+        630
+      ],
+      "summary": "Writes a single FileSnapshot's content back to disk, recreating or deleting the file as needed.",
+      "tags": [
+        "checkpoint",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:list_checkpoints",
+      "type": "function",
+      "name": "list_checkpoints",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        638,
+        647
+      ],
+      "summary": "Returns the flattened list of all checkpoints in the current session's timeline tree.",
+      "tags": [
+        "checkpoint",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:fork_from_checkpoint",
+      "type": "function",
+      "name": "fork_from_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        661,
+        680
+      ],
+      "summary": "Creates a new checkpoint branch starting from an existing checkpoint, enabling parallel session forks.",
+      "tags": [
+        "checkpoint",
+        "branching"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:should_auto_checkpoint",
+      "type": "function",
+      "name": "should_auto_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        683,
+        746
+      ],
+      "summary": "Evaluates the configured checkpoint strategy against an incoming message to decide whether an automatic checkpoint should be triggered.",
+      "tags": [
+        "checkpoint",
+        "policy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/manager.rs:update_settings",
+      "type": "function",
+      "name": "update_settings",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        749,
+        765
+      ],
+      "summary": "Updates the manager's auto-checkpoint toggle and checkpoint strategy at runtime.",
+      "tags": [
+        "checkpoint",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src-tauri/src/checkpoint/manager.rs:CheckpointManager",
+      "type": "class",
+      "name": "CheckpointManager",
+      "filePath": "src-tauri/src/checkpoint/manager.rs",
+      "lineRange": [
+        17,
+        25
+      ],
+      "summary": "Per-session service that tracks modified files and accumulated messages, and orchestrates checkpoint creation, restoration, and forking through CheckpointStorage.",
+      "tags": [
+        "checkpoint",
+        "service",
+        "state-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/checkpoint/mod.rs",
+      "type": "file",
+      "name": "mod.rs",
+      "filePath": "src-tauri/src/checkpoint/mod.rs",
+      "summary": "Defines the checkpoint domain data model (Checkpoint, FileSnapshot, SessionTimeline, CheckpointDiff, CheckpointStrategy) and the CheckpointPaths helper used across the checkpoint subsystem.",
+      "tags": [
+        "checkpoint",
+        "type-definition",
+        "data-model",
+        "barrel"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/mod.rs:new",
+      "type": "function",
+      "name": "new",
+      "filePath": "src-tauri/src/checkpoint/mod.rs",
+      "lineRange": [
+        181,
+        190
+      ],
+      "summary": "Builds the directory/file path layout for a project+session's checkpoint storage on disk.",
+      "tags": [
+        "constructor",
+        "checkpoint",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/mod.rs:find_in_tree",
+      "type": "function",
+      "name": "find_in_tree",
+      "filePath": "src-tauri/src/checkpoint/mod.rs",
+      "lineRange": [
+        199,
+        211
+      ],
+      "summary": "Recursively searches the checkpoint tree for a node matching the given checkpoint ID.",
+      "tags": [
+        "checkpoint",
+        "tree-traversal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/mod.rs:new:222",
+      "type": "function",
+      "name": "new",
+      "filePath": "src-tauri/src/checkpoint/mod.rs",
+      "lineRange": [
+        222,
+        234
+      ],
+      "summary": "Builds the directory/file path layout for a project+session's checkpoint storage on disk.",
+      "tags": [
+        "constructor",
+        "checkpoint",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src-tauri/src/checkpoint/mod.rs:SessionTimeline",
+      "type": "class",
+      "name": "SessionTimeline",
+      "filePath": "src-tauri/src/checkpoint/mod.rs",
+      "lineRange": [
+        83,
+        96
+      ],
+      "summary": "Represents a session's checkpoint history as a tree, tracking the root node, current checkpoint pointer, and auto-checkpoint configuration.",
+      "tags": [
+        "checkpoint",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src-tauri/src/checkpoint/mod.rs:CheckpointPaths",
+      "type": "class",
+      "name": "CheckpointPaths",
+      "filePath": "src-tauri/src/checkpoint/mod.rs",
+      "lineRange": [
+        215,
+        219
+      ],
+      "summary": "Resolves the on-disk directory and file paths (timeline, checkpoints, snapshots) used to persist a session's checkpoint data.",
+      "tags": [
+        "checkpoint",
+        "filesystem",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/checkpoint/state.rs",
+      "type": "file",
+      "name": "state.rs",
+      "filePath": "src-tauri/src/checkpoint/state.rs",
+      "summary": "Tauri-managed global registry of active per-session CheckpointManager instances, providing thread-safe lookup, creation, and cleanup.",
+      "tags": [
+        "checkpoint",
+        "state-management",
+        "singleton"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/state.rs:get_or_create_manager",
+      "type": "function",
+      "name": "get_or_create_manager",
+      "filePath": "src-tauri/src/checkpoint/state.rs",
+      "lineRange": [
+        52,
+        82
+      ],
+      "summary": "Looks up the CheckpointManager for a session, creating and registering a new one if none exists yet.",
+      "tags": [
+        "checkpoint",
+        "state-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src-tauri/src/checkpoint/state.rs:CheckpointState",
+      "type": "class",
+      "name": "CheckpointState",
+      "filePath": "src-tauri/src/checkpoint/state.rs",
+      "lineRange": [
+        15,
+        21
+      ],
+      "summary": "Tauri-managed global registry of active CheckpointManager instances keyed by session ID, providing thread-safe lookup, creation, and removal.",
+      "tags": [
+        "checkpoint",
+        "state-management",
+        "singleton"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/checkpoint/storage.rs",
+      "type": "file",
+      "name": "storage.rs",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "summary": "Implements on-disk persistence for checkpoints and file snapshots, including content-addressed compressed storage, timeline serialization, and garbage collection of orphaned data.",
+      "tags": [
+        "checkpoint",
+        "storage",
+        "persistence",
+        "filesystem"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:init_storage",
+      "type": "function",
+      "name": "init_storage",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        28,
+        43
+      ],
+      "summary": "Creates the on-disk directory structure (checkpoints, files, timeline) for a project+session's checkpoint storage.",
+      "tags": [
+        "checkpoint",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:save_checkpoint",
+      "type": "function",
+      "name": "save_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        46,
+        96
+      ],
+      "summary": "Persists a checkpoint's metadata, message log, and associated file snapshots to disk as compressed files.",
+      "tags": [
+        "checkpoint",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:save_file_snapshot",
+      "type": "function",
+      "name": "save_file_snapshot",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        99,
+        144
+      ],
+      "summary": "Writes a single file's content snapshot to the content-addressed snapshot store, compressing and deduplicating by hash.",
+      "tags": [
+        "checkpoint",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:load_checkpoint",
+      "type": "function",
+      "name": "load_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        147,
+        175
+      ],
+      "summary": "Reads a checkpoint's metadata and message log back from disk given its ID.",
+      "tags": [
+        "checkpoint",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:load_file_snapshots",
+      "type": "function",
+      "name": "load_file_snapshots",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        178,
+        238
+      ],
+      "summary": "Loads all file snapshots referenced by a checkpoint from the content-addressed store, decompressing as needed.",
+      "tags": [
+        "checkpoint",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:update_timeline_with_checkpoint",
+      "type": "function",
+      "name": "update_timeline_with_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        257,
+        293
+      ],
+      "summary": "Inserts a newly created checkpoint into the session's timeline tree and persists the updated timeline to disk.",
+      "tags": [
+        "checkpoint",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:add_child_to_node",
+      "type": "function",
+      "name": "add_child_to_node",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        296,
+        313
+      ],
+      "summary": "Recursively locates a parent node in the timeline tree and appends a new checkpoint as its child.",
+      "tags": [
+        "checkpoint",
+        "tree-traversal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:cleanup_old_checkpoints",
+      "type": "function",
+      "name": "cleanup_old_checkpoints",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        337,
+        378
+      ],
+      "summary": "Prunes checkpoints beyond a configured retention count, removing their files from disk.",
+      "tags": [
+        "checkpoint",
+        "cleanup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:remove_checkpoint",
+      "type": "function",
+      "name": "remove_checkpoint",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        389,
+        406
+      ],
+      "summary": "Deletes a checkpoint's metadata, message log, and orphaned file snapshots from disk.",
+      "tags": [
+        "checkpoint",
+        "cleanup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/checkpoint/storage.rs:garbage_collect_content",
+      "type": "function",
+      "name": "garbage_collect_content",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        409,
+        459
+      ],
+      "summary": "Scans the content-addressed snapshot store and removes file blobs no longer referenced by any checkpoint, reclaiming disk space.",
+      "tags": [
+        "checkpoint",
+        "cleanup",
+        "storage"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src-tauri/src/checkpoint/storage.rs:CheckpointStorage",
+      "type": "class",
+      "name": "CheckpointStorage",
+      "filePath": "src-tauri/src/checkpoint/storage.rs",
+      "lineRange": [
+        13,
+        16
+      ],
+      "summary": "Persistence layer for checkpoints, file snapshots, and timelines, handling compression, content-addressed storage, and garbage collection on disk.",
+      "tags": [
+        "checkpoint",
+        "storage",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src-tauri/src/claude_binary.rs",
+      "type": "file",
+      "name": "claude_binary.rs",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "summary": "Discovers, ranks, and prepares the Claude Code CLI binary across platforms (Homebrew, NVM, system PATH, Windows registry paths), producing a ready-to-spawn Command with a sanitized environment.",
+      "tags": [
+        "binary-discovery",
+        "cross-platform",
+        "process-management",
+        "utility"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:find_claude_binary",
+      "type": "function",
+      "name": "find_claude_binary",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        35,
+        95
+      ],
+      "summary": "Locates an installed Claude Code binary by checking a stored user preference, then falling back to system discovery across common install locations.",
+      "tags": [
+        "binary-discovery",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:discover_claude_installations",
+      "type": "function",
+      "name": "discover_claude_installations",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        99,
+        124
+      ],
+      "summary": "Aggregates all discoverable Claude Code installations from `which`, NVM, and standard install paths, deduplicated.",
+      "tags": [
+        "binary-discovery"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:source_preference",
+      "type": "function",
+      "name": "source_preference",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        127,
+        144
+      ],
+      "summary": "Formats a human-readable description of where a given Claude installation was discovered from.",
+      "tags": [
+        "binary-discovery",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:discover_system_installations",
+      "type": "function",
+      "name": "discover_system_installations",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        147,
+        166
+      ],
+      "summary": "Runs the `which`/NVM/standard-path discovery strategies and merges their results into a single installation list.",
+      "tags": [
+        "binary-discovery"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:try_which_command",
+      "type": "function",
+      "name": "try_which_command",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        170,
+        211
+      ],
+      "summary": "Attempts to locate the `claude` binary using the system `which`/`where` command.",
+      "tags": [
+        "binary-discovery",
+        "cross-platform"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:try_which_command:214",
+      "type": "function",
+      "name": "try_which_command",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        214,
+        252
+      ],
+      "summary": "Attempts to locate the `claude` binary using the system `which`/`where` command.",
+      "tags": [
+        "binary-discovery",
+        "cross-platform"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:find_nvm_installations",
+      "type": "function",
+      "name": "find_nvm_installations",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        256,
+        312
+      ],
+      "summary": "Scans NVM-managed Node.js version directories for a bundled Claude Code binary.",
+      "tags": [
+        "binary-discovery",
+        "cross-platform"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:find_nvm_installations:315",
+      "type": "function",
+      "name": "find_nvm_installations",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        315,
+        348
+      ],
+      "summary": "Scans NVM-managed Node.js version directories for a bundled Claude Code binary.",
+      "tags": [
+        "binary-discovery",
+        "cross-platform"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:find_standard_installations",
+      "type": "function",
+      "name": "find_standard_installations",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        352,
+        430
+      ],
+      "summary": "Checks well-known standard installation directories (Homebrew, npm global, etc.) for a Claude Code binary.",
+      "tags": [
+        "binary-discovery",
+        "cross-platform"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:find_standard_installations:433",
+      "type": "function",
+      "name": "find_standard_installations",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        433,
+        499
+      ],
+      "summary": "Checks well-known standard installation directories (Homebrew, npm global, etc.) for a Claude Code binary.",
+      "tags": [
+        "binary-discovery",
+        "cross-platform"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:get_claude_version",
+      "type": "function",
+      "name": "get_claude_version",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        502,
+        516
+      ],
+      "summary": "Runs `claude --version` against a candidate binary path and parses its reported version string.",
+      "tags": [
+        "binary-discovery",
+        "process-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:extract_version_from_output",
+      "type": "function",
+      "name": "extract_version_from_output",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        519,
+        546
+      ],
+      "summary": "Parses a Claude CLI version string out of raw command output using a regular expression.",
+      "tags": [
+        "binary-discovery",
+        "parsing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:select_best_installation",
+      "type": "function",
+      "name": "select_best_installation",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        549,
+        578
+      ],
+      "summary": "Picks the preferred Claude installation from a candidate list, favoring the highest version and most reliable source.",
+      "tags": [
+        "binary-discovery"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:compare_versions",
+      "type": "function",
+      "name": "compare_versions",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        581,
+        617
+      ],
+      "summary": "Compares two semantic version strings to determine ordering, used to select the newest Claude installation.",
+      "tags": [
+        "binary-discovery",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/claude_binary.rs:create_command_with_env",
+      "type": "function",
+      "name": "create_command_with_env",
+      "filePath": "src-tauri/src/claude_binary.rs",
+      "lineRange": [
+        621,
+        693
+      ],
+      "summary": "Builds a std::process::Command for the Claude binary with a sanitized environment (PATH augmented, proxy/auth vars preserved).",
+      "tags": [
+        "process-management",
+        "utility"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:new",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:track_message",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:track_tool_operation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:track_file_modification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:track_bash_side_effects",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:create_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:extract_checkpoint_metadata",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:create_file_snapshots",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:restore_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:restore_file_snapshot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:list_checkpoints",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:fork_from_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:should_auto_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:update_settings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "class:src-tauri/src/checkpoint/manager.rs:CheckpointManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:new",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:track_message",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:track_file_modification",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:create_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:restore_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:list_checkpoints",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:fork_from_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:should_auto_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:update_settings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/manager.rs",
+      "target": "class:src-tauri/src/checkpoint/manager.rs:CheckpointManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/checkpoint/manager.rs:create_checkpoint",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:save_checkpoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/checkpoint/manager.rs:restore_checkpoint",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:load_checkpoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "function:src-tauri/src/checkpoint/mod.rs:new",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "function:src-tauri/src/checkpoint/mod.rs:find_in_tree",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "function:src-tauri/src/checkpoint/mod.rs:new:222",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "class:src-tauri/src/checkpoint/mod.rs:SessionTimeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "class:src-tauri/src/checkpoint/mod.rs:CheckpointPaths",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "function:src-tauri/src/checkpoint/mod.rs:new",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "function:src-tauri/src/checkpoint/mod.rs:new",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "class:src-tauri/src/checkpoint/mod.rs:SessionTimeline",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "class:src-tauri/src/checkpoint/mod.rs:CheckpointPaths",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "file:src-tauri/src/checkpoint/manager.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "file:src-tauri/src/checkpoint/state.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/mod.rs",
+      "target": "file:src-tauri/src/checkpoint/storage.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/state.rs",
+      "target": "function:src-tauri/src/checkpoint/state.rs:get_or_create_manager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/state.rs",
+      "target": "class:src-tauri/src/checkpoint/state.rs:CheckpointState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/state.rs",
+      "target": "function:src-tauri/src/checkpoint/state.rs:get_or_create_manager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/state.rs",
+      "target": "class:src-tauri/src/checkpoint/state.rs:CheckpointState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/checkpoint/state.rs:get_or_create_manager",
+      "target": "function:src-tauri/src/checkpoint/manager.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:init_storage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:save_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:save_file_snapshot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:load_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:load_file_snapshots",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:update_timeline_with_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:add_child_to_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:cleanup_old_checkpoints",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:remove_checkpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:garbage_collect_content",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "class:src-tauri/src/checkpoint/storage.rs:CheckpointStorage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:init_storage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:save_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:load_checkpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:cleanup_old_checkpoints",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "function:src-tauri/src/checkpoint/storage.rs:garbage_collect_content",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/checkpoint/storage.rs",
+      "target": "class:src-tauri/src/checkpoint/storage.rs:CheckpointStorage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:find_claude_binary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:discover_claude_installations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:source_preference",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:discover_system_installations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:try_which_command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:try_which_command:214",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:find_nvm_installations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:find_nvm_installations:315",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:find_standard_installations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:find_standard_installations:433",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:get_claude_version",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:extract_version_from_output",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:select_best_installation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:compare_versions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:create_command_with_env",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:find_claude_binary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:discover_claude_installations",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/claude_binary.rs",
+      "target": "function:src-tauri/src/claude_binary.rs:create_command_with_env",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'document:.github/PULL_REQUEST_TEMPLATE.md' has no edges (orphan)",
+    "Node 'file:.envrc.example' has no edges (orphan)",
+    "Node 'file:.github/CODEOWNERS' has no edges (orphan)",
+    "Node 'file:justfile' has no edges (orphan)",
+    "Node 'file:shell.nix' has no edges (orphan)",
+    "Node 'config:src-tauri/capabilities/default.json' has no edges (orphan)",
+    "Node 'document:src-tauri/tests/TESTS_COMPLETE.md' has no edges (orphan)",
+    "Node 'document:src-tauri/tests/TESTS_TASK.md' has no edges (orphan)",
+    "Node 'file:src/components/index.ts' has no edges (orphan)",
+    "Node 'file:src/vite-env.d.ts' has no edges (orphan)",
+    "Node 'file:vite.config.ts' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 574,
+    "totalEdges": 1341,
+    "totalLayers": 8,
+    "tourSteps": 13,
+    "nodeTypes": {
+      "file": 149,
+      "function": 346,
+      "class": 17,
+      "pipeline": 9,
+      "resource": 19,
+      "document": 15,
+      "config": 19
+    },
+    "edgeTypes": {
+      "contains": 391,
+      "exports": 282,
+      "imports": 514,
+      "calls": 81,
+      "depends_on": 24,
+      "related": 21,
+      "configures": 11,
+      "documents": 17
+    }
+  }
+}

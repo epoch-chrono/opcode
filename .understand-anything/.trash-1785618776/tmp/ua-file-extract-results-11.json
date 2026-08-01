@@ -1,0 +1,216 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": "cc_agents/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 142,
+      "nonEmptyLines": 106,
+      "sections": [
+        {
+          "heading": "🤖 opcode CC Agents",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "📦 Available Agents",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Available Icons",
+          "level": 3,
+          "line": 25
+        },
+        {
+          "heading": "📥 Importing Agents",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Method 1: Import from GitHub (Recommended)",
+          "level": 3,
+          "line": 41
+        },
+        {
+          "heading": "Method 2: Import from Local File",
+          "level": 3,
+          "line": 49
+        },
+        {
+          "heading": "📤 Exporting Agents",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "Export Your Custom Agents",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "Agent File Format",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "🔧 Technical Implementation",
+          "level": 2,
+          "line": 84
+        },
+        {
+          "heading": "How Import/Export Works",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "Backend (Rust/Tauri)",
+          "level": 4,
+          "line": 90
+        },
+        {
+          "heading": "Frontend (React/TypeScript)",
+          "level": 4,
+          "line": 96
+        },
+        {
+          "heading": "Key Features",
+          "level": 3,
+          "line": 104
+        },
+        {
+          "heading": "🤝 Contributing",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "1. Create Your Agent",
+          "level": 3,
+          "line": 115
+        },
+        {
+          "heading": "2. Export Your Agent",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "3. Submit a Pull Request",
+          "level": 3,
+          "line": 121
+        },
+        {
+          "heading": "Agent Guidelines",
+          "level": 3,
+          "line": 127
+        },
+        {
+          "heading": "📜 License",
+          "level": 2,
+          "line": 134
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 20
+      }
+    },
+    {
+      "path": "cc_agents/git-commit-bot.opcode.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 11,
+      "nonEmptyLines": 11,
+      "sections": [
+        {
+          "heading": "agent",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "exported_at",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "cc_agents/security-scanner.opcode.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 11,
+      "nonEmptyLines": 11,
+      "sections": [
+        {
+          "heading": "agent",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "exported_at",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "cc_agents/unit-tests-bot.opcode.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 11,
+      "nonEmptyLines": 11,
+      "sections": [
+        {
+          "heading": "agent",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "exported_at",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    }
+  ]
+}

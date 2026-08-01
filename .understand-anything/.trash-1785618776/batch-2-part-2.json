@@ -1,0 +1,216 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/Settings.tsx",
+      "type": "file",
+      "name": "Settings.tsx",
+      "filePath": "src/components/Settings.tsx",
+      "summary": "Top-level application settings screen that ties together general, hooks, proxy, storage, slash-commands and Claude-version tabs; the main entry point for the Settings feature.",
+      "tags": ["component", "settings", "tabs", "orchestration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/SlashCommandsManager.tsx",
+      "type": "file",
+      "name": "SlashCommandsManager.tsx",
+      "filePath": "src/components/SlashCommandsManager.tsx",
+      "summary": "CRUD UI for creating, editing, browsing and deleting custom slash commands, including an icon picker helper for command display.",
+      "tags": ["component", "slash-commands", "management", "crud"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/StorageTab.tsx",
+      "type": "file",
+      "name": "StorageTab.tsx",
+      "filePath": "src/components/StorageTab.tsx",
+      "summary": "Settings panel for browsing and managing opcode's local SQLite-backed storage, including viewing/editing rows and running ad-hoc SQL.",
+      "tags": ["component", "storage", "database", "admin-panel"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/TimelineNavigator.tsx",
+      "type": "file",
+      "name": "TimelineNavigator.tsx",
+      "filePath": "src/components/TimelineNavigator.tsx",
+      "summary": "Visual timeline/tree browser for session checkpoints, supporting navigation, forking and restoring to a past checkpoint state.",
+      "tags": ["component", "checkpoints", "timeline", "navigation"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/WebviewPreview.tsx",
+      "type": "file",
+      "name": "WebviewPreview.tsx",
+      "filePath": "src/components/WebviewPreview.tsx",
+      "summary": "Embedded webview panel that previews URLs detected in Claude's output, with navigation controls (back/forward/reload) and a maximize toggle.",
+      "tags": ["component", "webview", "preview", "browser"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/ui/input.tsx",
+      "type": "file",
+      "name": "input.tsx",
+      "filePath": "src/components/ui/input.tsx",
+      "summary": "Base styled text input primitive built on the native <input> element, part of the shared UI component library.",
+      "tags": ["ui-primitive", "form", "input", "shared-component"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/label.tsx",
+      "type": "file",
+      "name": "label.tsx",
+      "filePath": "src/components/ui/label.tsx",
+      "summary": "Accessible form label component wrapping the Radix UI Label primitive with shared styling.",
+      "tags": ["ui-primitive", "form", "label", "accessibility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/select.tsx",
+      "type": "file",
+      "name": "select.tsx",
+      "filePath": "src/components/ui/select.tsx",
+      "summary": "Select dropdown primitives (Radix-based compound components) plus a SimpleSelect convenience wrapper, used across settings and configuration forms.",
+      "tags": ["ui-primitive", "form", "dropdown", "shared-component"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/Settings.tsx:Settings",
+      "type": "function",
+      "name": "Settings",
+      "filePath": "src/components/Settings.tsx",
+      "lineRange": [60, 1081],
+      "summary": "Top-level settings component composing the general, hooks, proxy, storage, slash-commands and version tabs, with analytics tracking on tab switches.",
+      "tags": ["component", "settings", "tabs", "orchestration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/SlashCommandsManager.tsx:SlashCommandsManager",
+      "type": "function",
+      "name": "SlashCommandsManager",
+      "filePath": "src/components/SlashCommandsManager.tsx",
+      "lineRange": [90, 729],
+      "summary": "Component managing the list, creation, editing and deletion of custom slash commands.",
+      "tags": ["component", "slash-commands", "crud"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/StorageTab.tsx:StorageTab",
+      "type": "function",
+      "name": "StorageTab",
+      "filePath": "src/components/StorageTab.tsx",
+      "lineRange": [83, 956],
+      "summary": "Component providing a database browser/editor UI over opcode's local storage tables.",
+      "tags": ["component", "storage", "database"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/TimelineNavigator.tsx:TimelineNavigator",
+      "type": "function",
+      "name": "TimelineNavigator",
+      "filePath": "src/components/TimelineNavigator.tsx",
+      "lineRange": [49, 633],
+      "summary": "Component rendering the checkpoint timeline tree with navigation, fork and restore actions.",
+      "tags": ["component", "checkpoints", "timeline"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/WebviewPreview.tsx:WebviewPreviewComponent",
+      "type": "function",
+      "name": "WebviewPreviewComponent",
+      "filePath": "src/components/WebviewPreview.tsx",
+      "lineRange": [56, 369],
+      "summary": "Implementation behind the exported WebviewPreview component, rendering an embedded browser-like preview with URL bar and navigation controls.",
+      "tags": ["component", "webview", "preview"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ui/select.tsx:SimpleSelect",
+      "type": "function",
+      "name": "SimpleSelect",
+      "filePath": "src/components/ui/select.tsx",
+      "lineRange": [190, 212],
+      "summary": "Convenience wrapper around the compound Select primitives that exposes a simplified single-prop API for basic dropdowns.",
+      "tags": ["ui-primitive", "form", "wrapper"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ClaudeVersionSelector.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/HooksEditor.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ProxySettings.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/SlashCommandsManager.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/StorageTab.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ui/switch.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ui/tabs.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/components/ui/toast.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/hooks/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/lib/analytics/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Settings.tsx", "target": "file:src/services/tabPersistence.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/badge.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/dialog.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/select.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/components/ui/textarea.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/hooks/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "file:src/types/hooks.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/dialog.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/select.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/textarea.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/toast.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/components/ui/tooltip.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/components/ui/badge.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/components/ui/dialog.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/components/ui/tooltip.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/hooks/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/WebviewPreview.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/WebviewPreview.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/WebviewPreview.tsx", "target": "file:src/components/ui/tooltip.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/WebviewPreview.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ui/input.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ui/label.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ui/select.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/Settings.tsx", "target": "function:src/components/Settings.tsx:Settings", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/Settings.tsx", "target": "function:src/components/Settings.tsx:Settings", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "function:src/components/SlashCommandsManager.tsx:SlashCommandsManager", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/SlashCommandsManager.tsx", "target": "function:src/components/SlashCommandsManager.tsx:SlashCommandsManager", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/StorageTab.tsx", "target": "function:src/components/StorageTab.tsx:StorageTab", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/StorageTab.tsx", "target": "function:src/components/StorageTab.tsx:StorageTab", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "function:src/components/TimelineNavigator.tsx:TimelineNavigator", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/TimelineNavigator.tsx", "target": "function:src/components/TimelineNavigator.tsx:TimelineNavigator", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/WebviewPreview.tsx", "target": "function:src/components/WebviewPreview.tsx:WebviewPreviewComponent", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/WebviewPreview.tsx", "target": "function:src/components/WebviewPreview.tsx:WebviewPreviewComponent", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ui/select.tsx", "target": "function:src/components/ui/select.tsx:SimpleSelect", "type": "contains", "direction": "forward", "weight": 1.0 }
+  ]
+}

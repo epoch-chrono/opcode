@@ -1,0 +1,79 @@
+{
+  "nodes": [
+    {
+      "id": "config:src-tauri/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "src-tauri/Cargo.toml",
+      "summary": "Rust package manifest for the Tauri backend, declaring two binaries — the desktop app `opcode` (src/main.rs) and the standalone HTTP/WebSocket server `opcode-web` (src/web_main.rs) — plus the shared `opcode_lib` library, and pinning dependencies such as axum, rusqlite, tauri plugins, and macOS-only crates (window-vibrancy, cocoa, objc).",
+      "tags": ["configuration", "build-system", "rust", "dependencies"],
+      "complexity": "moderate",
+      "languageNotes": "The [[bin]] split into two entry points sharing one library crate (`crate-type = [\"lib\", \"cdylib\", \"staticlib\"]`) lets the same core logic ship as both a native Tauri desktop app and a headless web server binary."
+    },
+    {
+      "id": "config:src-tauri/Info.plist",
+      "type": "config",
+      "name": "Info.plist",
+      "filePath": "src-tauri/Info.plist",
+      "summary": "macOS bundle metadata for the packaged app: bundle identifier, version, document-type association for `.opcode.json` files, dark-mode support, and usage-description strings for Apple Events, camera, and microphone permissions.",
+      "tags": ["configuration", "infrastructure", "macos", "bundle-metadata"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:src-tauri/entitlements.plist",
+      "type": "config",
+      "name": "entitlements.plist",
+      "filePath": "src-tauri/entitlements.plist",
+      "summary": "macOS code-signing entitlements granting the app sandboxed network client/server access, user-selected and Downloads file access, subprocess spawning, Apple Events automation, camera/microphone/printing access, and hardened-runtime exceptions (JIT, unsigned executable memory, disabled library validation) required for it to shell out and load native modules.",
+      "tags": ["configuration", "security", "macos", "code-signing"],
+      "complexity": "simple",
+      "languageNotes": "Disabling library validation and allowing unsigned executable memory under the hardened runtime is a notable trade-off — it is what lets the bundled `opcode-web`/subprocess tooling run, but it widens the attack surface of the signed binary."
+    },
+    {
+      "id": "config:src-tauri/tauri.conf.json",
+      "type": "config",
+      "name": "tauri.conf.json",
+      "filePath": "src-tauri/tauri.conf.json",
+      "summary": "Core Tauri 2 application configuration: ties the Rust build to the frontend build (`frontendDist: \"../dist\"`, `beforeBuildCommand: \"bun run build\"`), defines the main window, CSP, filesystem/shell plugin permissions, and macOS bundle settings including the entitlements file reference and bundle targets (deb, rpm, appimage, app, dmg).",
+      "tags": ["configuration", "build-system", "tauri", "infrastructure"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:src-tauri/Cargo.toml",
+      "target": "file:src-tauri/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src-tauri/Cargo.toml",
+      "target": "file:src-tauri/src/web_main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src-tauri/tauri.conf.json",
+      "target": "config:src-tauri/entitlements.plist",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src-tauri/tauri.conf.json",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src-tauri/Info.plist",
+      "target": "config:src-tauri/tauri.conf.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

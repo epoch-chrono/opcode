@@ -1,0 +1,140 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": "src-tauri/Cargo.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 83,
+      "nonEmptyLines": 73,
+      "sections": [
+        {
+          "heading": "package",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "[[bin]]",
+          "level": 1,
+          "line": 11
+        },
+        {
+          "heading": "lib",
+          "level": 1,
+          "line": 15
+        },
+        {
+          "heading": "[[bin]]",
+          "level": 1,
+          "line": 19
+        },
+        {
+          "heading": "build-dependencies",
+          "level": 1,
+          "line": 23
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 26
+        },
+        {
+          "heading": "target.'cfg(target_os = \"macos\")'.dependencies",
+          "level": 3,
+          "line": 69
+        },
+        {
+          "heading": "features",
+          "level": 1,
+          "line": 75
+        },
+        {
+          "heading": "profile.release",
+          "level": 2,
+          "line": 79
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "src-tauri/Info.plist",
+      "language": "xml",
+      "fileCategory": "config",
+      "totalLines": 43,
+      "nonEmptyLines": 43,
+      "metrics": {}
+    },
+    {
+      "path": "src-tauri/entitlements.plist",
+      "language": "xml",
+      "fileCategory": "config",
+      "totalLines": 49,
+      "nonEmptyLines": 42,
+      "metrics": {}
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 103,
+      "nonEmptyLines": 103,
+      "sections": [
+        {
+          "heading": "$schema",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "productName",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "identifier",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "build",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "app",
+          "level": 1,
+          "line": 11
+        },
+        {
+          "heading": "plugins",
+          "level": 1,
+          "line": 36
+        },
+        {
+          "heading": "bundle",
+          "level": 1,
+          "line": 57
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    }
+  ]
+}

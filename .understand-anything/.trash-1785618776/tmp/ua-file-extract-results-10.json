@@ -1,0 +1,1034 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 15,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": ".gitleaks.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 29,
+      "nonEmptyLines": 27,
+      "sections": [
+        {
+          "heading": "extend",
+          "level": 1,
+          "line": 13
+        },
+        {
+          "heading": "allowlist",
+          "level": 1,
+          "line": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 80,
+      "nonEmptyLines": 74,
+      "sections": [
+        {
+          "heading": "repos",
+          "level": 1,
+          "line": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "CHANGELOG.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 50,
+      "nonEmptyLines": 39,
+      "sections": [
+        {
+          "heading": "Changelog",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "[Unreleased]",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "Security",
+          "level": 3,
+          "line": 11
+        },
+        {
+          "heading": "Added",
+          "level": 3,
+          "line": 29
+        },
+        {
+          "heading": "Changed",
+          "level": 3,
+          "line": 40
+        },
+        {
+          "heading": "Removed",
+          "level": 3,
+          "line": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 69,
+      "nonEmptyLines": 57,
+      "sections": [
+        {
+          "heading": "opcode",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Commands",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Structure",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Security (non-negotiable)",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Conventions",
+          "level": 2,
+          "line": 62
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 86,
+      "nonEmptyLines": 62,
+      "sections": [
+        {
+          "heading": "Welcome Contributors",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Setup",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Flow",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "Guardrails",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Pull Request Guidelines",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "Coding Standards",
+          "level": 2,
+          "line": 59
+        },
+        {
+          "heading": "Frontend (React/TypeScript)",
+          "level": 3,
+          "line": 61
+        },
+        {
+          "heading": "Backend (Rust)",
+          "level": 3,
+          "line": 67
+        },
+        {
+          "heading": "Security Requirements",
+          "level": 3,
+          "line": 74
+        },
+        {
+          "heading": "Testing",
+          "level": 2,
+          "line": 80
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 427,
+      "nonEmptyLines": 314,
+      "sections": [
+        {
+          "heading": "🌟 Overview",
+          "level": 2,
+          "line": 37
+        },
+        {
+          "heading": "📋 Table of Contents",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "✨ Features",
+          "level": 2,
+          "line": 68
+        },
+        {
+          "heading": "🗂️ **Project & Session Management**",
+          "level": 3,
+          "line": 70
+        },
+        {
+          "heading": "🤖 **CC Agents**",
+          "level": 3,
+          "line": 76
+        },
+        {
+          "heading": "📊 **Usage Analytics Dashboard**",
+          "level": 3,
+          "line": 84
+        },
+        {
+          "heading": "🔌 **MCP Server Management**",
+          "level": 3,
+          "line": 90
+        },
+        {
+          "heading": "⏰ **Timeline & Checkpoints**",
+          "level": 3,
+          "line": 96
+        },
+        {
+          "heading": "📝 **CLAUDE.md Management**",
+          "level": 3,
+          "line": 103
+        },
+        {
+          "heading": "📖 Usage",
+          "level": 2,
+          "line": 109
+        },
+        {
+          "heading": "Getting Started",
+          "level": 3,
+          "line": 111
+        },
+        {
+          "heading": "Managing Projects",
+          "level": 3,
+          "line": 117
+        },
+        {
+          "heading": "Creating Agents",
+          "level": 3,
+          "line": 127
+        },
+        {
+          "heading": "Tracking Usage",
+          "level": 3,
+          "line": 138
+        },
+        {
+          "heading": "Working with MCP Servers",
+          "level": 3,
+          "line": 148
+        },
+        {
+          "heading": "🚀 Installation",
+          "level": 2,
+          "line": 158
+        },
+        {
+          "heading": "Prerequisites",
+          "level": 3,
+          "line": 160
+        },
+        {
+          "heading": "Release Executables Will Be Published Soon",
+          "level": 3,
+          "line": 164
+        },
+        {
+          "heading": "🔨 Build from Source",
+          "level": 2,
+          "line": 166
+        },
+        {
+          "heading": "Prerequisites",
+          "level": 3,
+          "line": 168
+        },
+        {
+          "heading": "System Requirements",
+          "level": 4,
+          "line": 172
+        },
+        {
+          "heading": "Required Tools",
+          "level": 4,
+          "line": 178
+        },
+        {
+          "heading": "Platform-Specific Dependencies",
+          "level": 4,
+          "line": 204
+        },
+        {
+          "heading": "Build Steps",
+          "level": 3,
+          "line": 239
+        },
+        {
+          "heading": "Troubleshooting",
+          "level": 3,
+          "line": 282
+        },
+        {
+          "heading": "Common Issues",
+          "level": 4,
+          "line": 284
+        },
+        {
+          "heading": "Verify Your Build",
+          "level": 4,
+          "line": 306
+        },
+        {
+          "heading": "Build Artifacts",
+          "level": 3,
+          "line": 319
+        },
+        {
+          "heading": "🛠️ Development",
+          "level": 2,
+          "line": 333
+        },
+        {
+          "heading": "Tech Stack",
+          "level": 3,
+          "line": 335
+        },
+        {
+          "heading": "Project Structure",
+          "level": 3,
+          "line": 343
+        },
+        {
+          "heading": "Development Commands",
+          "level": 3,
+          "line": 360
+        },
+        {
+          "heading": "🔒 Security",
+          "level": 2,
+          "line": 379
+        },
+        {
+          "heading": "🤝 Contributing",
+          "level": 2,
+          "line": 389
+        },
+        {
+          "heading": "Areas for Contribution",
+          "level": 3,
+          "line": 393
+        },
+        {
+          "heading": "📄 License",
+          "level": 2,
+          "line": 402
+        },
+        {
+          "heading": "🙏 Acknowledgments",
+          "level": 2,
+          "line": 406
+        },
+        {
+          "heading": "Star History",
+          "level": 2,
+          "line": 425
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 38
+      }
+    },
+    {
+      "path": "SECURITY.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 45,
+      "nonEmptyLines": 32,
+      "sections": [
+        {
+          "heading": "Security Policy",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Reporting a vulnerability",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Scope",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "What is not a vulnerability",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "Supported versions",
+          "level": 2,
+          "line": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "index.html",
+      "language": "html",
+      "fileCategory": "markup",
+      "totalLines": 14,
+      "nonEmptyLines": 13,
+      "metrics": {}
+    },
+    {
+      "path": "mise.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "tools",
+          "level": 1,
+          "line": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "mkdocs.yml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "site_name",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "site_description",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "nav",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "plugins",
+          "level": 1,
+          "line": 11
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "osv-scanner.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 116,
+      "nonEmptyLines": 97,
+      "sections": [
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 19
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 24
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 29
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 34
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 39
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 44
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 49
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 54
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 59
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 64
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 73
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 78
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 83
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 88
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 93
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 98
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 103
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 108
+        },
+        {
+          "heading": "[[IgnoredVulns]]",
+          "level": 1,
+          "line": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 83,
+      "nonEmptyLines": 83,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "private",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "license",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "type",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 21
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 65
+        },
+        {
+          "heading": "trustedDependencies",
+          "level": 1,
+          "line": 75
+        },
+        {
+          "heading": "optionalDependencies",
+          "level": 1,
+          "line": 79
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "tsconfig.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 31,
+      "nonEmptyLines": 28,
+      "sections": [
+        {
+          "heading": "compilerOptions",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "include",
+          "level": 1,
+          "line": 29
+        },
+        {
+          "heading": "references",
+          "level": 1,
+          "line": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "tsconfig.node.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 10,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "compilerOptions",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "include",
+          "level": 1,
+          "line": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "web_server.design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 406,
+      "nonEmptyLines": 319,
+      "sections": [
+        {
+          "heading": "Opcode Web Server Design",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Architecture",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "Key Components",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "1. Rust Web Server (`src-tauri/src/web_server.rs`)",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "2. Frontend Event Handling (`src/components/ClaudeCodeSession.tsx`)",
+          "level": 3,
+          "line": 37
+        },
+        {
+          "heading": "3. WebSocket Communication (`src/lib/apiAdapter.ts`)",
+          "level": 3,
+          "line": 56
+        },
+        {
+          "heading": "Message Flow",
+          "level": 2,
+          "line": 79
+        },
+        {
+          "heading": "1. Prompt Submission",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "2. Streaming Response",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "3. Event Chain",
+          "level": 3,
+          "line": 91
+        },
+        {
+          "heading": "File Structure",
+          "level": 2,
+          "line": 99
+        },
+        {
+          "heading": "Build & Deployment",
+          "level": 2,
+          "line": 115
+        },
+        {
+          "heading": "Development",
+          "level": 3,
+          "line": 117
+        },
+        {
+          "heading": "Production Considerations",
+          "level": 3,
+          "line": 123
+        },
+        {
+          "heading": "Security Model",
+          "level": 3,
+          "line": 128
+        },
+        {
+          "heading": "Debugging Features",
+          "level": 2,
+          "line": 154
+        },
+        {
+          "heading": "Comprehensive Tracing",
+          "level": 3,
+          "line": 156
+        },
+        {
+          "heading": "Debug Output Examples",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "Key Fixes Implemented",
+          "level": 2,
+          "line": 171
+        },
+        {
+          "heading": "1. Event Handling Compatibility",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "2. Message Format Mismatch",
+          "level": 3,
+          "line": 177
+        },
+        {
+          "heading": "3. Process Integration",
+          "level": 3,
+          "line": 181
+        },
+        {
+          "heading": "4. Session Management",
+          "level": 3,
+          "line": 185
+        },
+        {
+          "heading": "5. Missing REST Endpoints",
+          "level": 3,
+          "line": 189
+        },
+        {
+          "heading": "6. Error Event Handling",
+          "level": 3,
+          "line": 193
+        },
+        {
+          "heading": "Critical Issues Still Remaining",
+          "level": 2,
+          "line": 197
+        },
+        {
+          "heading": "1. Session-Scoped Event Dispatching (CRITICAL)",
+          "level": 3,
+          "line": 199
+        },
+        {
+          "heading": "2. Process Management and Cancellation (CRITICAL)",
+          "level": 3,
+          "line": 220
+        },
+        {
+          "heading": "3. Missing stderr Handling (MEDIUM)",
+          "level": 3,
+          "line": 238
+        },
+        {
+          "heading": "4. Missing claude-cancelled Events (MEDIUM)",
+          "level": 3,
+          "line": 244
+        },
+        {
+          "heading": "5. WebSocket Session ID Mapping (MEDIUM)",
+          "level": 3,
+          "line": 255
+        },
+        {
+          "heading": "Required Fixes for Full Functionality",
+          "level": 2,
+          "line": 261
+        },
+        {
+          "heading": "Priority 1 (Critical - Breaks Core Functionality)",
+          "level": 3,
+          "line": 263
+        },
+        {
+          "heading": "Priority 2 (High - Improves Reliability)",
+          "level": 3,
+          "line": 275
+        },
+        {
+          "heading": "Priority 3 (Medium - Nice to Have)",
+          "level": 3,
+          "line": 286
+        },
+        {
+          "heading": "Implementation Notes",
+          "level": 2,
+          "line": 293
+        },
+        {
+          "heading": "Session-Scoped Events Fix",
+          "level": 3,
+          "line": 295
+        },
+        {
+          "heading": "Process Management Fix",
+          "level": 3,
+          "line": 303
+        },
+        {
+          "heading": "Performance Considerations",
+          "level": 2,
+          "line": 312
+        },
+        {
+          "heading": "Security Notes",
+          "level": 2,
+          "line": 319
+        },
+        {
+          "heading": "Future Enhancements",
+          "level": 2,
+          "line": 326
+        },
+        {
+          "heading": "Testing",
+          "level": 2,
+          "line": 338
+        },
+        {
+          "heading": "Manual Testing",
+          "level": 3,
+          "line": 340
+        },
+        {
+          "heading": "Debug Tools",
+          "level": 3,
+          "line": 347
+        },
+        {
+          "heading": "Troubleshooting",
+          "level": 2,
+          "line": 352
+        },
+        {
+          "heading": "Common Issues",
+          "level": 3,
+          "line": 354
+        },
+        {
+          "heading": "Debug Commands",
+          "level": 3,
+          "line": 365
+        },
+        {
+          "heading": "Current Status",
+          "level": 2,
+          "line": 379
+        },
+        {
+          "heading": "✅ Working Features",
+          "level": 3,
+          "line": 383
+        },
+        {
+          "heading": "❌ Critical Issues (Breaks Core Functionality)",
+          "level": 3,
+          "line": 391
+        },
+        {
+          "heading": "⚠️ Current State",
+          "level": 3,
+          "line": 397
+        },
+        {
+          "heading": "🔧 Next Steps",
+          "level": 3,
+          "line": 400
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 53
+      }
+    }
+  ]
+}

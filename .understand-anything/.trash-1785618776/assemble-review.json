@@ -1,0 +1,20 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Merge script report of zero ID corrections, zero complexity normalizations, and zero dropped edges is genuine, not a sign of skipped batches: raw batch totals (574 nodes, 1342 edges via `jq -s` over batch-*.json) match the script's reported input exactly, and node/edge counts reconcile 1:1 with the assembled output (574 nodes unchanged, 1342->1341 edges from a single verified exact-duplicate `exports` edge on file:src-tauri/src/checkpoint/mod.rs -> function:...:new).",
+    "Zero dangling edges: every edge source/target resolves to a node ID present in the 574-node set.",
+    "All 7 node types (function, file, resource, config, class, document, pipeline) and all 8 edge types (imports, contains, exports, calls, depends_on, related, documents, configures) are from the known/expected vocabulary -- no unknown types found.",
+    "Complexity values are 100% populated and restricted to {simple, moderate, complex} -- no unknown values found.",
+    "type=resource nodes uniformly use an `id` prefix of `step:` (e.g. step:.github/workflows/build-linux.yml:build) rather than `resource:`. This is consistent across all 19 resource nodes (CI workflow steps) and all their edges resolve correctly, so it reads as an intentional file-analyzer convention for CI step sub-nodes, not a corruption -- flagging for visibility only, no fix applied.",
+    "Cross-batch import edges: the scan-result.json importMap contains 514 project-internal import pairs across 192 files; all 514 pairs already exist as `imports` edges (weight 0.7, direction forward) in the assembled graph, produced independently by each batch's own file analysis. This is why the merge script's importMap recovery pass added 0 edges -- there were no gaps to fill, not a missed integration.",
+    "Batch 4 (Rust, src-tauri) reported an empty neighborMap. Verified all 20 same-tree `calls` edges resolve to real function nodes on both ends (e.g. commands/claude.rs:spawn_claude_process -> claude_binary.rs:create_command_with_env), so the empty neighborMap did not produce incoherent or dangling cross-file call edges.",
+    "src/lib/api.ts (1945 lines, ~150 async methods) correctly has zero function sub-nodes; the gap is explicitly documented in the node's own `languageNotes` field ('tree-sitter's function extraction did not resolve object-method shorthand here... despite the file's size'), so it is a documented limitation rather than silently missing data.",
+    "The documents/configures/related edges emitted by non-code batches (9-14) toward files in other batches (e.g. CLAUDE.md -> src/lib/apiAdapter.ts, mkdocs.yml -> docs/adr/*.md, cc_agents/README.md -> src/components/CCAgents.tsx) all point at targets that exist in the merged node set, and directions read sensibly (doc/config as source, code/doc target as the thing documented or configured).",
+    "No nodes missing summary or tags, no edge weights outside [0,1], no self-loop edges, no node ID formatting anomalies (double colons, leading/trailing colons, embedded spaces)."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {"path": ".github/workflows/build-linux.yml", "language": "yaml", "sizeLines": 64, "fileCategory": "infra"},
+    {"path": ".github/workflows/build-macos.yml", "language": "yaml", "sizeLines": 303, "fileCategory": "infra"},
+    {"path": ".github/workflows/build-test.yml", "language": "yaml", "sizeLines": 189, "fileCategory": "infra"},
+    {"path": ".github/workflows/claude-code-review.yml", "language": "yaml", "sizeLines": 91, "fileCategory": "infra"},
+    {"path": ".github/workflows/claude.yml", "language": "yaml", "sizeLines": 53, "fileCategory": "infra"},
+    {"path": ".github/workflows/pr-check.yml", "language": "yaml", "sizeLines": 67, "fileCategory": "infra"},
+    {"path": ".github/workflows/quality-gates.yml", "language": "yaml", "sizeLines": 124, "fileCategory": "infra"},
+    {"path": ".github/workflows/release.yml", "language": "yaml", "sizeLines": 129, "fileCategory": "infra"},
+    {"path": ".github/workflows/security.yml", "language": "yaml", "sizeLines": 126, "fileCategory": "infra"}
+  ],
+  "batchImportData": {
+    ".github/workflows/build-linux.yml": [],
+    ".github/workflows/build-macos.yml": [],
+    ".github/workflows/build-test.yml": [],
+    ".github/workflows/claude-code-review.yml": [],
+    ".github/workflows/claude.yml": [],
+    ".github/workflows/pr-check.yml": [],
+    ".github/workflows/quality-gates.yml": [],
+    ".github/workflows/release.yml": [],
+    ".github/workflows/security.yml": []
+  }
+}

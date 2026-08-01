@@ -1,0 +1,13 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {"path": ".github/PULL_REQUEST_TEMPLATE.md", "language": "markdown", "sizeLines": 41, "fileCategory": "docs"},
+    {"path": ".github/actionlint.yaml", "language": "yaml", "sizeLines": 14, "fileCategory": "config"},
+    {"path": ".github/dependabot.yml", "language": "yaml", "sizeLines": 36, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    ".github/PULL_REQUEST_TEMPLATE.md": [],
+    ".github/actionlint.yaml": [],
+    ".github/dependabot.yml": []
+  }
+}

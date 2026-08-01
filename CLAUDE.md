@@ -17,23 +17,68 @@ pre-commit install              # activate the local hooks
 pre-commit run --all-files      # run every hook manually, before opening a PR
 
 bun install                     # frontend deps (bun.lock is the lockfile CI uses)
-bun run build                   # tsc + vite build
-bun run check                   # tsc --noEmit && cargo check
+bun run build                   # tsc && vite build → dist/
+bun run check                   # bun run build, then cargo check
 just run                        # build and run the desktop app
 just web                        # web server, loopback only
 just web-lan                    # web server on the network, for phone access
 ```
 
-Rust lives in `src-tauri/`. `cargo test --bin opcode-web` covers the web-server
-security helpers.
+**`cargo check` and `cargo build` need `dist/` to exist.** `tauri.conf.json` points
+`frontendDist` at `../dist`, and `web_server.rs` pulls `dist/index.html` in through
+`include_str!`. On a clean checkout the Rust side cannot compile until the frontend
+has been built once — that is why `bun run check` builds first rather than running
+`tsc --noEmit` alone.
 
-## Structure
+### Tests
 
-- **`src/`** — React frontend. `src/lib/apiAdapter.ts` is the Tauri/web-mode split.
-- **`src-tauri/src/commands/`** — Tauri IPC commands, the desktop attack surface.
-- **`src-tauri/src/web_server.rs`** — web mode: HTTP + WebSocket, spawns `claude`.
-- **`docs/`** — TechDocs (Backstage): `index.md` + `adr/`.
-- **`web_server.design.md`** — web mode design and security model.
+```bash
+cargo test --manifest-path src-tauri/Cargo.toml           # all 41 tests, every target
+cargo test --manifest-path src-tauri/Cargo.toml -- web_server::tests   # one module
+cargo test --manifest-path src-tauri/Cargo.toml -- cross_origin_requests_are_rejected  # one test
+```
+
+Tests live in three `mod tests` blocks: `web_server.rs` (the access-token and
+same-origin helpers), `commands/claude.rs` (session path resolution) and
+`checkpoint/state.rs`. There is no frontend test runner.
+
+## Architecture
+
+**One crate, two binaries.** `src-tauri/Cargo.toml` builds `opcode`
+(`src/main.rs`, the Tauri desktop app) and `opcode-web` (`src/web_main.rs` +
+`web_server.rs`, an Axum HTTP/WebSocket server for driving a session from a
+phone). They share `opcode_lib` but are separate deployment surfaces with
+different threat models — do not assume a change to one applies to the other.
+
+**Two paths from frontend to backend, and they must not be conflated:**
+
+- `src/lib/api.ts` — Tauri IPC. A single ~1900-line object with ~150 async
+  methods; every desktop call to Rust funnels through it.
+- `src/lib/apiAdapter.ts` — web mode. Same-origin `fetch` plus a WebSocket to
+  `/ws/claude`. `detectEnvironment()` picks between the two at runtime.
+
+**The request path worth tracing first**, because it crosses nearly every layer:
+`App.tsx` → `ClaudeCodeSession.tsx` → `api.ts` (or `apiAdapter.ts`) →
+`src-tauri/src/commands/claude.rs` → a spawned `claude` process →
+JSONL streamed back → `StreamMessage.tsx` → `ToolWidgets.tsx`.
+
+Subsystems that stand alone: `src-tauri/src/checkpoint/` (session timeline and
+file snapshots), `src-tauri/src/process/registry.rs` (tracks spawned processes),
+`src/lib/analytics/` (PostHog telemetry with its own consent manager),
+`src/stores/` (Zustand).
+
+### Parallel implementations — check which one is live before editing
+
+Several components exist twice. Editing the wrong copy is silent and wasteful:
+
+- `src/App.tsx` (monolith) vs `src/components/App.cleaned.tsx` (tab-delegating variant)
+- `UsageDashboard.tsx` (adds caching/memoisation) vs `UsageDashboard.original.tsx`
+- `ClaudeCodeSession.tsx` vs `ClaudeCodeSession.refactored.tsx`
+- `FilePicker.tsx` vs `FilePicker.optimized.tsx`, `SessionList.tsx` vs `SessionList.optimized.tsx`
+- `ToolWidgets.tsx` bundles 24 widgets; three of them (`TodoWidget`, `LSWidget`,
+  `LSResultWidget`) also exist standalone under `src/components/widgets/`.
+  `ToolWidgets.new.tsx` is a 3-line stub re-exporting the new directory — a
+  half-finished extraction.
 
 ## Security (non-negotiable)
 
@@ -42,7 +87,15 @@ security helpers.
   `.envrc.example` is the template.
 - **Two dependency trees.** `Cargo.lock` and `bun.lock`/`package-lock.json`.
   `bun.lock` is what CI installs — verifying only npm is how vulnerable versions
-  shipped once already. Scan both: `osv-scanner scan source --recursive .`
+  shipped once already. Scan both:
+  `osv-scanner scan source --recursive --config osv-scanner.toml .`
+  The `--config` flag is required, not cosmetic: osv-scanner resolves the config
+  relative to each lockfile's own directory, so the root file never reaches
+  `src-tauri/Cargo.lock` without it.
+- **A blocking CI gate must be able to fail.** Workflow `run:` blocks are
+  `bash -e` without `pipefail`, so `scanner | tee log` returns tee's status and
+  passes unconditionally. Every blocking step sets `set -o pipefail`. Prove a new
+  gate goes red on a known-bad input before trusting it green.
 - **Accepted findings are documented, never silenced.** `osv-scanner.toml` and
   `.gitleaks.toml` each carry a reason; OSV exceptions also carry an expiry.
   An exception without an expiry is a permanent downgrade of the gate. Gitleaks
@@ -58,6 +111,36 @@ security helpers.
 - **Gitleaks and Semgrep in pre-commit are the last line, not the first.** If
   one fires, stop and sanitise — a secret that reaches history gets rotated, not
   deleted.
+
+## CI
+
+`security.yml` blocks (gitleaks + osv-scanner); `quality-gates.yml` mirrors it
+advisory-only and adds `cargo fmt`/`clippy`/`test` and Trivy. `pr-check.yml` and
+`build-test.yml` build on every PR — both install the Tauri GTK/WebKit apt
+packages first, without which `cargo check` dies on `glib-2.0 not found`.
+
+`build-macos.yml` runs only on a release tag: it imports an Apple certificate,
+and this fork has no Actions secrets, so it fails anywhere else.
+`claude-code-review.yml` is a disabled stub — it needs a paid API key; the
+original definition is preserved as comments in the file.
+
+Known, deliberately unfixed: `.github/actionlint.yaml` registers the retired
+`macos-13` runner so the linter passes. The Intel leg of the macOS build has no
+runner to schedule on and will break on the next release.
+
+## Known documentation inconsistencies
+
+Do not "fix" these silently in an unrelated PR, and do not trust them as sources:
+
+- `README.md` still carries upstream attribution (getAsterisk issue links,
+  Discord, "Made with ❤️ by Asterisk") while `CONTRIBUTING.md` and `SECURITY.md`
+  point at `epoch-chrono/opcode`.
+- `web_server.design.md` contradicts itself: a current "Security Model" section
+  alongside a stale "Security Notes" section claiming CORS allows all origins and
+  `--dangerously-skip-permissions` is always on. ADR-0002 is the authority.
+- The PostHog `phc_` key in `src/lib/analytics/index.ts` came from upstream, so
+  this fork sends telemetry to a project it does not control. It is a public
+  ingest key, not a leak — allowlisted in `.gitleaks.toml` with that reasoning.
 
 ## Conventions
 

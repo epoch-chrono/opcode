@@ -1,0 +1,349 @@
+{
+  "nodes": [
+    {
+      "id": "config:.cargo/config.toml",
+      "type": "config",
+      "name": "config.toml",
+      "filePath": ".cargo/config.toml",
+      "summary": "Cargo build configuration pinning the aarch64-unknown-linux-gnu cross-compilation linker and forcing pkg-config to allow cross builds.",
+      "tags": ["configuration", "build-system", "rust", "cross-compilation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.envrc.example",
+      "type": "file",
+      "name": ".envrc.example",
+      "filePath": ".envrc.example",
+      "summary": "direnv template documenting the optional OPCODE_WEB_TOKEN environment variable for pinning a stable web-mode access token; contains no secrets and is copied to a gitignored .envrc.",
+      "tags": ["configuration", "direnv", "web-mode", "documentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.github/CODEOWNERS",
+      "type": "file",
+      "name": "CODEOWNERS",
+      "filePath": ".github/CODEOWNERS",
+      "summary": "Defines repository code ownership, requiring epoch-chrono review on everything by default and calling out the web server files and CI/security guardrail configs as needing extra scrutiny.",
+      "tags": ["governance", "security", "ci-cd", "review-policy"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/index.md",
+      "type": "document",
+      "name": "index.md",
+      "filePath": "docs/index.md",
+      "summary": "TechDocs landing page for the project, linking out to the README, security policy, ADRs, and the web-server design document; reiterates that no secrets live in the repository.",
+      "tags": ["documentation", "entry-point", "techdocs"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:justfile",
+      "type": "file",
+      "name": "justfile",
+      "filePath": "justfile",
+      "summary": "Task runner recipes for building, running, and cleaning the Tauri desktop app, including 'just run' for the desktop build, 'just web' for the loopback-only web server, and 'just web-lan' to expose it on the network (token still required).",
+      "tags": ["build-system", "task-runner", "ci-cd", "development"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/bump-version.sh",
+      "type": "file",
+      "name": "bump-version.sh",
+      "filePath": "scripts/bump-version.sh",
+      "summary": "Release helper script that rewrites the version string in package.json, src-tauri/Cargo.toml, src-tauri/tauri.conf.json, and src-tauri/Info.plist to a single version argument, then prints the next release steps.",
+      "tags": ["release", "automation", "versioning", "shell-script"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:shell.nix",
+      "type": "file",
+      "name": "shell.nix",
+      "filePath": "shell.nix",
+      "summary": "Nix development shell definition providing the Node/Bun and Rust toolchains plus the native GTK/WebKit system libraries required for Tauri development on NixOS.",
+      "tags": ["development", "nix", "toolchain", "environment"],
+      "complexity": "simple",
+      "languageNotes": "Uses pkgs.mkShell with buildInputs to declaratively pin every native dependency Tauri needs on Linux, avoiding ad hoc system package installs."
+    },
+    {
+      "id": "file:src-tauri/build.rs",
+      "type": "file",
+      "name": "build.rs",
+      "filePath": "src-tauri/build.rs",
+      "summary": "Cargo build script entry point that delegates to tauri_build::build() to wire up Tauri's code generation during compilation.",
+      "tags": ["build-system", "rust", "tauri", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:src-tauri/capabilities/default.json",
+      "type": "config",
+      "name": "default.json",
+      "filePath": "src-tauri/capabilities/default.json",
+      "summary": "Tauri capability allowlist for the main window, granting filesystem, shell execute/spawn (scoped to the 'claude' binary), HTTP, clipboard, notification, and window-control permissions — the desktop app's security-relevant attack surface.",
+      "tags": ["security", "configuration", "tauri", "permissions"],
+      "complexity": "moderate",
+      "languageNotes": "Scopes shell:allow-execute and shell:allow-spawn to only the 'claude' command rather than granting unrestricted process execution, following least-privilege for Tauri's permission system."
+    },
+    {
+      "id": "document:src-tauri/tests/TESTS_COMPLETE.md",
+      "type": "document",
+      "name": "TESTS_COMPLETE.md",
+      "filePath": "src-tauri/tests/TESTS_COMPLETE.md",
+      "summary": "Status note recording that the Rust test suite was migrated from mocked to real Claude command execution, with a summary of implementation details and testing benefits.",
+      "tags": ["documentation", "test", "status-report"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:src-tauri/tests/TESTS_TASK.md",
+      "type": "document",
+      "name": "TESTS_TASK.md",
+      "filePath": "src-tauri/tests/TESTS_TASK.md",
+      "summary": "Task-completion log summarizing the work done to get the backend test suite passing, including results and key achievements.",
+      "tags": ["documentation", "test", "status-report"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/components/index.ts",
+      "summary": "Barrel file re-exporting the top-level React components (agent execution/output viewers, tool widgets, MCP management UI, slash command pickers) and the shadcn-style ui/ primitives for consumption elsewhere in the app.",
+      "tags": ["barrel", "entry-point", "component", "re-export"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ToolWidgets.new.tsx",
+      "type": "file",
+      "name": "ToolWidgets.new.tsx",
+      "filePath": "src/components/ToolWidgets.new.tsx",
+      "summary": "Three-line compatibility stub that re-exports everything from the widgets/ directory, preserving the original ToolWidgets.tsx import path while the widget implementations live under src/components/widgets/.",
+      "tags": ["barrel", "stub", "re-export", "backward-compatibility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/widgets/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/components/widgets/index.ts",
+      "summary": "Barrel file re-exporting the individual tool-result widgets (TodoWidget, LSWidget, BashWidget) that have been split out of the original ToolWidgets.tsx; comments list many more widgets still pending migration.",
+      "tags": ["barrel", "entry-point", "component", "work-in-progress"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/hooks/useApiCall.ts",
+      "type": "file",
+      "name": "useApiCall.ts",
+      "filePath": "src/hooks/useApiCall.ts",
+      "summary": "Custom React hook wrapping async API calls with loading/error/data state, request cancellation via AbortController, and success/error callbacks.",
+      "tags": ["hook", "utility", "api-handler", "async"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/hooks/useApiCall.ts:useApiCall",
+      "type": "function",
+      "name": "useApiCall",
+      "filePath": "src/hooks/useApiCall.ts",
+      "lineRange": [24, 116],
+      "summary": "Hook that executes a given async API function, tracking isLoading/error/data state, aborting any in-flight request on re-invocation or unmount, and invoking onSuccess/onError callbacks.",
+      "tags": ["hook", "async", "state-management", "api-handler"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/hooks/useDebounce.ts",
+      "type": "file",
+      "name": "useDebounce.ts",
+      "filePath": "src/hooks/useDebounce.ts",
+      "summary": "Provides two debouncing hooks — useDebounce for delaying a value update and useDebouncedCallback for delaying invocation of a callback — used to throttle rapid UI events like search input or resize.",
+      "tags": ["hook", "utility", "debounce", "performance"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/hooks/useDebounce.ts:useDebounce",
+      "type": "function",
+      "name": "useDebounce",
+      "filePath": "src/hooks/useDebounce.ts",
+      "lineRange": [7, 21],
+      "summary": "Returns a debounced copy of the given value that only updates after the specified delay has elapsed without further changes.",
+      "tags": ["hook", "debounce", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useDebounce.ts:useDebouncedCallback",
+      "type": "function",
+      "name": "useDebouncedCallback",
+      "filePath": "src/hooks/useDebounce.ts",
+      "lineRange": [27, 48],
+      "summary": "Returns a stable debounced wrapper around a callback, delaying invocation until calls stop for the specified delay while always calling the latest callback reference.",
+      "tags": ["hook", "debounce", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/hooks/useLoadingState.ts",
+      "type": "file",
+      "name": "useLoadingState.ts",
+      "filePath": "src/hooks/useLoadingState.ts",
+      "summary": "Custom React hook that wraps an async function with isLoading/error/data state and an execute callback, similar in purpose to useApiCall but with a simpler surface.",
+      "tags": ["hook", "utility", "async", "state-management"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/hooks/useLoadingState.ts:useLoadingState",
+      "type": "function",
+      "name": "useLoadingState",
+      "filePath": "src/hooks/useLoadingState.ts",
+      "lineRange": [15, 48],
+      "summary": "Wraps an async function in an execute callback that manages isLoading, error, and data state around the call.",
+      "tags": ["hook", "async", "state-management"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:src/stores/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "src/stores/README.md",
+      "summary": "Explains the intent of the Zustand store layer (sessionStore.ts, agentStore.ts) as example global-state implementations, notes they still need to be adapted to the real lib/api.ts method signatures, and shows example usage.",
+      "tags": ["documentation", "state-management", "work-in-progress", "zustand"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/styles.css",
+      "type": "file",
+      "name": "styles.css",
+      "filePath": "src/styles.css",
+      "summary": "Global stylesheet for the application, defining the bulk of the app's Tailwind-layered theme, component styling, and custom CSS rules loaded from the React entry point.",
+      "tags": ["styling", "theme", "css", "global"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/vite-env.d.ts",
+      "type": "file",
+      "name": "vite-env.d.ts",
+      "filePath": "src/vite-env.d.ts",
+      "summary": "Single-line ambient type declaration file referencing Vite's client types so TypeScript understands Vite-specific imports (e.g. asset imports, import.meta.env).",
+      "tags": ["type-definition", "vite", "configuration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "vite.config.ts",
+      "summary": "Vite build configuration for the Tauri frontend: React and Tailwind plugins, an '@' path alias to src/, a fixed dev server port required by Tauri, and manual vendor chunk splitting (React, Radix UI, editor, syntax highlighter, Tauri APIs, utils) to control bundle size.",
+      "tags": ["configuration", "build-system", "vite", "bundling"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/hooks/useApiCall.ts",
+      "target": "function:src/hooks/useApiCall.ts:useApiCall",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/hooks/useApiCall.ts",
+      "target": "function:src/hooks/useApiCall.ts:useApiCall",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useDebounce.ts",
+      "target": "function:src/hooks/useDebounce.ts:useDebounce",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/hooks/useDebounce.ts",
+      "target": "function:src/hooks/useDebounce.ts:useDebounce",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useDebounce.ts",
+      "target": "function:src/hooks/useDebounce.ts:useDebouncedCallback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/hooks/useDebounce.ts",
+      "target": "function:src/hooks/useDebounce.ts:useDebouncedCallback",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useLoadingState.ts",
+      "target": "function:src/hooks/useLoadingState.ts:useLoadingState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/hooks/useLoadingState.ts",
+      "target": "function:src/hooks/useLoadingState.ts:useLoadingState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:.cargo/config.toml",
+      "target": "file:src-tauri/build.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/components/ToolWidgets.new.tsx",
+      "target": "file:src/components/widgets/index.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:src/stores/README.md",
+      "target": "file:src/stores/sessionStore.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:src/stores/README.md",
+      "target": "file:src/stores/agentStore.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/styles.css",
+      "target": "file:src/main.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/bump-version.sh",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/bump-version.sh",
+      "target": "config:src-tauri/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/bump-version.sh",
+      "target": "config:src-tauri/tauri.conf.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,992 @@
+{
+  "nodes": [
+    {
+      "id": "file:src-tauri/src/commands/agents.rs",
+      "type": "file",
+      "name": "agents.rs",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "summary": "Tauri command surface for the sub-agent system: CRUD for agent definitions, spawning and monitoring agent execution as child processes, live output streaming, and import/export (including from GitHub).",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "process-management",
+        "sqlite"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:from_jsonl",
+      "type": "function",
+      "name": "from_jsonl",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        101,
+        166
+      ],
+      "summary": "Parses a session's JSONL transcript into aggregate AgentRunMetrics (duration, tokens, cost, message count).",
+      "tags": [
+        "agent-management",
+        "parsing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:read_session_jsonl",
+      "type": "function",
+      "name": "read_session_jsonl",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        170,
+        192
+      ],
+      "summary": "Reads and parses the JSONL transcript file for a given agent run session.",
+      "tags": [
+        "agent-management",
+        "filesystem"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:get_agent_run_with_metrics",
+      "type": "function",
+      "name": "get_agent_run_with_metrics",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        195,
+        214
+      ],
+      "summary": "Combines an AgentRun record with metrics computed from its session transcript and live output.",
+      "tags": [
+        "agent-management",
+        "query"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:init_database",
+      "type": "function",
+      "name": "init_database",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        217,
+        346
+      ],
+      "summary": "Initializes the SQLite schema for agents, agent runs, and related tables, running migrations as needed.",
+      "tags": [
+        "database",
+        "bootstrap",
+        "sqlite"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:list_agents",
+      "type": "function",
+      "name": "list_agents",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        350,
+        381
+      ],
+      "summary": "Tauri command returning all saved agent definitions from the database.",
+      "tags": [
+        "api-handler",
+        "agent-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:create_agent",
+      "type": "function",
+      "name": "create_agent",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        385,
+        436
+      ],
+      "summary": "Tauri command that inserts a new agent definition (prompt, model, permissions, hooks) into the database.",
+      "tags": [
+        "api-handler",
+        "agent-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:update_agent",
+      "type": "function",
+      "name": "update_agent",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        440,
+        521
+      ],
+      "summary": "Tauri command that updates an existing agent definition's fields in the database.",
+      "tags": [
+        "api-handler",
+        "agent-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:get_agent",
+      "type": "function",
+      "name": "get_agent",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        536,
+        563
+      ],
+      "summary": "Tauri command that fetches a single agent definition by ID.",
+      "tags": [
+        "api-handler",
+        "agent-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:list_agent_runs",
+      "type": "function",
+      "name": "list_agent_runs",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        567,
+        617
+      ],
+      "summary": "Tauri command listing past execution runs for an agent (or all agents), including status and timing.",
+      "tags": [
+        "api-handler",
+        "agent-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:get_agent_run",
+      "type": "function",
+      "name": "get_agent_run",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        621,
+        650
+      ],
+      "summary": "Tauri command fetching a single agent run record by ID.",
+      "tags": [
+        "api-handler",
+        "agent-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:list_agent_runs_with_metrics",
+      "type": "function",
+      "name": "list_agent_runs_with_metrics",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        664,
+        677
+      ],
+      "summary": "Tauri command listing agent runs enriched with computed usage metrics.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "analytics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:execute_agent",
+      "type": "function",
+      "name": "execute_agent",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        681,
+        785
+      ],
+      "summary": "Tauri command that resolves an agent's configuration and kicks off its execution as a background Claude process.",
+      "tags": [
+        "api-handler",
+        "process-management",
+        "agent-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:create_agent_system_command",
+      "type": "function",
+      "name": "create_agent_system_command",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        788,
+        806
+      ],
+      "summary": "Builds the system Command used to spawn the Claude CLI for a given agent run, with its task and CLI arguments.",
+      "tags": [
+        "process-management",
+        "agent-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:spawn_agent_system",
+      "type": "function",
+      "name": "spawn_agent_system",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        809,
+        1131
+      ],
+      "summary": "Spawns and supervises the Claude CLI child process for an agent run: wires stdout/stderr streaming, updates run status in the database, and registers the process in the ProcessRegistry.",
+      "tags": [
+        "process-management",
+        "agent-management",
+        "core-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:list_running_sessions",
+      "type": "function",
+      "name": "list_running_sessions",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1135,
+        1195
+      ],
+      "summary": "Tauri command listing currently running agent sessions from the process registry, cross-referenced with the database.",
+      "tags": [
+        "api-handler",
+        "process-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:kill_agent_session",
+      "type": "function",
+      "name": "kill_agent_session",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1199,
+        1253
+      ],
+      "summary": "Tauri command that terminates a running agent process and updates its run status to cancelled.",
+      "tags": [
+        "api-handler",
+        "process-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:get_session_status",
+      "type": "function",
+      "name": "get_session_status",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1257,
+        1272
+      ],
+      "summary": "Tauri command returning the current status of a specific agent run.",
+      "tags": [
+        "api-handler",
+        "process-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:cleanup_finished_processes",
+      "type": "function",
+      "name": "cleanup_finished_processes",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1276,
+        1338
+      ],
+      "summary": "Sweeps the process registry and database for agent runs whose processes have exited, updating their final status.",
+      "tags": [
+        "process-management",
+        "cleanup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:get_session_output",
+      "type": "function",
+      "name": "get_session_output",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1351,
+        1440
+      ],
+      "summary": "Tauri command returning the full captured output (live and historical) for an agent run session.",
+      "tags": [
+        "api-handler",
+        "process-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:stream_session_output",
+      "type": "function",
+      "name": "stream_session_output",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1444,
+        1527
+      ],
+      "summary": "Tauri command that streams an agent run's live output to the frontend via Tauri events.",
+      "tags": [
+        "api-handler",
+        "process-management",
+        "streaming"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:export_agent",
+      "type": "function",
+      "name": "export_agent",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1531,
+        1562
+      ],
+      "summary": "Tauri command that serializes an agent definition to a portable AgentExport JSON structure.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "serialization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:export_agent_to_file",
+      "type": "function",
+      "name": "export_agent_to_file",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1566,
+        1578
+      ],
+      "summary": "Tauri command that writes an exported agent definition to a file chosen by the user.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:get_claude_binary_path",
+      "type": "function",
+      "name": "get_claude_binary_path",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1582,
+        1594
+      ],
+      "summary": "Tauri command returning the currently configured Claude binary path from app settings.",
+      "tags": [
+        "api-handler",
+        "binary-discovery"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:set_claude_binary_path",
+      "type": "function",
+      "name": "set_claude_binary_path",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1598,
+        1628
+      ],
+      "summary": "Tauri command that validates and persists a user-chosen Claude binary path to app settings.",
+      "tags": [
+        "api-handler",
+        "binary-discovery"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:list_claude_installations",
+      "type": "function",
+      "name": "list_claude_installations",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1632,
+        1642
+      ],
+      "summary": "Tauri command listing all discovered Claude Code installations for the user to choose from.",
+      "tags": [
+        "api-handler",
+        "binary-discovery"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:create_command_with_env",
+      "type": "function",
+      "name": "create_command_with_env",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1646,
+        1700
+      ],
+      "summary": "Builds a std::process::Command for the Claude binary with a sanitized, proxy-aware environment.",
+      "tags": [
+        "process-management",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:import_agent",
+      "type": "function",
+      "name": "import_agent",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1704,
+        1777
+      ],
+      "summary": "Tauri command that validates and inserts an agent definition parsed from imported JSON into the database.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "serialization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:import_agent_from_file",
+      "type": "function",
+      "name": "import_agent_from_file",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1781,
+        1798
+      ],
+      "summary": "Tauri command that reads an agent export file from disk and imports it.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:fetch_github_agents",
+      "type": "function",
+      "name": "fetch_github_agents",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1826,
+        1868
+      ],
+      "summary": "Tauri command that lists available agent definitions from the project's GitHub agents repository via the GitHub API.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "networking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:fetch_github_agent_content",
+      "type": "function",
+      "name": "fetch_github_agent_content",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1872,
+        1909
+      ],
+      "summary": "Downloads the raw content of a specific agent definition file from GitHub.",
+      "tags": [
+        "networking",
+        "agent-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:import_agent_from_github",
+      "type": "function",
+      "name": "import_agent_from_github",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1913,
+        1928
+      ],
+      "summary": "Tauri command that fetches an agent definition from GitHub and imports it into the local database.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src-tauri/src/commands/agents.rs:load_agent_session_history",
+      "type": "function",
+      "name": "load_agent_session_history",
+      "filePath": "src-tauri/src/commands/agents.rs",
+      "lineRange": [
+        1933,
+        1996
+      ],
+      "summary": "Tauri command loading the full message history for a past agent execution session.",
+      "tags": [
+        "api-handler",
+        "agent-management",
+        "session"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:from_jsonl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:read_session_jsonl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_agent_run_with_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:init_database",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_agents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:create_agent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:update_agent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_agent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_agent_runs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_agent_run",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_agent_runs_with_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:execute_agent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:create_agent_system_command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:spawn_agent_system",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_running_sessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:kill_agent_session",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_session_status",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:cleanup_finished_processes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_session_output",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:stream_session_output",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:export_agent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:export_agent_to_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_claude_binary_path",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:set_claude_binary_path",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_claude_installations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:create_command_with_env",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:import_agent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:import_agent_from_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:fetch_github_agents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:fetch_github_agent_content",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:import_agent_from_github",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:load_agent_session_history",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:from_jsonl",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:read_session_jsonl",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_agent_run_with_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:init_database",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_agents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:create_agent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:update_agent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_agent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_agent_runs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_agent_run",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_agent_runs_with_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:execute_agent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_running_sessions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:kill_agent_session",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_session_status",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:cleanup_finished_processes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_session_output",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:stream_session_output",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:export_agent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:export_agent_to_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:get_claude_binary_path",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:set_claude_binary_path",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:list_claude_installations",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:import_agent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:import_agent_from_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:fetch_github_agents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:fetch_github_agent_content",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:import_agent_from_github",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src-tauri/src/commands/agents.rs",
+      "target": "function:src-tauri/src/commands/agents.rs:load_agent_session_history",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/agents.rs:spawn_agent_system",
+      "target": "function:src-tauri/src/claude_binary.rs:create_command_with_env",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/agents.rs:spawn_agent_system",
+      "target": "function:src-tauri/src/process/registry.rs:register_sidecar_process",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src-tauri/src/commands/agents.rs:kill_agent_session",
+      "target": "function:src-tauri/src/process/registry.rs:kill_process",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

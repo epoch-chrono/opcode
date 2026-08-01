@@ -1,0 +1,306 @@
+{
+  "nodes": [
+    {
+      "id": "config:.gitleaks.toml",
+      "type": "config",
+      "name": ".gitleaks.toml",
+      "filePath": ".gitleaks.toml",
+      "summary": "Gitleaks secret-scanning configuration extending the default ruleset with a documented allowlist for one known-public PostHog write-only ingest key, deliberately never using a `paths` clause so real secrets in the same directory stay visible.",
+      "tags": ["security", "configuration", "secret-scanning"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.pre-commit-config.yaml",
+      "type": "config",
+      "name": ".pre-commit-config.yaml",
+      "filePath": ".pre-commit-config.yaml",
+      "summary": "Local pre-commit hook pipeline running general hygiene checks, gitleaks secret scanning, a secrets-only Semgrep pass, cargo fmt, and actionlint on staged files before a commit lands, with full SAST deferred to CI.",
+      "tags": ["security", "ci-cd", "configuration", "guardrails"],
+      "complexity": "moderate",
+      "languageNotes": "Splits the security burden deliberately: pre-commit only blocks secrets and formatting drift (fast, staged-files-only), while broader SAST rulesets run in CI where a backlog is a report rather than a locked repo."
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "Keep-a-Changelog-format history scoped to the epoch-chrono fork only, dominated by an Unreleased Security entry detailing the fix for an unauthenticated-RCE-class flaw in web-server mode (no token, CORS allow-all, forced --dangerously-skip-permissions) and a 48-advisory dependency cleanup.",
+      "tags": ["documentation", "security", "changelog"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "Repository instructions file for AI coding assistants: commands, directory structure, and non-negotiable security rules (no secrets, dual dependency-tree scanning, ADR-0002 discipline for web_server.rs, no `${{ }}` interpolation in workflows) plus commit/PR conventions.",
+      "tags": ["documentation", "configuration", "security", "conventions"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "type": "document",
+      "name": "CONTRIBUTING.md",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "Contributor guide for the epoch-chrono fork covering setup (mise, pre-commit, bun), branch/commit/PR flow, guardrail rules mirroring CLAUDE.md, and frontend/backend coding standards; links issues to `epoch-chrono/opcode` and vulnerability reports to SECURITY.md.",
+      "tags": ["documentation", "development", "guardrails"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Main project README describing opcode as a Tauri 2 GUI for Claude Code, covering features, installation, build-from-source, and development sections. Still attributes the project to upstream getAsterisk/Asterisk (Discord invite, star-history and issue links pointing at github.com/getAsterisk/opcode, 'Made with ❤️ by the Asterisk') rather than epoch-chrono, unlike CONTRIBUTING.md and SECURITY.md which point at this fork's own repository.",
+      "tags": ["documentation", "entry-point", "overview"],
+      "complexity": "complex",
+      "languageNotes": "Attribution is stale relative to the rest of the repo: README links and branding still point at getAsterisk/opcode (the original upstream), while CONTRIBUTING.md and SECURITY.md correctly reference epoch-chrono/opcode. This is a real inconsistency in the docs, not a rendering artifact."
+    },
+    {
+      "id": "document:SECURITY.md",
+      "type": "document",
+      "name": "SECURITY.md",
+      "filePath": "SECURITY.md",
+      "summary": "Security policy for the epoch-chrono fork: private-disclosure process via GitHub Security Advisories, scope (web-server mode, process execution, Tauri IPC surface), explicit non-vulnerability cases (`--host 0.0.0.0`, `--dangerously-skip-permissions` as documented opt-in flags), and best-effort support limited to `main`.",
+      "tags": ["documentation", "security", "policy"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "index.html",
+      "summary": "Vite/Tauri HTML entry shell: a dark-themed page with a single `#root` mount div that loads the React application via `src/main.tsx`.",
+      "tags": ["entry-point", "markup", "html"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:mise.toml",
+      "type": "config",
+      "name": "mise.toml",
+      "filePath": "mise.toml",
+      "summary": "mise tool-version pins for the security guardrail toolchain only (pre-commit, gitleaks, semgrep, actionlint), deliberately scoped to avoid competing with the Rust/Bun build toolchain managed by shell.nix / rust-toolchain.",
+      "tags": ["configuration", "guardrails", "tooling", "security"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:mkdocs.yml",
+      "type": "config",
+      "name": "mkdocs.yml",
+      "filePath": "mkdocs.yml",
+      "summary": "MkDocs/TechDocs (Backstage) site configuration for the epoch-chrono fork's docs, defining the nav (Home plus three ADRs) and enabling the techdocs-core plugin.",
+      "tags": ["documentation", "configuration", "build-system"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:osv-scanner.toml",
+      "type": "config",
+      "name": "osv-scanner.toml",
+      "filePath": "osv-scanner.toml",
+      "summary": "Accepted-advisory exception list for the blocking OSV dependency-scan job, ignoring a batch of RUSTSEC advisories against unmaintained GTK3/gdk bindings that Tauri v2 pulls in transitively on Linux, each with a reason and a 2027-02-01 review expiry.",
+      "tags": ["security", "configuration", "dependency-scanning"],
+      "complexity": "moderate",
+      "languageNotes": "Every exception carries a mandatory `ignoreUntil` expiry so accepted risk is re-argued periodically rather than silently permanent; a separate advisory job in quality-gates.yml deliberately does not read this file, so nothing accepted here becomes fully invisible."
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Bun/npm package manifest for the React/TypeScript frontend: build scripts (`dev`, `build`, `check`, executable packaging via scripts/fetch-and-build.js), and the full dependency set (Radix UI, Tailwind CSS 4, Tauri 2 plugin APIs, Zustand, react-hook-form).",
+      "tags": ["configuration", "build-system", "dependencies"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "Root TypeScript compiler configuration for the `src/` frontend: ES2020/bundler mode, strict linting flags, the `@/*` path alias to `./src/*`, and a project reference to tsconfig.node.json.",
+      "tags": ["configuration", "typescript", "build-system"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.node.json",
+      "type": "config",
+      "name": "tsconfig.node.json",
+      "filePath": "tsconfig.node.json",
+      "summary": "Composite TypeScript project config scoped solely to `vite.config.ts`, so the Vite config file type-checks under Node module resolution separately from the browser-targeted `src/` project.",
+      "tags": ["configuration", "typescript", "build-system"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:web_server.design.md",
+      "type": "document",
+      "name": "web_server.design.md",
+      "filePath": "web_server.design.md",
+      "summary": "Design document for opcode's web mode (HTTP + WebSocket server spawning the `claude` binary): architecture, message flow, build/deployment, debugging features, a list of critical issues and fixes, and manual test/troubleshooting notes.",
+      "tags": ["documentation", "architecture", "security", "web-server"],
+      "complexity": "complex",
+      "languageNotes": "The document contradicts itself on security. Its newer 'Security Model' section (line ~128) describes the hardened design — loopback bind by default, mandatory access token on every route, same-origin enforcement, `--dangerously-skip-permissions` as opt-in — matching CLAUDE.md and ADR-0002. Its older 'Security Notes' section (line ~319) still claims the opposite: CORS 'allows all origins for development' and `--dangerously-skip-permissions` used unconditionally for web mode. The older section predates the hardening described in CHANGELOG.md and was not removed when the newer section was added."
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:osv-scanner.toml",
+      "target": "pipeline:.github/workflows/security.yml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.gitleaks.toml",
+      "target": "pipeline:.github/workflows/security.yml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.pre-commit-config.yaml",
+      "target": "config:mise.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "config:tsconfig.node.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "config:tsconfig.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.html",
+      "target": "file:src/main.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:src/lib/apiAdapter.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:src-tauri/src/web_server.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:web_server.design.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "document:docs/adr/0002-web-server-security-model.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:docs/adr/0002-web-server-security-model.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:docs/adr/0003-security-guardrails.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:CLAUDE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:SECURITY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:web_server.design.md",
+      "target": "file:src-tauri/src/web_server.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:web_server.design.md",
+      "target": "file:src/components/ClaudeCodeSession.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:web_server.design.md",
+      "target": "file:src/lib/apiAdapter.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:mkdocs.yml",
+      "target": "document:docs/index.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:mkdocs.yml",
+      "target": "document:docs/adr/0001-record-decisions-as-adrs.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:mkdocs.yml",
+      "target": "document:docs/adr/0002-web-server-security-model.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:mkdocs.yml",
+      "target": "document:docs/adr/0003-security-guardrails.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

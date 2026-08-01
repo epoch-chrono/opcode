@@ -1,0 +1,679 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/RunningClaudeSessions.tsx",
+      "type": "file",
+      "name": "RunningClaudeSessions.tsx",
+      "filePath": "src/components/RunningClaudeSessions.tsx",
+      "summary": "Polls and lists currently running Claude Code sessions/processes, allowing the user to resume one as a session tab.",
+      "tags": [
+        "component",
+        "polling",
+        "session-list",
+        "claude-sessions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/SessionList.optimized.tsx",
+      "type": "file",
+      "name": "SessionList.optimized.tsx",
+      "filePath": "src/components/SessionList.optimized.tsx",
+      "summary": "Performance-optimized variant of the project session list, using the shared usePagination hook and memoization to render sessions with less re-render overhead.",
+      "tags": [
+        "component",
+        "session-list",
+        "memoization",
+        "performance",
+        "pagination"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Structural extraction found no top-level function declaration, consistent with a React.memo/forwardRef-wrapped component definition rather than a plain function statement."
+    },
+    {
+      "id": "file:src/components/SessionList.tsx",
+      "type": "file",
+      "name": "SessionList.tsx",
+      "filePath": "src/components/SessionList.tsx",
+      "summary": "Renders a paginated list of Claude Code sessions for a project with preview snippets and timestamps, and surfaces the ClaudeMemoriesDropdown for editing CLAUDE.md files.",
+      "tags": [
+        "component",
+        "session-list",
+        "pagination",
+        "claude-md"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/button.tsx",
+      "type": "file",
+      "name": "button.tsx",
+      "filePath": "src/components/ui/button.tsx",
+      "summary": "Shared Button UI primitive with class-variance-authority driven style variants, used throughout the app's forms, dialogs, and toolbars.",
+      "tags": [
+        "ui-primitive",
+        "button",
+        "design-system",
+        "variants"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/card.tsx",
+      "type": "file",
+      "name": "card.tsx",
+      "filePath": "src/components/ui/card.tsx",
+      "summary": "Shared Card layout primitive family (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter) used across dashboards and list views.",
+      "tags": [
+        "ui-primitive",
+        "card",
+        "design-system",
+        "layout"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/dialog.tsx",
+      "type": "file",
+      "name": "dialog.tsx",
+      "filePath": "src/components/ui/dialog.tsx",
+      "summary": "Radix-based Dialog primitive family (Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, etc.) providing the modal building blocks used across the app's dialogs.",
+      "tags": [
+        "ui-primitive",
+        "dialog",
+        "modal",
+        "design-system"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/pagination.tsx",
+      "type": "file",
+      "name": "pagination.tsx",
+      "filePath": "src/components/ui/pagination.tsx",
+      "summary": "Shared Pagination UI primitive rendering previous/next controls and current/total page indicator, used by the various paginated list components.",
+      "tags": [
+        "ui-primitive",
+        "pagination",
+        "navigation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/hooks/usePagination.ts",
+      "type": "file",
+      "name": "usePagination.ts",
+      "filePath": "src/hooks/usePagination.ts",
+      "summary": "Generic pagination hook that slices an input array into pages and exposes page navigation helpers and a computed page-number range for UI controls.",
+      "tags": [
+        "hook",
+        "pagination",
+        "utility",
+        "state-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/date-utils.ts",
+      "type": "file",
+      "name": "date-utils.ts",
+      "filePath": "src/lib/date-utils.ts",
+      "summary": "Collection of pure date/time formatting helpers (relative day labels, ISO/unix timestamp formatting, text truncation) shared by session and agent-run list components.",
+      "tags": [
+        "utility",
+        "date-formatting",
+        "timestamp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/RunningClaudeSessions.tsx:RunningClaudeSessions",
+      "type": "function",
+      "name": "RunningClaudeSessions",
+      "filePath": "src/components/RunningClaudeSessions.tsx",
+      "lineRange": [
+        24,
+        175
+      ],
+      "summary": "Polls the backend for currently running Claude Code sessions and renders them as a clickable list that resumes the selected session.",
+      "tags": [
+        "component",
+        "polling",
+        "session-list"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/SessionList.tsx:SessionList",
+      "type": "function",
+      "name": "SessionList",
+      "filePath": "src/components/SessionList.tsx",
+      "lineRange": [
+        52,
+        183
+      ],
+      "summary": "Paginated list of Claude Code sessions for a project, showing truncated first-message previews and timestamps, with an embedded CLAUDE.md files dropdown.",
+      "tags": [
+        "component",
+        "session-list",
+        "pagination"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ui/dialog.tsx:DialogHeader",
+      "type": "function",
+      "name": "DialogHeader",
+      "filePath": "src/components/ui/dialog.tsx",
+      "lineRange": [
+        53,
+        64
+      ],
+      "summary": "Layout wrapper for a dialog's header section (title/description area), applying consistent spacing and alignment classes.",
+      "tags": [
+        "ui-primitive",
+        "dialog",
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/dialog.tsx:DialogFooter",
+      "type": "function",
+      "name": "DialogFooter",
+      "filePath": "src/components/ui/dialog.tsx",
+      "lineRange": [
+        67,
+        78
+      ],
+      "summary": "Layout wrapper for a dialog's footer section (action buttons), applying consistent responsive spacing classes.",
+      "tags": [
+        "ui-primitive",
+        "dialog",
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/pagination.tsx:Pagination",
+      "type": "function",
+      "name": "Pagination",
+      "filePath": "src/components/ui/pagination.tsx",
+      "lineRange": [
+        35,
+        72
+      ],
+      "summary": "Renders previous/next buttons and a 'page X of Y' indicator, invoking the onPageChange callback with clamped page numbers.",
+      "tags": [
+        "ui-primitive",
+        "pagination",
+        "navigation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/usePagination.ts:usePagination",
+      "type": "function",
+      "name": "usePagination",
+      "filePath": "src/hooks/usePagination.ts",
+      "lineRange": [
+        28,
+        123
+      ],
+      "summary": "Generic pagination hook returning the current page slice of the input data plus goToNextPage/goToPreviousPage/setPageSize helpers and a computed page-number range for rendering controls.",
+      "tags": [
+        "hook",
+        "pagination",
+        "state-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/date-utils.ts:formatUnixTimestamp",
+      "type": "function",
+      "name": "formatUnixTimestamp",
+      "filePath": "src/lib/date-utils.ts",
+      "lineRange": [
+        9,
+        42
+      ],
+      "summary": "Formats a Unix timestamp into a human-friendly relative label (Today, Yesterday, weekday name, or a locale date string) depending on how recent it is.",
+      "tags": [
+        "utility",
+        "date-formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/date-utils.ts:formatISOTimestamp",
+      "type": "function",
+      "name": "formatISOTimestamp",
+      "filePath": "src/lib/date-utils.ts",
+      "lineRange": [
+        52,
+        55
+      ],
+      "summary": "Converts an ISO 8601 timestamp string to a Unix timestamp (seconds) and delegates to formatUnixTimestamp for display formatting.",
+      "tags": [
+        "utility",
+        "date-formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/date-utils.ts:truncateText",
+      "type": "function",
+      "name": "truncateText",
+      "filePath": "src/lib/date-utils.ts",
+      "lineRange": [
+        63,
+        66
+      ],
+      "summary": "Truncates a string to a maximum length, appending an ellipsis when the text was cut off.",
+      "tags": [
+        "utility",
+        "text-formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/date-utils.ts:getFirstLine",
+      "type": "function",
+      "name": "getFirstLine",
+      "filePath": "src/lib/date-utils.ts",
+      "lineRange": [
+        73,
+        76
+      ],
+      "summary": "Returns the first non-empty line of a multi-line string, used for generating session preview snippets.",
+      "tags": [
+        "utility",
+        "text-formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/date-utils.ts:formatTimeAgo",
+      "type": "function",
+      "name": "formatTimeAgo",
+      "filePath": "src/lib/date-utils.ts",
+      "lineRange": [
+        117,
+        152
+      ],
+      "summary": "Computes a relative 'time ago' string (e.g. '5 minutes ago', '2 days ago') from a Unix timestamp compared to the current time.",
+      "tags": [
+        "utility",
+        "date-formatting",
+        "relative-time"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/components/RunningClaudeSessions.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/RunningClaudeSessions.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/RunningClaudeSessions.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/RunningClaudeSessions.tsx",
+      "target": "file:src/lib/date-utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/RunningClaudeSessions.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/components/ui/pagination.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/hooks/usePagination.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/lib/date-utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "file:src/components/ClaudeMemoriesDropdown.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "file:src/components/ui/card.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "file:src/components/ui/pagination.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "file:src/components/ui/tooltip.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "file:src/lib/date-utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/button.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/card.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/dialog.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/pagination.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ui/pagination.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/RunningClaudeSessions.tsx",
+      "target": "function:src/components/RunningClaudeSessions.tsx:RunningClaudeSessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/RunningClaudeSessions.tsx",
+      "target": "function:src/components/RunningClaudeSessions.tsx:RunningClaudeSessions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "function:src/components/SessionList.tsx:SessionList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/SessionList.tsx",
+      "target": "function:src/components/SessionList.tsx:SessionList",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/dialog.tsx",
+      "target": "function:src/components/ui/dialog.tsx:DialogHeader",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ui/dialog.tsx",
+      "target": "function:src/components/ui/dialog.tsx:DialogHeader",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/dialog.tsx",
+      "target": "function:src/components/ui/dialog.tsx:DialogFooter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ui/dialog.tsx",
+      "target": "function:src/components/ui/dialog.tsx:DialogFooter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/pagination.tsx",
+      "target": "function:src/components/ui/pagination.tsx:Pagination",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/ui/pagination.tsx",
+      "target": "function:src/components/ui/pagination.tsx:Pagination",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/usePagination.ts",
+      "target": "function:src/hooks/usePagination.ts:usePagination",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/hooks/usePagination.ts",
+      "target": "function:src/hooks/usePagination.ts:usePagination",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:formatUnixTimestamp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:formatUnixTimestamp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:formatISOTimestamp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:formatISOTimestamp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:truncateText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:truncateText",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:getFirstLine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:getFirstLine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:formatTimeAgo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/date-utils.ts",
+      "target": "function:src/lib/date-utils.ts:formatTimeAgo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/SessionList.tsx:SessionList",
+      "target": "function:src/components/ClaudeMemoriesDropdown.tsx:ClaudeMemoriesDropdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:src/components/RunningClaudeSessions.tsx:RunningClaudeSessions",
+      "target": "function:src/lib/date-utils.ts:formatISOTimestamp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/SessionList.tsx:SessionList",
+      "target": "function:src/lib/date-utils.ts:truncateText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/SessionList.tsx:SessionList",
+      "target": "function:src/lib/date-utils.ts:getFirstLine",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/SessionList.optimized.tsx",
+      "target": "file:src/hooks/usePagination.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {
+      "path": "src/components/AgentRunsList.tsx",
+      "language": "typescript",
+      "sizeLines": 200,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Agents.tsx",
+      "language": "typescript",
+      "sizeLines": 476,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/AnalyticsConsent.tsx",
+      "language": "typescript",
+      "sizeLines": 235,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/CCAgents.tsx",
+      "language": "typescript",
+      "sizeLines": 582,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ClaudeMemoriesDropdown.tsx",
+      "language": "typescript",
+      "sizeLines": 157,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/CreateAgent.tsx",
+      "language": "typescript",
+      "sizeLines": 357,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ExecutionControlBar.tsx",
+      "language": "typescript",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/GitHubAgentBrowser.tsx",
+      "language": "typescript",
+      "sizeLines": 390,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/IconPicker.tsx",
+      "language": "typescript",
+      "sizeLines": 462,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/PreviewPromptDialog.tsx",
+      "language": "typescript",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/RunningClaudeSessions.tsx",
+      "language": "typescript",
+      "sizeLines": 174,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SessionList.optimized.tsx",
+      "language": "typescript",
+      "sizeLines": 208,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SessionList.tsx",
+      "language": "typescript",
+      "sizeLines": 182,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "language": "typescript",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "language": "typescript",
+      "sizeLines": 111,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 118,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/pagination.tsx",
+      "language": "typescript",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/hooks/usePagination.ts",
+      "language": "typescript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/date-utils.ts",
+      "language": "typescript",
+      "sizeLines": 152,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/components/AgentRunsList.tsx": [
+      "src/components/CCAgents.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/Agents.tsx": [
+      "src/components/CreateAgent.tsx",
+      "src/components/GitHubAgentBrowser.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/toast.tsx",
+      "src/hooks/useTabState.ts",
+      "src/lib/api.ts"
+    ],
+    "src/components/AnalyticsConsent.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/lib/analytics/index.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/CCAgents.tsx": [
+      "src/components/AgentExecution.tsx",
+      "src/components/AgentRunsList.tsx",
+      "src/components/CreateAgent.tsx",
+      "src/components/GitHubAgentBrowser.tsx",
+      "src/components/IconPicker.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ClaudeMemoriesDropdown.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/CreateAgent.tsx": [
+      "src/components/CCAgents.tsx",
+      "src/components/IconPicker.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/toast.tsx",
+      "src/lib/api.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ExecutionControlBar.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/GitHubAgentBrowser.tsx": [
+      "src/components/CCAgents.tsx",
+      "src/components/IconPicker.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/api.ts"
+    ],
+    "src/components/IconPicker.tsx": [
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/components/PreviewPromptDialog.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/dialog.tsx"
+    ],
+    "src/components/RunningClaudeSessions.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/SessionList.optimized.tsx": [
+      "src/components/ClaudeMemoriesDropdown.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/hooks/usePagination.ts",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/SessionList.tsx": [
+      "src/components/ClaudeMemoriesDropdown.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/lib/api.ts",
+      "src/lib/date-utils.ts",
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/button.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/card.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/dialog.tsx": [
+      "src/lib/utils.ts"
+    ],
+    "src/components/ui/pagination.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/utils.ts"
+    ],
+    "src/hooks/usePagination.ts": [],
+    "src/lib/date-utils.ts": []
+  }
+}

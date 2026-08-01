@@ -1,0 +1,378 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/AgentExecution.tsx",
+      "type": "file",
+      "name": "AgentExecution.tsx",
+      "filePath": "src/components/AgentExecution.tsx",
+      "summary": "Core component that runs a Claude Code CC agent, managing execution state, streaming JSONL output, virtualized message rendering, fullscreen view, hooks configuration, and copy-as-JSONL/Markdown export.",
+      "tags": ["component", "event-handler", "state-management", "virtualized-list"],
+      "complexity": "complex",
+      "languageNotes": "Uses @tanstack/react-virtual for virtualized rendering of long message streams and Tauri event listeners to stream agent output live."
+    },
+    {
+      "id": "file:src/components/AgentExecutionDemo.tsx",
+      "type": "file",
+      "name": "AgentExecutionDemo.tsx",
+      "filePath": "src/components/AgentExecutionDemo.tsx",
+      "summary": "Demo/showcase component that renders a hardcoded set of sample Claude stream messages through StreamMessage to visually exercise every message and tool-widget type.",
+      "tags": ["component", "demo", "fixture"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/AgentRunOutputViewer.tsx",
+      "type": "file",
+      "name": "AgentRunOutputViewer.tsx",
+      "filePath": "src/components/AgentRunOutputViewer.tsx",
+      "summary": "Tab-aware viewer for a single agent run's output, supporting live streaming, cached output reuse, fullscreen mode, refresh, stop, and export to JSONL/Markdown.",
+      "tags": ["component", "state-management", "caching", "virtualized-list"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/AgentRunView.tsx",
+      "type": "file",
+      "name": "AgentRunView.tsx",
+      "filePath": "src/components/AgentRunView.tsx",
+      "summary": "Detail view for a completed or running agent run, loading run metadata and session history, rendering messages, and exposing stop/copy actions.",
+      "tags": ["component", "state-management", "detail-view"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/ErrorBoundary.tsx",
+      "type": "file",
+      "name": "ErrorBoundary.tsx",
+      "filePath": "src/components/ErrorBoundary.tsx",
+      "summary": "React class-based error boundary that catches rendering errors in its subtree and shows a default or custom fallback UI with a reset action.",
+      "tags": ["component", "error-handling", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/SessionOutputViewer.tsx",
+      "type": "file",
+      "name": "SessionOutputViewer.tsx",
+      "filePath": "src/components/SessionOutputViewer.tsx",
+      "summary": "Viewer for a Claude Code session's raw output, handling cached/live output loading, streaming updates via Tauri events, fullscreen display, and JSONL/Markdown export.",
+      "tags": ["component", "state-management", "caching"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/StreamMessage.tsx",
+      "type": "file",
+      "name": "StreamMessage.tsx",
+      "filePath": "src/components/StreamMessage.tsx",
+      "summary": "Central renderer for a single Claude stream message, dispatching assistant/user/system/result message types to the appropriate tool widgets and formatting markdown, code blocks, and command output.",
+      "tags": ["component", "renderer", "markdown"],
+      "complexity": "complex",
+      "languageNotes": "Delegates to ToolWidgets.tsx for tool-specific rendering and pulls a syntax-highlighting theme from claudeSyntaxTheme.ts based on the active app theme."
+    },
+    {
+      "id": "file:src/components/claude-code-session/MessageList.tsx",
+      "type": "file",
+      "name": "MessageList.tsx",
+      "filePath": "src/components/claude-code-session/MessageList.tsx",
+      "summary": "Virtualized, animated list of Claude session messages with auto-scroll-to-bottom tracking and a streaming indicator, rendering each message via StreamMessage.",
+      "tags": ["component", "virtualized-list", "animation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/popover.tsx",
+      "type": "file",
+      "name": "popover.tsx",
+      "filePath": "src/components/ui/popover.tsx",
+      "summary": "Lightweight custom popover UI primitive with controlled/uncontrolled open state, click-outside and Escape-key dismissal, and configurable alignment/side.",
+      "tags": ["component", "ui-primitive"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/contexts/ThemeContext.tsx",
+      "type": "file",
+      "name": "ThemeContext.tsx",
+      "filePath": "src/contexts/ThemeContext.tsx",
+      "summary": "React context provider managing the app's theme mode (dark/gray/light/custom) and custom color overrides, persisting preferences via the api settings backend and applying CSS variables to the document root.",
+      "tags": ["context", "state-management", "theming"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/hooks/useTheme.ts",
+      "type": "file",
+      "name": "useTheme.ts",
+      "filePath": "src/hooks/useTheme.ts",
+      "summary": "Thin hook wrapper that re-exposes the ThemeContext consumer as a standalone useTheme hook for convenient theme access in components.",
+      "tags": ["hook", "theming", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/claudeSyntaxTheme.ts",
+      "type": "file",
+      "name": "claudeSyntaxTheme.ts",
+      "filePath": "src/lib/claudeSyntaxTheme.ts",
+      "summary": "Provides a react-syntax-highlighter theme object generator and default theme tuned to the app's dark/light/gray modes for consistent code block styling.",
+      "tags": ["utility", "theming", "styling"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/AgentExecution.tsx:AgentExecution",
+      "type": "function",
+      "name": "AgentExecution",
+      "filePath": "src/components/AgentExecution.tsx",
+      "lineRange": [84, 999],
+      "summary": "Main functional component orchestrating agent execution: tracks running state, streams JSONL messages via Tauri events, virtualizes the message list, manages fullscreen/hooks dialogs, and exports transcripts as JSONL or Markdown.",
+      "tags": ["component", "entry-point", "event-handler"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/AgentExecutionDemo.tsx:AgentExecutionDemo",
+      "type": "function",
+      "name": "AgentExecutionDemo",
+      "filePath": "src/components/AgentExecutionDemo.tsx",
+      "lineRange": [8, 181],
+      "summary": "Functional component that builds a fixed array of sample ClaudeStreamMessage fixtures and renders each through StreamMessage to preview all widget types.",
+      "tags": ["component", "demo", "fixture"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/AgentRunOutputViewer.tsx:AgentRunOutputViewer",
+      "type": "function",
+      "name": "AgentRunOutputViewer",
+      "filePath": "src/components/AgentRunOutputViewer.tsx",
+      "lineRange": [55, 827],
+      "summary": "Functional component that loads an agent run by ID, resolves cached or live output, listens for streaming updates, and renders the message list with fullscreen and export controls.",
+      "tags": ["component", "state-management", "caching"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/AgentRunView.tsx:AgentRunView",
+      "type": "function",
+      "name": "AgentRunView",
+      "filePath": "src/components/AgentRunView.tsx",
+      "lineRange": [46, 385],
+      "summary": "Functional component that fetches an agent run's metrics and session history, renders the message transcript, and provides stop/copy actions for the run.",
+      "tags": ["component", "state-management", "detail-view"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/components/ErrorBoundary.tsx:ErrorBoundary",
+      "type": "class",
+      "name": "ErrorBoundary",
+      "filePath": "src/components/ErrorBoundary.tsx",
+      "lineRange": [19, 85],
+      "summary": "React error boundary class implementing getDerivedStateFromError/componentDidCatch to capture rendering errors and display a default or custom fallback with a reset handler.",
+      "tags": ["error-handling", "component"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/SessionOutputViewer.tsx:SessionOutputViewer",
+      "type": "function",
+      "name": "SessionOutputViewer",
+      "filePath": "src/components/SessionOutputViewer.tsx",
+      "lineRange": [40, 680],
+      "summary": "Functional component that loads a session's cached or live JSONL output, listens for streaming events, and renders messages with fullscreen and export support.",
+      "tags": ["component", "state-management", "caching"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/StreamMessage.tsx:StreamMessageComponent",
+      "type": "function",
+      "name": "StreamMessageComponent",
+      "filePath": "src/components/StreamMessage.tsx",
+      "lineRange": [54, 737],
+      "summary": "Renders a single Claude stream message (system/assistant/user/result), matching tool_use content to prior tool_result entries, dispatching to tool-specific widgets, and rendering markdown/code blocks with the active syntax theme. Exported publicly as StreamMessage.",
+      "tags": ["renderer", "component", "markdown"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/claude-code-session/MessageList.tsx:MessageList",
+      "type": "function",
+      "name": "MessageList",
+      "filePath": "src/components/claude-code-session/MessageList.tsx",
+      "lineRange": [17, 155],
+      "summary": "Memoized functional component that virtualizes a Claude session's message array, auto-scrolls to bottom on new messages unless the user has scrolled up, and renders each message via StreamMessage with an animated presence.",
+      "tags": ["component", "virtualized-list", "animation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ui/popover.tsx:Popover",
+      "type": "function",
+      "name": "Popover",
+      "filePath": "src/components/ui/popover.tsx",
+      "lineRange": [46, 134],
+      "summary": "Functional component implementing a controlled/uncontrolled popover with click-outside and Escape dismissal, positioning content relative to a trigger element.",
+      "tags": ["component", "ui-primitive"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/contexts/ThemeContext.tsx:ThemeProvider",
+      "type": "function",
+      "name": "ThemeProvider",
+      "filePath": "src/contexts/ThemeContext.tsx",
+      "lineRange": [60, 180],
+      "summary": "Context provider component that loads persisted theme and custom-color settings on mount, applies them as CSS variables/classes on the document root, and exposes setters that persist changes via the api settings backend.",
+      "tags": ["context", "state-management", "theming"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/contexts/ThemeContext.tsx:useThemeContext",
+      "type": "function",
+      "name": "useThemeContext",
+      "filePath": "src/contexts/ThemeContext.tsx",
+      "lineRange": [182, 188],
+      "summary": "Hook that reads ThemeContext via useContext and throws if used outside a ThemeProvider.",
+      "tags": ["hook", "theming"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useTheme.ts:useTheme",
+      "type": "function",
+      "name": "useTheme",
+      "filePath": "src/hooks/useTheme.ts",
+      "lineRange": [22, 24],
+      "summary": "Public hook that simply delegates to useThemeContext, giving components a conventional useTheme entry point.",
+      "tags": ["hook", "theming", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/claudeSyntaxTheme.ts:getClaudeSyntaxTheme",
+      "type": "function",
+      "name": "getClaudeSyntaxTheme",
+      "filePath": "src/lib/claudeSyntaxTheme.ts",
+      "lineRange": [10, 255],
+      "summary": "Builds a react-syntax-highlighter style theme object tuned to the given ThemeMode, defining token colors for code blocks rendered in StreamMessage.",
+      "tags": ["utility", "theming", "styling"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ErrorBoundary.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ExecutionControlBar.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/HooksEditor.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/StreamMessage.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ui/dialog.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ui/input.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ui/label.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ui/popover.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/components/ui/tabs.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/hooks/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/hooks/useTabState.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/AgentExecutionDemo.tsx", "target": "file:src/components/AgentExecution.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentExecutionDemo.tsx", "target": "file:src/components/StreamMessage.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/AgentExecution.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/CCAgents.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/ErrorBoundary.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/StreamMessage.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/ui/badge.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/ui/popover.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/components/ui/toast.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/hooks/useTabState.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/lib/date-utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "file:src/lib/outputCache.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/AgentExecution.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/CCAgents.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/ErrorBoundary.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/StreamMessage.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/ui/badge.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/components/ui/popover.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/lib/date-utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ErrorBoundary.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/ErrorBoundary.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/components/ErrorBoundary.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/components/StreamMessage.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/components/ui/badge.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/components/ui/button.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/components/ui/popover.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/components/ui/toast.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "file:src/lib/outputCache.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/StreamMessage.tsx", "target": "file:src/components/AgentExecution.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StreamMessage.tsx", "target": "file:src/components/ToolWidgets.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StreamMessage.tsx", "target": "file:src/components/ui/card.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StreamMessage.tsx", "target": "file:src/hooks/index.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StreamMessage.tsx", "target": "file:src/lib/claudeSyntaxTheme.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/StreamMessage.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/claude-code-session/MessageList.tsx", "target": "file:src/components/AgentExecution.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/claude-code-session/MessageList.tsx", "target": "file:src/components/StreamMessage.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/claude-code-session/MessageList.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/ui/popover.tsx", "target": "file:src/lib/utils.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/contexts/ThemeContext.tsx", "target": "file:src/lib/api.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/hooks/useTheme.ts", "target": "file:src/contexts/ThemeContext.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/lib/claudeSyntaxTheme.ts", "target": "file:src/contexts/ThemeContext.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/AgentExecution.tsx", "target": "function:src/components/AgentExecution.tsx:AgentExecution", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/AgentExecution.tsx", "target": "function:src/components/AgentExecution.tsx:AgentExecution", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/AgentExecutionDemo.tsx", "target": "function:src/components/AgentExecutionDemo.tsx:AgentExecutionDemo", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/AgentExecutionDemo.tsx", "target": "function:src/components/AgentExecutionDemo.tsx:AgentExecutionDemo", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "function:src/components/AgentRunOutputViewer.tsx:AgentRunOutputViewer", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/AgentRunOutputViewer.tsx", "target": "function:src/components/AgentRunOutputViewer.tsx:AgentRunOutputViewer", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/AgentRunView.tsx", "target": "function:src/components/AgentRunView.tsx:AgentRunView", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/AgentRunView.tsx", "target": "function:src/components/AgentRunView.tsx:AgentRunView", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ErrorBoundary.tsx", "target": "class:src/components/ErrorBoundary.tsx:ErrorBoundary", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ErrorBoundary.tsx", "target": "class:src/components/ErrorBoundary.tsx:ErrorBoundary", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "function:src/components/SessionOutputViewer.tsx:SessionOutputViewer", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/SessionOutputViewer.tsx", "target": "function:src/components/SessionOutputViewer.tsx:SessionOutputViewer", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/StreamMessage.tsx", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/StreamMessage.tsx", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/claude-code-session/MessageList.tsx", "target": "function:src/components/claude-code-session/MessageList.tsx:MessageList", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/claude-code-session/MessageList.tsx", "target": "function:src/components/claude-code-session/MessageList.tsx:MessageList", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/ui/popover.tsx", "target": "function:src/components/ui/popover.tsx:Popover", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/ui/popover.tsx", "target": "function:src/components/ui/popover.tsx:Popover", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/contexts/ThemeContext.tsx", "target": "function:src/contexts/ThemeContext.tsx:ThemeProvider", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/contexts/ThemeContext.tsx", "target": "function:src/contexts/ThemeContext.tsx:ThemeProvider", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/contexts/ThemeContext.tsx", "target": "function:src/contexts/ThemeContext.tsx:useThemeContext", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/contexts/ThemeContext.tsx", "target": "function:src/contexts/ThemeContext.tsx:useThemeContext", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/hooks/useTheme.ts", "target": "function:src/hooks/useTheme.ts:useTheme", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/hooks/useTheme.ts", "target": "function:src/hooks/useTheme.ts:useTheme", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/lib/claudeSyntaxTheme.ts", "target": "function:src/lib/claudeSyntaxTheme.ts:getClaudeSyntaxTheme", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/claudeSyntaxTheme.ts", "target": "function:src/lib/claudeSyntaxTheme.ts:getClaudeSyntaxTheme", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/AgentExecution.tsx:AgentExecution", "target": "function:src/hooks/useTabState.ts:useTabState", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/components/AgentExecution.tsx:AgentExecution", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/AgentExecutionDemo.tsx:AgentExecutionDemo", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/AgentRunOutputViewer.tsx:AgentRunOutputViewer", "target": "function:src/hooks/useTabState.ts:useTabState", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/components/AgentRunOutputViewer.tsx:AgentRunOutputViewer", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/AgentRunView.tsx:AgentRunView", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/SessionOutputViewer.tsx:SessionOutputViewer", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "target": "function:src/lib/claudeSyntaxTheme.ts:getClaudeSyntaxTheme", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "target": "function:src/hooks/useTheme.ts:useTheme", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/claude-code-session/MessageList.tsx:MessageList", "target": "function:src/components/StreamMessage.tsx:StreamMessageComponent", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/hooks/useTheme.ts:useTheme", "target": "function:src/contexts/ThemeContext.tsx:useThemeContext", "type": "calls", "direction": "forward", "weight": 0.8 }
+  ]
+}

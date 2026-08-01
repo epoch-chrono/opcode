@@ -1,0 +1,15 @@
+{
+  "projectRoot": "/Volumes/Samsung_T5/Cloud/Insync/GDrive/vitor@epoch-chrono.com/MyDrive/Git/OpenCodeSpace/professional/epoch/opcode-fork",
+  "batchFiles": [
+    {"path": "src-tauri/Cargo.toml", "language": "toml", "sizeLines": 83, "fileCategory": "config"},
+    {"path": "src-tauri/Info.plist", "language": "xml", "sizeLines": 43, "fileCategory": "config"},
+    {"path": "src-tauri/entitlements.plist", "language": "xml", "sizeLines": 49, "fileCategory": "config"},
+    {"path": "src-tauri/tauri.conf.json", "language": "json", "sizeLines": 103, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    "src-tauri/Cargo.toml": [],
+    "src-tauri/Info.plist": [],
+    "src-tauri/entitlements.plist": [],
+    "src-tauri/tauri.conf.json": []
+  }
+}
