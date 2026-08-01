@@ -2198,6 +2198,24 @@ mod tests {
     use std::io::Write;
     use tempfile::TempDir;
 
+    /// Each of the three `create_command_with_env` copies filters the child
+    /// environment through its own allowlist, and none of them let
+    /// `CLAUDE_CONFIG_DIR` through before it was set explicitly. The copies have
+    /// drifted from each other before — only `claude_binary.rs` passes the proxy
+    /// variables — so this asserts the one that backs the session flow.
+    #[test]
+    fn spawn_env_carries_the_config_dir() {
+        let cmd = create_command_with_env("/bin/echo");
+        let expected = crate::claude_config::active_dir();
+        let found = cmd.as_std().get_envs().any(|(k, v)| {
+            k.to_str() == Some("CLAUDE_CONFIG_DIR") && v == Some(expected.as_os_str())
+        });
+        assert!(
+            found,
+            "CLAUDE_CONFIG_DIR must reach the spawned claude process"
+        );
+    }
+
     /// Helper function to create a test session file
     fn create_test_session_file(
         dir: &PathBuf,

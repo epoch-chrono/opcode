@@ -704,3 +704,24 @@ pub fn create_command_with_env(program: &str) -> Command {
 
     cmd
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// This copy backs `commands::mcp`, where `claude mcp add` *writes* to the
+    /// configuration directory rather than only reading it. Without the variable a
+    /// new MCP server lands in the wrong profile's config.
+    #[test]
+    fn spawn_env_carries_the_config_dir() {
+        let cmd = create_command_with_env("/bin/echo");
+        let expected = crate::claude_config::active_dir();
+        let found = cmd.get_envs().any(|(k, v)| {
+            k.to_str() == Some("CLAUDE_CONFIG_DIR") && v == Some(expected.as_os_str())
+        });
+        assert!(
+            found,
+            "CLAUDE_CONFIG_DIR must reach the spawned claude process"
+        );
+    }
+}

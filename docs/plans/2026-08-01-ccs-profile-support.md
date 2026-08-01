@@ -1388,7 +1388,14 @@ cargo fmt --manifest-path src-tauri/Cargo.toml --check
 pre-commit run --all-files
 ```
 
-Expected: build clean; 74 tests passed; fmt clean; every hook passing.
+Expected: build clean; **83** tests passed; fmt clean; every hook passing.
+
+The count is 83 rather than the 74 this plan projected because Task 4's change had
+no automated guard. Each of the three `create_command_with_env` copies now carries a
+`spawn_env_carries_the_config_dir` test asserting `CLAUDE_CONFIG_DIR` is on the
+child command — three tests, counted once per target. The copies drifting apart is
+the defect this whole task exists to fix; leaving it to code review would have been
+trusting the same reading that missed the `agents.rs` copy in the first place.
 
 - [ ] **Step 4: Manual smoke test**
 

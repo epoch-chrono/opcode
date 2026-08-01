@@ -1988,3 +1988,25 @@ pub async fn load_agent_session_history(
         Err(format!("Session file not found: {}", session_id))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The agent-run spawn path has its own copy of `create_command_with_env`,
+    /// separate from the one in `commands::claude`. It was the copy missed on the
+    /// first pass of this work, which would have left agent runs writing to
+    /// ~/.claude while the rest of the app followed the selected profile.
+    #[test]
+    fn spawn_env_carries_the_config_dir() {
+        let cmd = create_command_with_env("/bin/echo");
+        let expected = crate::claude_config::active_dir();
+        let found = cmd.as_std().get_envs().any(|(k, v)| {
+            k.to_str() == Some("CLAUDE_CONFIG_DIR") && v == Some(expected.as_os_str())
+        });
+        assert!(
+            found,
+            "CLAUDE_CONFIG_DIR must reach the spawned agent process"
+        );
+    }
+}

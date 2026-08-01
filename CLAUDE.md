@@ -105,6 +105,16 @@ Several components exist twice. Editing the wrong copy is silent and wasteful:
   [ADR-0002](docs/adr/0002-web-server-security-model.md).** Every default there
   is restrictive on purpose: loopback bind, mandatory access token, same-origin
   enforcement, permission prompts on. Do not relax one without an ADR.
+- **The active Claude configuration directory comes from
+  `claude_config::active_dir()`, never from `home_dir().join(".claude")`.**
+  Project-scoped `<project>/.claude` paths are a different thing and stay as they
+  are, and `claude_binary.rs` keeps looking for the binary under `~/.claude/local`.
+  There are **three** copies of `create_command_with_env` — `commands/claude.rs`,
+  `commands/agents.rs`, `claude_binary.rs` — each with its own allowlist that drops
+  `CLAUDE_CONFIG_DIR`, so all three set it explicitly. They have drifted before:
+  only `claude_binary.rs` passes the proxy variables. Patch one, patch all three.
+  See [ADR-0004](docs/adr/0004-ccs-profile-support.md). The web binary resolves from
+  the environment only and must never gain a profile selector.
 - **Never interpolate `${{ }}` into a workflow `run:` block.** Pass values
   through `env:`. Expressions are substituted into the script text before the
   shell runs.
