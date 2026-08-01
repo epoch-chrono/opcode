@@ -3,6 +3,7 @@
 
 mod checkpoint;
 mod claude_binary;
+mod claude_config;
 mod commands;
 mod process;
 
