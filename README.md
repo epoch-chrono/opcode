@@ -3,14 +3,14 @@
   <img src="src-tauri/icons/icon.png" alt="opcode Logo" width="120" height="120">
 
   <h1>opcode</h1>
-  
+
   <p>
     <strong>A powerful GUI app and Toolkit for Claude Code</strong>
   </p>
   <p>
     <strong>Create custom agents, manage interactive Claude Code sessions, run secure background agents, and more.</strong>
   </p>
-  
+
   <p>
     <a href="#features"><img src="https://img.shields.io/badge/Features-✨-blue?style=for-the-badge" alt="Features"></a>
     <a href="#installation"><img src="https://img.shields.io/badge/Install-🚀-green?style=for-the-badge" alt="Installation"></a>
@@ -21,12 +21,6 @@
 </div>
 
 ![457013521-6133a738-d0cb-4d3e-8746-c6768c82672c](https://github.com/user-attachments/assets/a028de9e-d881-44d8-bae5-7326ab3558b9)
-
-
-
-https://github.com/user-attachments/assets/6bceea0f-60b6-4c3e-a745-b891de00b8d0
-
-
 
 > [!TIP]
 > **⭐ Star the repo and follow [@getAsterisk](https://x.com/getAsterisk) on X for early access to `asteria-swe-v0`**.
@@ -46,7 +40,7 @@ Think of opcode as your command center for Claude Code - bridging the gap betwee
 - [✨ Features](#-features)
   - [🗂️ Project & Session Management](#️-project--session-management)
   - [🤖 CC Agents](#-cc-agents)
-  
+
   - [📊 Usage Analytics Dashboard](#-usage-analytics-dashboard)
   - [🔌 MCP Server Management](#-mcp-server-management)
   - [⏰ Timeline & Checkpoints](#-timeline--checkpoints)
@@ -250,17 +244,17 @@ brew install pkg-config
    ```
 
 3. **Build the Application**
-   
+
    **For Development (with hot reload)**
    ```bash
    bun run tauri dev
    ```
-   
+
    **For Production Build**
    ```bash
    # Build the application
    bun run tauri build
-   
+
    # The built executable will be in:
    # - Linux: src-tauri/target/release/
    # - macOS: src-tauri/target/release/
@@ -268,12 +262,12 @@ brew install pkg-config
    ```
 
 4. **Platform-Specific Build Options**
-   
+
    **Debug Build (faster compilation, larger binary)**
    ```bash
    bun run tauri build --debug
    ```
-   
+
    **Universal Binary for macOS (Intel + Apple Silicon)**
    ```bash
    bun run tauri build --target universal-apple-darwin
