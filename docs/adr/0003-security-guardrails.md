@@ -45,6 +45,15 @@ of the gate.
 Tool versions are pinned in `mise.toml` and GitHub Actions are pinned by commit
 SHA, so what runs in CI is what was reviewed.
 
+A blocking gate has to be able to fail, and that is not free in Actions: `run:`
+blocks are `bash -e` without `pipefail`, so `scanner | tee log` reports tee's
+exit status and passes unconditionally. Every blocking step sets
+`set -o pipefail` explicitly. Likewise, `osv-scanner` resolves
+`osv-scanner.toml` relative to each lockfile's own directory, so the scan passes
+`--config osv-scanner.toml` — without it the root config never reaches
+`src-tauri/Cargo.lock`. When adding a gate, prove it fails on a known-bad input
+before trusting it green.
+
 ## Consequences
 
 - A PR that introduces a secret, or a dependency with a known advisory that has

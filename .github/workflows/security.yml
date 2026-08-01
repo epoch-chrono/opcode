@@ -71,6 +71,10 @@ jobs:
 
       - name: Run gitleaks
         run: |
+          # pipefail is not on by default in Actions' bash. Without it the
+          # pipeline reports tee's exit status, so this gate would pass no
+          # matter what gitleaks found.
+          set -o pipefail
           echo "### Gitleaks" >> "$GITHUB_STEP_SUMMARY"
           if gitleaks detect --source . --verbose 2>&1 | tee /tmp/gitleaks.txt; then
             echo "✅ No secrets found" >> "$GITHUB_STEP_SUMMARY"
@@ -102,8 +106,13 @@ jobs:
 
       - name: Scan lockfiles
         run: |
+          # See the gitleaks job: without pipefail this gate cannot fail.
+          set -o pipefail
           echo "### OSV (Cargo + npm)" >> "$GITHUB_STEP_SUMMARY"
-          if osv-scanner scan source --recursive . 2>&1 | tee /tmp/osv.txt; then
+          # --config is required, not cosmetic: osv-scanner resolves
+          # osv-scanner.toml relative to each lockfile's own directory, so the
+          # root config never reaches src-tauri/Cargo.lock on its own.
+          if osv-scanner scan source --recursive --config osv-scanner.toml . 2>&1 | tee /tmp/osv.txt; then
             echo "✅ No known advisories" >> "$GITHUB_STEP_SUMMARY"
           else
             {

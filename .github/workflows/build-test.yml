@@ -31,8 +31,11 @@ jobs:
           - name: Linux
             os: ubuntu-latest
             rust-target: x86_64-unknown-linux-gnu
+          # The hosted ARM label is ubuntu-24.04-arm. "ubuntu-24.04-arm64" does
+          # not exist, so this leg sat queued until the run timed out, which
+          # also kept the run's logs from ever becoming available.
           - name: Linux ARM64
-            os: ubuntu-24.04-arm64
+            os: ubuntu-24.04-arm
             rust-target: aarch64-unknown-linux-gnu
           - name: Windows
             os: windows-latest
@@ -51,8 +54,10 @@ jobs:
           fetch-depth: 0
 
       # Install system dependencies for Linux
+      # Keyed on runner.os, not on a specific label: pinning it to ubuntu-latest
+      # meant the ARM leg went without the Tauri GTK/WebKit stack.
       - name: Install Linux dependencies
-        if: matrix.platform.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y \
