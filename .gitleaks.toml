@@ -1,0 +1,29 @@
+# gitleaks configuration
+#
+# Accepted findings go in [allowlist].regexes as the EXACT string, with no
+# `paths` clause — a path allowlist blinds the scanner to a whole directory,
+# which is how a real secret slips through next to a fake one.
+#
+# Only for values that are genuinely not secrets. A real credential that reached
+# history is rotated, not allowlisted: deleting the line does not un-leak it.
+#
+# After adding an entry, verify with:
+#   gitleaks detect --source . --redact --no-banner
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Values that are public by design"
+regexes = [
+  # PostHog project API key in src/lib/analytics/index.ts. The phc_ keys are
+  # public, write-only ingest keys, meant to ship inside the client bundle; they
+  # grant no read access to the project. Not a leak.
+  #
+  # Worth knowing anyway: this key came from upstream (commit 37a615c, "added
+  # anonymised posthog events"), so this fork sends telemetry to a PostHog
+  # project it does not control. That is a privacy decision to make
+  # deliberately — point it at our own project or drop the analytics — not a
+  # secret-scanning problem.
+  '''phc_6seRe1SJkFckJU2qQWeeIy62kaSoaUbCsdVCm1TQZg8''',
+]

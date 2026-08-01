@@ -1,0 +1,12 @@
+# Default owners for everything in this repository.
+* @epoch-chrono
+
+# The web server is the one component that can execute code on a user's machine.
+# Any change here needs a second pair of eyes and, if it moves a default, an ADR.
+/src-tauri/src/web_server.rs @epoch-chrono
+/src-tauri/src/web_main.rs   @epoch-chrono
+
+# Guardrails: loosening a gate should be as visible as loosening a lock.
+/.github/workflows/  @epoch-chrono
+/osv-scanner.toml    @epoch-chrono
+/.gitleaks.toml      @epoch-chrono

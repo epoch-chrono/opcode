@@ -30,10 +30,17 @@ temp_lib/
 
 .cursor/
 AGENTS.md
-CLAUDE.md
 *_TASK.md
 
 # Claude project-specific files
 .claude/
 
 .env
+
+# direnv — local environment, never committed (.envrc.example is the template)
+.envrc
+.direnv/
+
+# Scan reports produced by the security tooling
+semgrep-results.json
+gitleaks-report.json

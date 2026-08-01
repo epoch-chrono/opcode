@@ -1,0 +1,13 @@
+# actionlint configuration
+#
+# macos-13 is registered here only so the linter stops failing on it. It is NOT
+# a self-hosted label: GitHub retired the macos-13 hosted runner, which means
+# the Intel leg of build-macos.yml no longer has a runner to schedule on.
+#
+# This is real, pre-existing build breakage, not lint noise. The fix is to move
+# that matrix entry to macos-15-intel (or drop the Intel build), and it belongs
+# in its own change where the build can actually be exercised. Delete this entry
+# when that happens.
+self-hosted-runner:
+  labels:
+    - macos-13

@@ -1,0 +1,80 @@
+# .pre-commit-config.yaml
+# ============================================================
+# Security guardrails — run locally, before the commit lands
+# ============================================================
+# Setup:
+#   mise install            # pre-commit, gitleaks, semgrep, actionlint
+#   pre-commit install
+#
+# Manual runs:
+#   pre-commit run --all-files
+#   pre-commit autoupdate
+#
+# Hooks only see staged files, so day-to-day commits stay fast. Run
+# --all-files before opening a PR.
+# ============================================================
+
+repos:
+
+  # ── General hygiene ─────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-json
+        # tsconfig files are JSONC (comments), which check-json rejects.
+        exclude: ^tsconfig(\.node)?\.json$
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+        # The bundled Inter font is ~856 KB; this catches accidental binaries
+        # without flagging what is already vendored.
+        args: [--maxkb=1024]
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  # ── Secret scanning — CRITICAL ──────────────────────────────
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # ── SAST — local hooks (system binaries from mise) ──────────
+  - repo: local
+    hooks:
+      # Scoped to secrets and to the staged files only. The job here is "do not
+      # let a secret become a commit", which is the one thing that cannot be
+      # fixed later by editing. Full SAST (p/default, p/security-audit) runs in
+      # CI, where a backlog of findings is a report rather than a locked repo.
+      - id: semgrep
+        name: "Semgrep (secrets, staged files)"
+        entry: semgrep scan --config=p/secrets --error --metrics=off --quiet
+        language: system
+        require_serial: true
+        types: [text]
+
+      # ── Rust formatting ───────────────────────────────────────
+      # Formatting drift is the one thing CI cannot auto-fix for you, and it is
+      # cheap to check here.
+      - id: cargo-fmt
+        name: "cargo fmt --check"
+        entry: bash -c 'cd src-tauri && cargo fmt --check'
+        language: system
+        pass_filenames: false
+        files: ^src-tauri/.*\.rs$
+
+      # ── GitHub Actions lint ───────────────────────────────────
+      # System binary from mise, so the shellcheck severity floor can be set.
+      # Info-level style notes on the pre-existing build scripts would otherwise
+      # block every workflow edit without saying anything useful.
+      - id: actionlint
+        name: "actionlint (workflows)"
+        entry: bash -c 'SHELLCHECK_OPTS="-S warning" actionlint "$@"' --
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
