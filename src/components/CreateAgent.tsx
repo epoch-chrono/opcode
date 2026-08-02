@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import MDEditor from "@uiw/react-md-editor";
 import { type AgentIconName } from "./CCAgents";
 import { IconPicker, ICON_MAP } from "./IconPicker";
+import { MODELS } from "@/lib/models";
 
 
 interface CreateAgentProps {
@@ -238,54 +239,38 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
               {/* Model Selection */}
               <div className="space-y-2 mt-4">
                 <Label className="text-caption text-muted-foreground">Model</Label>
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <motion.button
-                    type="button"
-                    onClick={() => setModel("sonnet")}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.15 }}
-                    className={cn(
-                      "flex-1 px-4 py-3 rounded-md border transition-all",
-                      model === "sonnet"
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-border hover:border-primary/50 hover:bg-accent"
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Zap className={cn(
-                        "h-4 w-4",
-                        model === "sonnet" ? "text-primary" : "text-muted-foreground"
-                      )} />
-                      <div className="text-left">
-                        <div className="text-body-small font-medium">Sonnet</div>
-                        <div className="text-caption text-muted-foreground">The best combination of speed and intelligence</div>
+                {/*
+                  Driven by the shared alias list, so a model added there appears
+                  here without a second edit. Two columns rather than one row: the
+                  descriptions are full sentences and four across is unreadable.
+                */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {MODELS.map((m) => (
+                    <motion.button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setModel(m.id)}
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ duration: 0.15 }}
+                      className={cn(
+                        "px-4 py-3 rounded-md border transition-all text-left",
+                        model === m.id
+                          ? "border-primary bg-primary/10 text-primary"
+                          : "border-border hover:border-primary/50 hover:bg-accent"
+                      )}
+                    >
+                      <div className="flex items-center gap-3">
+                        <Zap className={cn(
+                          "h-4 w-4 shrink-0",
+                          model === m.id ? "text-primary" : "text-muted-foreground"
+                        )} />
+                        <div className="text-left">
+                          <div className="text-body-small font-medium">{m.name}</div>
+                          <div className="text-caption text-muted-foreground">{m.description}</div>
+                        </div>
                       </div>
-                    </div>
-                  </motion.button>
-
-                  <motion.button
-                    type="button"
-                    onClick={() => setModel("opus")}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.15 }}
-                    className={cn(
-                      "flex-1 px-4 py-3 rounded-md border transition-all",
-                      model === "opus"
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-border hover:border-primary/50 hover:bg-accent"
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Zap className={cn(
-                        "h-4 w-4",
-                        model === "opus" ? "text-primary" : "text-muted-foreground"
-                      )} />
-                      <div className="text-left">
-                        <div className="text-body-small font-medium">Opus</div>
-                        <div className="text-caption text-muted-foreground">For complex agentic coding and enterprise work</div>
-                      </div>
-                    </div>
-                  </motion.button>
+                    </motion.button>
+                  ))}
                 </div>
               </div>
             </Card>
