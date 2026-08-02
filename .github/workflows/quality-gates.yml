@@ -109,16 +109,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Second opinion on dependencies, from a different database, plus the config
-  # scanning OSV does not do (Dockerfiles, CI, IaC misconfiguration).
-  trivy:
-    name: Dependency + Config Scan (Trivy)
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: trivy
-        continue-on-error: true
-        run: |
-          docker run --rm -v "$PWD:/repo" aquasec/trivy:0.72.0 \
-            fs --scanners vuln,config --severity HIGH,CRITICAL --exit-code 0 /repo || true
+  # Trivy used to run here. It moved to security.yml so its SARIF reaches code
+  # scanning on the default branch as well — this workflow runs on pull
+  # requests only, and a rule requiring code scanning results needs them on both
+  # sides. It is still advisory there; it is not a required status check.

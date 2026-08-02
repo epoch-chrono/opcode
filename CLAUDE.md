@@ -129,10 +129,22 @@ Several components exist twice. Editing the wrong copy is silent and wasteful:
 
 ## CI
 
-`security.yml` blocks (gitleaks + osv-scanner); `quality-gates.yml` mirrors it
-advisory-only and adds `cargo fmt`/`clippy`/`test` and Trivy. `pr-check.yml` and
+`security.yml` blocks (gitleaks + osv-scanner) and also carries two jobs that
+report rather than block — Semgrep and Trivy, both uploading SARIF to code
+scanning. **Anything producing code-scanning results belongs in `security.yml`,
+not `quality-gates.yml`**: the latter runs on pull requests only, and a ruleset
+rule requiring code scanning results wants them for the commit *and* the branch
+being updated, so a producer that never runs on main can never satisfy it. Each
+upload needs a distinct `category`, or the second replaces the first and only
+one tool's findings survive. `quality-gates.yml` mirrors the blocking jobs
+advisory-only and adds `cargo fmt`/`clippy`/`test`. `pr-check.yml` and
 `build-test.yml` build on every PR — both install the Tauri GTK/WebKit apt
 packages first, without which `cargo check` dies on `glib-2.0 not found`.
+
+A scanner that reports must still fail when it does not run. Semgrep and Trivy
+end their scan step by parsing their own SARIF: findings are advisory, an
+unwritten report is not — uploading nothing registers as a clean scan, which is
+the same defect as a gate that cannot go red.
 
 `build-macos.yml` runs only on a release tag: it imports an Apple certificate,
 and this fork has no Actions secrets, so it fails anywhere else.

@@ -11,9 +11,21 @@ permissions:
   contents: read
 
 jobs:
+  # Semgrep does not block, and never has — the scan ends in `|| true`. What
+  # changed is where its findings land: SARIF uploaded to code scanning, so they
+  # are annotated on the diff instead of sitting in an artifact nobody
+  # downloads. Running on push to main as well as on pull requests is what makes
+  # the branch ruleset's "require code scanning results" rule satisfiable at
+  # all: that rule wants results for the commit *and* for the reference being
+  # updated.
   sast-semgrep:
     name: "SAST — Semgrep"
     runs-on: ubuntu-latest
+    # Job-level permissions replace the workflow default outright, so
+    # contents: read has to be restated here rather than inherited.
+    permissions:
+      contents: read
+      security-events: write
     container:
       image: semgrep/semgrep:1.169.0
     steps:
@@ -25,36 +37,84 @@ jobs:
             --config "p/default" \
             --config "p/secrets" \
             --severity ERROR --severity WARNING \
-            --json --output semgrep-results.json \
+            --sarif --output semgrep.sarif \
             . || true
+          # Findings are advisory; a missing report is not. An absent or
+          # unparseable SARIF means the scanner did not run, and uploading
+          # nothing would register as a clean scan — the same failure mode as a
+          # gate that cannot go red.
+          python3 -c "import json; json.load(open('semgrep.sarif'))"
 
       - name: Summary
         if: always()
         run: |
-          if [ -f semgrep-results.json ]; then
-            TOTAL=$(python3 -c "import json; print(len(json.load(open('semgrep-results.json')).get('results',[])))")
-            echo "### Semgrep: $TOTAL findings" >> "$GITHUB_STEP_SUMMARY"
-            if [ "$TOTAL" -gt 0 ]; then
-              python3 -c "
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
-          data = json.load(open('semgrep-results.json'))
-          for r in data.get('results',[]):
-              sev = r.get('extra',{}).get('severity','?')
-              msg = r.get('extra',{}).get('message','')[:80]
-              path = r.get('path','')
-              line = r.get('start',{}).get('line','')
-              print(f'- **[{sev}]** \`{path}:{line}\` — {msg}')
-          " >> "$GITHUB_STEP_SUMMARY"
-            fi
-          fi
+          try:
+              data = json.load(open('semgrep.sarif'))
+          except Exception as exc:
+              print(f'### Semgrep: no readable report — {exc}')
+              raise SystemExit(0)
+          results = [r for run in data.get('runs', []) for r in run.get('results', [])]
+          print(f'### Semgrep: {len(results)} findings')
+          for r in results:
+              loc = (r.get('locations') or [{}])[0].get('physicalLocation', {})
+              path = loc.get('artifactLocation', {}).get('uri', '')
+              line = loc.get('region', {}).get('startLine', '')
+              level = r.get('level', '?')
+              msg = (r.get('message', {}).get('text') or '')[:80]
+              print(f'- **[{level}]** `{path}:{line}` — {msg}')
+          PY
+
+      # category distinguishes this upload from Trivy's. Without it the second
+      # upload replaces the first and the repository only ever shows one tool's
+      # findings.
+      - name: Upload SARIF to code scanning
+        uses: github/codeql-action/upload-sarif@a2983b8bed1923f44751c5c43237f479442827b3 # v3.37.4
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
 
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: semgrep-results
-          path: semgrep-results.json
+          name: semgrep-sarif
+          path: semgrep.sarif
           if-no-files-found: ignore
+
+  # Second opinion on dependencies, from a different database, plus the config
+  # scanning OSV does not do (Dockerfiles, CI, IaC misconfiguration). Advisory
+  # like Semgrep: it reports, it does not block, and it is not among the
+  # required status checks.
+  #
+  # It lives here rather than in quality-gates.yml because that workflow runs on
+  # pull requests only. Code scanning needs results on the default branch too,
+  # and this workflow already runs on push to main.
+  trivy:
+    name: "Dependency + Config Scan — Trivy"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Trivy scan
+        run: |
+          docker run --rm -v "$PWD:/repo" aquasec/trivy:0.72.0 \
+            fs --scanners vuln,config --severity HIGH,CRITICAL \
+            --format sarif --output /repo/trivy.sarif \
+            --exit-code 0 /repo
+          # Same reasoning as Semgrep: findings do not fail the job, an
+          # unwritten report does.
+          python3 -c "import json; json.load(open('trivy.sarif'))"
+
+      - name: Upload SARIF to code scanning
+        uses: github/codeql-action/upload-sarif@a2983b8bed1923f44751c5c43237f479442827b3 # v3.37.4
+        with:
+          sarif_file: trivy.sarif
+          category: trivy
 
   gitleaks:
     name: "Secret Scan — Gitleaks"

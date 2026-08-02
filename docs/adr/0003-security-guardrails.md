@@ -67,3 +67,33 @@ before trusting it green.
 - The advisory layer is redundant with the blocking one on purpose. When the
   blocking layer is tuned or an exception is added, the advisory layer still
   reports the full picture.
+
+## Amendment — 2026-08-02: reporting scanners publish to code scanning
+
+The three layers above are unchanged. What changed is where the *reporting*
+scanners put their output.
+
+Semgrep and Trivy wrote JSON to a build artifact, which is a report nobody
+reads. Both now emit SARIF and upload it to GitHub code scanning, where findings
+are annotated on the diff. Neither blocks, and neither is a required status
+check — the blocking set is still gitleaks and osv-scanner.
+
+This has a placement consequence worth stating, because it is not obvious from
+either file: **a scanner that feeds code scanning has to run on the default
+branch, not only on pull requests.** GitHub's `required_code_scanning` ruleset
+rule wants results for the commit *and* for the reference being updated, so a
+producer confined to `pull_request` can never satisfy it. That is why Trivy
+moved out of `quality-gates.yml` — advisory as it is — into `security.yml`,
+which already runs on push to main. Each upload carries a distinct `category`;
+without one the second upload replaces the first.
+
+The layer-1/2 rule about gates failing extends to these: findings are advisory,
+but a missing report is not. Both scan steps parse their own SARIF before
+uploading, because an unwritten report uploads as zero findings and reads as a
+clean scan — the same defect as a gate that cannot go red, arriving by a
+different route.
+
+Enabling the ruleset rule itself is a separate step, and it must come after
+these uploads have run on main at least once. Before this change the repository
+had no code-scanning analyses whatsoever, so turning the rule on would have
+blocked every pull request with no way to clear it.
