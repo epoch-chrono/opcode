@@ -146,6 +146,21 @@ end their scan step by parsing their own SARIF: findings are advisory, an
 unwritten report is not — uploading nothing registers as a clean scan, which is
 the same defect as a gate that cannot go red.
 
+Two things about reading Semgrep's SARIF, both of which have already cost a
+wrong answer here:
+
+- **Severity is not on the result.** Semgrep leaves `result.level` unset and
+  puts the level on the rule, at
+  `tool.driver.rules[].defaultConfiguration.level`. Code scanning resolves this;
+  a script reading `result.level` directly sees `None` for every finding.
+- **A local `semgrep scan` does not reproduce CI.** Running the same version
+  (`1.169.0`, pinned in `mise.toml` and the workflow image) with the same
+  `--config` flags against this repository yields a materially different rule
+  set — 15 `rust.actix.path-traversal` errors locally that the CI run does not
+  report at all, logged in or anonymous. Verify a finding against the SARIF the
+  CI actually produced (`gh run download <id> --name semgrep-sarif`), not
+  against a local scan.
+
 `build-macos.yml` runs only on a release tag: it imports an Apple certificate,
 and this fork has no Actions secrets, so it fails anywhere else.
 `claude-code-review.yml` and `claude.yml` are disabled stubs — both need a paid
