@@ -28,6 +28,40 @@
 > [!NOTE]
 > This project is not affiliated with, endorsed by, or sponsored by Anthropic. Claude is a trademark of Anthropic, PBC. This is an independent developer project using Claude.
 
+## 🔀 What this fork changes
+
+This is a fork of [winfunc/opcode](https://github.com/winfunc/opcode) maintained by
+[epoch-chrono](https://github.com/epoch-chrono). Everything below is specific to it.
+Divergences from upstream are recorded as [ADRs](docs/adr/); the full list of changes
+is in [CHANGELOG.md](CHANGELOG.md).
+
+**Web mode is no longer unauthenticated.** Upstream's `opcode-web` exposed
+`/ws/claude` with no token, no `Origin` check, `CorsLayer::allow_origin(Any)`, a bind
+to every interface regardless of `--host`, and `--dangerously-skip-permissions` always
+on with a client-supplied working directory. Every route now requires an access token
+generated at startup, cross-origin requests are rejected, the bind defaults to
+loopback, and skipping permissions is opt-in. See
+[ADR-0002](docs/adr/0002-web-server-security-model.md).
+
+**Multiple Claude accounts, switchable in the app.** If you use
+[CCS](https://docs.ccs.kaitran.ca/introduction) to keep separate Claude accounts, a
+selector in the titlebar switches between them. Sessions, usage, agents, slash
+commands and checkpoints all follow the selected profile. Without CCS installed the
+selector does not render and nothing changes. See
+[ADR-0004](docs/adr/0004-ccs-profile-support.md).
+
+**Every model, labelled honestly.** The picker offers Haiku, Sonnet, Opus and Fable,
+plus a free-text field for any other id `claude --model` accepts. These are aliases
+rather than pinned IDs, so a label cannot drift from what actually runs — upstream's
+"Claude 4 Opus" ran Opus 5.
+
+**Guardrails that can actually fail.** Blocking gitleaks and osv-scanner over *both*
+lockfiles, plus pre-commit hooks, Semgrep and actionlint.
+See [ADR-0003](docs/adr/0003-security-guardrails.md).
+
+**Credentials stay out of the logs.** Proxy URLs and inherited environment values are
+redacted before logging.
+
 ## 🌟 Overview
 
 **opcode** is a powerful desktop application that transforms how you interact with Claude Code. Built with Tauri 2, it provides a beautiful GUI for managing your Claude Code sessions, creating custom agents, tracking usage, and much more.
@@ -234,7 +268,7 @@ brew install pkg-config
 
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com/getAsterisk/opcode.git
+   git clone https://github.com/epoch-chrono/opcode.git
    cd opcode
    ```
 
@@ -409,9 +443,9 @@ This project is licensed under the AGPL License - see the [LICENSE](LICENSE) fil
     <strong>Made with ❤️ by the <a href="https://asterisk.so/">Asterisk</a></strong>
   </p>
   <p>
-    <a href="https://github.com/getAsterisk/opcode/issues">Report Bug</a>
+    <a href="https://github.com/epoch-chrono/opcode/issues">Report Bug</a>
     ·
-    <a href="https://github.com/getAsterisk/opcode/issues">Request Feature</a>
+    <a href="https://github.com/epoch-chrono/opcode/issues">Request Feature</a>
   </p>
 </div>
 

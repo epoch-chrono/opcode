@@ -150,9 +150,14 @@ runner to schedule on and will break on the next release.
 
 Do not "fix" these silently in an unrelated PR, and do not trust them as sources:
 
-- `README.md` still carries upstream attribution (getAsterisk issue links,
-  Discord, "Made with ❤️ by Asterisk") while `CONTRIBUTING.md` and `SECURITY.md`
-  point at `epoch-chrono/opcode`.
+- `README.md` still carries upstream **attribution**: the Discord invite, the
+  `@getAsterisk` tip, "Made with ❤️ by Asterisk", and a star-history chart plotting
+  upstream's stars. Left deliberately — that is a credit question, not a factual
+  one, and it needs a decision rather than an edit. The **functional** upstream
+  links were wrong and are fixed: the clone URL pointed at `getAsterisk/opcode`, so
+  following the build instructions gave you a different codebase, and the
+  Report Bug / Request Feature links pointed at a tracker whose last merged pull
+  request was October 2025.
 - `web_server.design.md` contradicts itself: a current "Security Model" section
   alongside a stale "Security Notes" section claiming CORS allows all origins and
   `--dangerously-skip-permissions` is always on. ADR-0002 is the authority.
