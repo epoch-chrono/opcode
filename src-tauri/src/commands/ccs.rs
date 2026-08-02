@@ -13,7 +13,7 @@ use crate::commands::agents::AgentDb;
 use crate::process::ProcessRegistryState;
 use rusqlite::params;
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use tauri::State;
 
@@ -75,18 +75,83 @@ pub fn parse_profiles(json: &str) -> Result<Vec<CcsProfile>, String> {
         .collect())
 }
 
-/// Whether a working `ccs` is on `PATH`.
-pub fn is_available() -> bool {
-    Command::new("ccs")
+/// Candidate absolute locations for the `ccs` binary, in preference order.
+///
+/// A GUI application on macOS does not inherit the shell's `PATH`. Launched from
+/// Raycast this process receives
+/// `/opt/homebrew/Library/Homebrew/shims/shared:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin`
+/// — no mise shims, no `~/.local/bin` — so a bare `Command::new("ccs")` fails and
+/// the app behaves as though CCS were not installed at all: the selector does not
+/// render *and* a stored profile silently resolves to `~/.claude`.
+///
+/// `claude_binary.rs` exists for this same reason on the `claude` side. This is the
+/// equivalent for `ccs`, deliberately kept next to its only caller rather than
+/// generalised — the two search different places.
+fn ccs_candidates() -> Vec<PathBuf> {
+    ccs_candidates_from(
+        dirs::home_dir().as_deref(),
+        std::env::var_os("MISE_DATA_DIR")
+            .map(PathBuf::from)
+            .as_deref(),
+    )
+}
+
+/// Split from `ccs_candidates` so the list can be asserted without touching the
+/// environment or the filesystem.
+fn ccs_candidates_from(home: Option<&Path>, mise_data_dir: Option<&Path>) -> Vec<PathBuf> {
+    let mut candidates = Vec::new();
+
+    if let Some(home) = home {
+        // mise puts a shim per tool here; `MISE_DATA_DIR` overrides the location.
+        match mise_data_dir {
+            Some(dir) => candidates.push(dir.join("shims").join("ccs")),
+            None => candidates.push(home.join(".local/share/mise/shims/ccs")),
+        }
+        candidates.push(home.join(".local/bin/ccs"));
+        candidates.push(home.join(".bun/bin/ccs"));
+        candidates.push(home.join(".npm-global/bin/ccs"));
+    }
+
+    candidates.push(PathBuf::from("/opt/homebrew/bin/ccs"));
+    candidates.push(PathBuf::from("/usr/local/bin/ccs"));
+
+    candidates
+}
+
+/// Resolve `ccs` to something runnable, or `None` if it is not installed.
+///
+/// `PATH` is tried first and is correct whenever the app was started from a shell;
+/// the absolute candidates are the fallback for every other launcher.
+fn find_ccs() -> Option<PathBuf> {
+    if Command::new("ccs")
         .arg("--version")
         .output()
         .map(|o| o.status.success())
         .unwrap_or(false)
+    {
+        return Some(PathBuf::from("ccs"));
+    }
+
+    for candidate in ccs_candidates() {
+        if candidate.is_file() {
+            log::info!("Found ccs outside PATH at {:?}", candidate);
+            return Some(candidate);
+        }
+    }
+
+    None
+}
+
+/// Whether a working `ccs` can be found.
+pub fn is_available() -> bool {
+    find_ccs().is_some()
 }
 
 /// Every CCS account profile, or an error if `ccs` could not be run.
 pub fn list_profiles() -> Result<Vec<CcsProfile>, String> {
-    let output = Command::new("ccs")
+    let ccs = find_ccs().ok_or_else(|| "ccs was not found on this system".to_string())?;
+
+    let output = Command::new(&ccs)
         .args(["auth", "list", "--json"])
         .output()
         .map_err(|e| format!("Failed to run `ccs auth list --json`: {}", e))?;
@@ -266,6 +331,39 @@ mod tests {
             parse_profiles(r#"{"profiles":[]}"#).expect("parses").len(),
             0
         );
+    }
+
+    /// The shim directory is the one Raycast's PATH omits, so it must be a
+    /// candidate whenever HOME is known — this is the whole point of the fallback.
+    #[test]
+    fn mise_shim_is_a_candidate() {
+        let home = Path::new("/home/u");
+        let candidates = ccs_candidates_from(Some(home), None);
+        assert!(candidates.contains(&home.join(".local/share/mise/shims/ccs")));
+    }
+
+    #[test]
+    fn mise_data_dir_overrides_the_default_shim_path() {
+        let home = Path::new("/home/u");
+        let candidates = ccs_candidates_from(Some(home), Some(Path::new("/opt/mise")));
+        assert!(candidates.contains(&PathBuf::from("/opt/mise/shims/ccs")));
+        assert!(!candidates.contains(&home.join(".local/share/mise/shims/ccs")));
+    }
+
+    #[test]
+    fn system_paths_are_searched_even_without_a_home() {
+        let candidates = ccs_candidates_from(None, None);
+        assert!(candidates.contains(&PathBuf::from("/opt/homebrew/bin/ccs")));
+        assert!(candidates.contains(&PathBuf::from("/usr/local/bin/ccs")));
+    }
+
+    /// Every candidate must be absolute: a relative one would be resolved against
+    /// the app's working directory, which is not where tools are installed.
+    #[test]
+    fn every_candidate_is_absolute() {
+        for c in ccs_candidates_from(Some(Path::new("/home/u")), None) {
+            assert!(c.is_absolute(), "{c:?} is not absolute");
+        }
     }
 
     #[test]
