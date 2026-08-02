@@ -6,8 +6,13 @@
   <false/>
   <key>LSMinimumSystemVersion</key>
   <string>10.15</string>
-  <key>CFBundleShortVersionString</key>
-  <string>0.2.1</string>
+  <!--
+    CFBundleShortVersionString is deliberately absent. Tauri merges this file over
+    the plist it generates, so a value here overrides tauri.conf.json and silently
+    wins: the bundle reported 0.2.1 while every manifest said 0.3.0 and the DMG was
+    named 0.3.0. Leaving the key out lets the generated value through, which cannot
+    drift.
+  -->
   <key>CFBundleName</key>
   <string>opcode</string>
   <key>CFBundleDisplayName</key>
