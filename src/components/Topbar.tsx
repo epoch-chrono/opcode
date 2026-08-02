@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { Circle, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover } from "@/components/ui/popover";
-import { CcsProfileSelector } from "@/components/CcsProfileSelector";
 import { api, type ClaudeVersionStatus } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -170,16 +169,7 @@ export const Topbar: React.FC<TopbarProps> = ({
       )}
     >
       {/* Status Indicator */}
-      <div className="flex items-center space-x-1">
-        <StatusIndicator />
-        {/*
-          A full reload is the honest way to re-scope every view at once.
-          Sessions, usage, agents and slash commands all read from the
-          configuration directory, and refreshing some but not others is the
-          half-state this selector exists to avoid.
-        */}
-        <CcsProfileSelector onProfileChanged={() => window.location.reload()} />
-      </div>
+      <StatusIndicator />
 
       {/* Spacer - Navigation moved to titlebar */}
       <div></div>

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Settings, Minus, Square, X, Bot, BarChart3, FileText, Network, Info, MoreVertical } from 'lucide-react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { TooltipProvider, TooltipSimple } from '@/components/ui/tooltip-modern';
+import { CcsProfileSelector } from '@/components/CcsProfileSelector';
 
 interface CustomTitlebarProps {
   onSettingsClick?: () => void;
@@ -74,7 +75,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
 
   return (
     <TooltipProvider>
-    <div 
+    <div
       className="relative z-[200] h-11 bg-background/95 backdrop-blur-sm flex items-center justify-between select-none border-b border-border/50 tauri-drag"
       data-tauri-drag-region
       onMouseEnter={() => setIsHovered(true)}
@@ -128,7 +129,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
       </div>
 
       {/* Center - Title (hidden) */}
-      {/* <div 
+      {/* <div
         className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"
         data-tauri-drag-region
       >
@@ -137,6 +138,17 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
 
       {/* Right side - Navigation icons with improved spacing */}
       <div className="flex items-center pr-5 gap-3 tauri-no-drag">
+        {/*
+          A full reload is the honest way to re-scope every view at once.
+          Sessions, usage, agents and slash commands all read from the
+          configuration directory, and refreshing some but not others is the
+          half-state this selector exists to avoid.
+        */}
+        <CcsProfileSelector
+          className="tauri-no-drag"
+          onProfileChanged={() => window.location.reload()}
+        />
+
         {/* Primary actions group */}
         <div className="flex items-center gap-1">
           {onAgentsClick && (
@@ -151,7 +163,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
               </motion.button>
             </TooltipSimple>
           )}
-          
+
           {onUsageClick && (
             <TooltipSimple content="Usage Dashboard" side="bottom">
               <motion.button
@@ -212,7 +224,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
                       <span>CLAUDE.md</span>
                     </button>
                   )}
-                  
+
                   {onMCPClick && (
                     <button
                       onClick={() => {
@@ -225,7 +237,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
                       <span>MCP Servers</span>
                     </button>
                   )}
-                  
+
                   {onInfoClick && (
                     <button
                       onClick={() => {
