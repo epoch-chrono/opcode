@@ -8,6 +8,31 @@ This changelog covers the epoch-chrono fork. Upstream history lives in
 
 ## [Unreleased]
 
+### Changed
+
+- Semgrep and Trivy now emit SARIF and upload it to GitHub code scanning, so
+  their findings are annotated on the diff instead of sitting in an artifact
+  nobody downloads. Both remain advisory and neither is a required status check.
+  Trivy moved from `quality-gates.yml` to `security.yml`: the former runs on
+  pull requests only, and code scanning results are needed on the default branch
+  too. This is what makes the branch ruleset's "require code scanning results"
+  rule possible to satisfy — before it, the repository had no code-scanning
+  analyses at all, so enabling that rule would have blocked every pull request
+  indefinitely.
+- Both scan steps now parse their own SARIF before uploading. Findings do not
+  fail the job; an unwritten report does. Uploading nothing would register as a
+  clean scan.
+
+### Security
+
+- Dependabot alerts and security updates were disabled — GitHub turns them off
+  by default on forks, so the `dependabot.yml` committed with the guardrails had
+  never opened a single pull request. Enabling them surfaced one high-severity
+  advisory immediately: `dawidd6/action-download-artifact@v3`, an artifact
+  poisoning vulnerability affecting everything below v6. `osv-scanner` reads
+  `Cargo.lock` and `bun.lock` and does not look at workflow actions at all, so
+  this class of finding was outside the reach of the existing gate.
+
 ## [0.3.0] — 2026-08-02
 
 First version number of this fork. Upstream stopped at 0.2.1; the features below
