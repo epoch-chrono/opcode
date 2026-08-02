@@ -30,11 +30,14 @@ jobs:
             libayatana-appindicator3-dev \
             librsvg2-dev
       - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
+        # dtolnay/rust-toolchain never tags releases — "stable" is a moving
+        # branch, not a version. Pinned to its current tip; Dependabot bumps
+        # this the same way it bumps a tag.
+        uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
         with:
           components: rustfmt, clippy
       - name: Setup Rust cache
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.2.0
         with:
           workspaces: src-tauri
       - name: cargo fmt (check)
