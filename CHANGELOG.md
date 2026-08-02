@@ -8,6 +8,23 @@ This changelog covers the epoch-chrono fork. Upstream history lives in
 
 ## [Unreleased]
 
+### Security
+
+- Triaged the 38 code-scanning warnings the PR #21 baseline left open. All 31
+  `github-actions-mutable-action-tag` findings — every third-party action
+  reference across `build-linux.yml`, `build-macos.yml`, `build-test.yml`,
+  `pr-check.yml`, `quality-gates.yml` and `release.yml` still using a floating
+  tag — are now pinned to a commit SHA with the tag in a trailing comment,
+  matching the convention `security.yml` already used. `dtolnay/rust-toolchain`
+  has no version tags at all — `stable` is a moving branch — so it is pinned to
+  its current tip instead. The remaining 7 `detect-non-literal-regexp`
+  findings, in `FloatingPromptInput.tsx` and `hooksManager.ts`, were reviewed
+  and are not vulnerabilities: one builds a `RegExp` from a value already
+  passed through a metacharacter-escaping `.replace()`, the other only checks
+  a locally-authored hook pattern for syntax validity and never matches it
+  against external input. Both are scoped `nosemgrep` with the reasoning
+  in-line, not blanket-suppressed.
+
 ### Changed
 
 - Semgrep and Trivy now emit SARIF and upload it to GitHub code scanning, so

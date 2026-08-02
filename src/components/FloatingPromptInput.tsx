@@ -816,15 +816,21 @@ const FloatingPromptInputInner = (
     const escapedPath = imagePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const escapedRelativePath = imagePath.replace(projectPath + '/', '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    // Create patterns for both quoted and unquoted mentions
+    // Create patterns for both quoted and unquoted mentions.
+    // Both inputs already ran through the regex-metacharacter escape above,
+    // so nothing here can widen the pattern past a literal path match.
     const patterns = [
       // Quoted full path
+      // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
       new RegExp(`@"${escapedPath}"\\s?`, 'g'),
       // Unquoted full path
+      // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
       new RegExp(`@${escapedPath}\\s?`, 'g'),
       // Quoted relative path
+      // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
       new RegExp(`@"${escapedRelativePath}"\\s?`, 'g'),
       // Unquoted relative path
+      // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
       new RegExp(`@${escapedRelativePath}\\s?`, 'g')
     ];
 
