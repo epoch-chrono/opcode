@@ -98,6 +98,31 @@ pub async fn save_proxy_settings(
     Ok(())
 }
 
+/// Strip credentials from a proxy URL so the rest can be logged.
+///
+/// A proxy URL carries its credentials in the authority component —
+/// `scheme://user:password@host:port` — and that is the ordinary form whenever the
+/// proxy needs authentication, not an unusual one. The host is worth logging for
+/// diagnosis; the userinfo is a credential written to a file on disk.
+///
+/// Only the authority is examined. An `@` after the path separator belongs to the
+/// path and is left alone.
+fn redact_proxy_url(url: &str) -> String {
+    let Some((scheme, rest)) = url.split_once("://") else {
+        // No scheme means no authority component, so there is no userinfo to strip.
+        return url.to_string();
+    };
+
+    let authority_end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+    let (authority, tail) = rest.split_at(authority_end);
+
+    // rfind: a password may itself contain '@', and the last one ends the userinfo.
+    match authority.rfind('@') {
+        Some(at) => format!("{}://***@{}{}", scheme, &authority[at + 1..], tail),
+        None => url.to_string(),
+    }
+}
+
 /// Apply proxy settings as environment variables
 pub fn apply_proxy_settings(settings: &ProxySettings) {
     log::info!("Applying proxy settings: enabled={}", settings.enabled);
@@ -129,14 +154,14 @@ pub fn apply_proxy_settings(settings: &ProxySettings) {
     // Set proxy environment variables (uppercase is standard)
     if let Some(http_proxy) = &settings.http_proxy {
         if !http_proxy.is_empty() {
-            log::info!("Setting HTTP_PROXY={}", http_proxy);
+            log::info!("Setting HTTP_PROXY={}", redact_proxy_url(http_proxy));
             std::env::set_var("HTTP_PROXY", http_proxy);
         }
     }
 
     if let Some(https_proxy) = &settings.https_proxy {
         if !https_proxy.is_empty() {
-            log::info!("Setting HTTPS_PROXY={}", https_proxy);
+            log::info!("Setting HTTPS_PROXY={}", redact_proxy_url(https_proxy));
             std::env::set_var("HTTPS_PROXY", https_proxy);
         }
     }
@@ -147,7 +172,7 @@ pub fn apply_proxy_settings(settings: &ProxySettings) {
 
     if let Some(all_proxy) = &settings.all_proxy {
         if !all_proxy.is_empty() {
-            log::info!("Setting ALL_PROXY={}", all_proxy);
+            log::info!("Setting ALL_PROXY={}", redact_proxy_url(all_proxy));
             std::env::set_var("ALL_PROXY", all_proxy);
         }
     }
@@ -156,7 +181,93 @@ pub fn apply_proxy_settings(settings: &ProxySettings) {
     log::info!("Current proxy environment variables:");
     for (key, value) in std::env::vars() {
         if key.contains("PROXY") || key.contains("proxy") {
-            log::info!("  {}={}", key, value);
+            log::info!("  {}={}", key, redact_proxy_url(&value));
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn strips_user_and_password() {
+        assert_eq!(
+            redact_proxy_url("http://alice:s3cret@proxy.example.com:8080"),
+            "http://***@proxy.example.com:8080"
+        );
+    }
+
+    #[test]
+    fn strips_user_without_password() {
+        assert_eq!(
+            redact_proxy_url("https://alice@proxy.example.com"),
+            "https://***@proxy.example.com"
+        );
+    }
+
+    #[test]
+    fn leaves_credential_free_urls_alone() {
+        assert_eq!(
+            redact_proxy_url("http://proxy.example.com:8080"),
+            "http://proxy.example.com:8080"
+        );
+    }
+
+    /// A password may contain '@'; the last one in the authority ends the userinfo,
+    /// so splitting on the first would leak the tail of the password.
+    #[test]
+    fn handles_at_inside_the_password() {
+        assert_eq!(
+            redact_proxy_url("http://alice:p@ss@proxy.example.com:8080"),
+            "http://***@proxy.example.com:8080"
+        );
+    }
+
+    /// An '@' after the authority belongs to the path and is not a credential.
+    #[test]
+    fn ignores_at_in_the_path() {
+        assert_eq!(
+            redact_proxy_url("http://proxy.example.com/path@here"),
+            "http://proxy.example.com/path@here"
+        );
+    }
+
+    #[test]
+    fn preserves_the_tail_after_the_authority() {
+        assert_eq!(
+            redact_proxy_url("http://alice:s3cret@proxy:8080/pac?x=1"),
+            "http://***@proxy:8080/pac?x=1"
+        );
+    }
+
+    #[test]
+    fn passes_through_values_without_a_scheme() {
+        assert_eq!(
+            redact_proxy_url("proxy.example.com:8080"),
+            "proxy.example.com:8080"
+        );
+        assert_eq!(
+            redact_proxy_url("localhost,127.0.0.1"),
+            "localhost,127.0.0.1"
+        );
+        assert_eq!(redact_proxy_url(""), "");
+    }
+
+    /// The redacted form must never contain the secret, whatever the shape.
+    #[test]
+    fn never_emits_the_password() {
+        for url in [
+            "http://alice:s3cret@proxy:8080",
+            "https://alice:s3cret@proxy",
+            "socks5://alice:s3cret@proxy:1080/x",
+            "http://alice:p@ss:more@proxy:8080",
+        ] {
+            assert!(
+                !redact_proxy_url(url).contains("s3cret")
+                    && !redact_proxy_url(url).contains("p@ss"),
+                "leaked credentials for {url}"
+            );
         }
     }
 }
