@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
+import {
   Copy,
   ChevronDown,
   GitBranch,
@@ -61,6 +61,7 @@ import type { ClaudeStreamMessage } from "./AgentExecution";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useTrackEvent, useComponentMetrics, useWorkflowTracking } from "@/hooks";
 import { SessionPersistenceService } from "@/services/sessionPersistence";
+import { modelDisplayName } from "@/lib/models";
 
 interface ClaudeCodeSessionProps {
   /**
@@ -95,7 +96,7 @@ interface ClaudeCodeSessionProps {
 
 /**
  * ClaudeCodeSession component for interactive Claude Code sessions
- * 
+ *
  * @example
  * <ClaudeCodeSession onBack={() => setView('projects')} />
  */
@@ -123,17 +124,17 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
   const [showSlashCommandsSettings, setShowSlashCommandsSettings] = useState(false);
   const [forkCheckpointId, setForkCheckpointId] = useState<string | null>(null);
   const [forkSessionName, setForkSessionName] = useState("");
-  
+
   // Queued prompts state
-  const [queuedPrompts, setQueuedPrompts] = useState<Array<{ id: string; prompt: string; model: "sonnet" | "opus" }>>([]);
-  
+  const [queuedPrompts, setQueuedPrompts] = useState<Array<{ id: string; prompt: string; model: string }>>([]);
+
   // New state for preview feature
   const [showPreview, setShowPreview] = useState(false);
   const [previewUrl, setPreviewUrl] = useState("");
   const [showPreviewPrompt, setShowPreviewPrompt] = useState(false);
   const [splitPosition, setSplitPosition] = useState(50);
   const [isPreviewMaximized, setIsPreviewMaximized] = useState(false);
-  
+
   // Add collapsed state for queued prompts
   const [queuedPromptsCollapsed, setQueuedPromptsCollapsed] = useState(false);
 
@@ -141,12 +142,12 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
   const unlistenRefs = useRef<UnlistenFn[]>([]);
   const hasActiveSessionRef = useRef(false);
   const floatingPromptRef = useRef<FloatingPromptInputRef>(null);
-  const queuedPromptsRef = useRef<Array<{ id: string; prompt: string; model: "sonnet" | "opus" }>>([]);
+  const queuedPromptsRef = useRef<Array<{ id: string; prompt: string; model: string }>>([]);
   const isMountedRef = useRef(true);
   const isListeningRef = useRef(false);
   const sessionStartTime = useRef<number>(Date.now());
   const isIMEComposingRef = useRef(false);
-  
+
   // Session metrics state for enhanced analytics
   const sessionMetrics = useRef({
     firstMessageTime: null as number | null,
@@ -170,14 +171,14 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
   useComponentMetrics('ClaudeCodeSession');
   // const aiTracking = useAIInteractionTracking('sonnet'); // Default model
   const workflowTracking = useWorkflowTracking('claude_session');
-  
+
   // Call onProjectPathChange when component mounts with initial path
   useEffect(() => {
     if (onProjectPathChange && projectPath) {
       onProjectPathChange(projectPath);
     }
   }, []); // Only run on mount
-  
+
   // Keep ref in sync with state
   useEffect(() => {
     queuedPromptsRef.current = queuedPrompts;
@@ -228,13 +229,13 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
                 for (let i = index - 1; i >= 0; i--) {
                   const prevMsg = messages[i];
                   if (prevMsg.type === 'assistant' && prevMsg.message?.content && Array.isArray(prevMsg.message.content)) {
-                    const toolUse = prevMsg.message.content.find((c: any) => 
+                    const toolUse = prevMsg.message.content.find((c: any) =>
                       c.type === 'tool_use' && c.id === content.tool_use_id
                     );
                     if (toolUse) {
                       const toolName = toolUse.name?.toLowerCase();
                       const toolsWithWidgets = [
-                        'task', 'edit', 'multiedit', 'todowrite', 'ls', 'read', 
+                        'task', 'edit', 'multiedit', 'todowrite', 'ls', 'read',
                         'glob', 'bash', 'write', 'grep'
                       ];
                       if (toolsWithWidgets.includes(toolName) || toolUse.name?.startsWith('mcp__')) {
@@ -284,7 +285,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
     if (session) {
       // Set the claudeSessionId immediately when we have a session
       setClaudeSessionId(session.id);
-      
+
       // Load session history first, then check for active session
       const initializeSession = async () => {
         await loadSessionHistory();
@@ -293,7 +294,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           await checkForActiveSession();
         }
       };
-      
+
       initializeSession();
     }
   }, [session]); // Remove hasLoadedSession dependency to ensure it runs on mount
@@ -341,13 +342,13 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
 
   const loadSessionHistory = async () => {
     if (!session) return;
-    
+
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const history = await api.loadSessionHistory(session.id, session.project_id);
-      
+
       // Save session data for restoration
       if (history && history.length > 0) {
         SessionPersistenceService.saveSession(
@@ -357,19 +358,19 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           history.length
         );
       }
-      
+
       // Convert history to messages format
       const loadedMessages: ClaudeStreamMessage[] = history.map(entry => ({
         ...entry,
         type: entry.type || "assistant"
       }));
-      
+
       setMessages(loadedMessages);
       setRawJsonlOutput(history.map(h => JSON.stringify(h)));
-      
+
       // After loading history, we're continuing a conversation
       setIsFirstPrompt(false);
-      
+
       // Scroll to bottom after loading history
       setTimeout(() => {
         if (loadedMessages.length > 0) {
@@ -405,16 +406,16 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           }
           return false;
         });
-        
+
         if (activeSession) {
           // Session is still active, reconnect to its stream
           console.log('[ClaudeCodeSession] Found active session, reconnecting:', session.id);
           // IMPORTANT: Set claudeSessionId before reconnecting
           setClaudeSessionId(session.id);
-          
+
           // Don't add buffered messages here - they've already been loaded by loadSessionHistory
           // Just set up listeners for new messages
-          
+
           // Set up listeners for the active session
           reconnectToSession(session.id);
         }
@@ -426,33 +427,33 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
 
   const reconnectToSession = async (sessionId: string) => {
     console.log('[ClaudeCodeSession] Reconnecting to session:', sessionId);
-    
+
     // Prevent duplicate listeners
     if (isListeningRef.current) {
       console.log('[ClaudeCodeSession] Already listening to session, skipping reconnect');
       return;
     }
-    
+
     // Clean up previous listeners
     unlistenRefs.current.forEach(unlisten => unlisten());
     unlistenRefs.current = [];
-    
+
     // IMPORTANT: Set the session ID before setting up listeners
     setClaudeSessionId(sessionId);
-    
+
     // Mark as listening
     isListeningRef.current = true;
-    
+
     // Set up session-specific listeners
     const outputUnlisten = await listen(`claude-output:${sessionId}`, async (event: any) => {
       try {
         console.log('[ClaudeCodeSession] Received claude-output on reconnect:', event.payload);
-        
+
         if (!isMountedRef.current) return;
-        
+
         // Store raw JSONL
         setRawJsonlOutput(prev => [...prev, event.payload]);
-        
+
         // Parse and display
         const message = JSON.parse(event.payload) as ClaudeStreamMessage;
         setMessages(prev => [...prev, message]);
@@ -477,7 +478,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
     });
 
     unlistenRefs.current = [outputUnlisten, errorUnlisten, completeUnlisten];
-    
+
     // Mark as loading to show the session is active
     if (isMountedRef.current) {
       setIsLoading(true);
@@ -487,9 +488,9 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
 
   // Project path selection handled by parent tab controls
 
-  const handleSendPrompt = async (prompt: string, model: "sonnet" | "opus") => {
+  const handleSendPrompt = async (prompt: string, model: string) => {
     console.log('[ClaudeCodeSession] handleSendPrompt called with:', { prompt, model, projectPath, claudeSessionId, effectiveSession });
-    
+
     if (!projectPath) {
       setError("Please select a project directory first");
       return;
@@ -510,21 +511,21 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
       setIsLoading(true);
       setError(null);
       hasActiveSessionRef.current = true;
-      
+
       // For resuming sessions, ensure we have the session ID
       if (effectiveSession && !claudeSessionId) {
         setClaudeSessionId(effectiveSession.id);
       }
-      
+
       // Only clean up and set up new listeners if not already listening
       if (!isListeningRef.current) {
         // Clean up previous listeners
         unlistenRefs.current.forEach(unlisten => unlisten());
         unlistenRefs.current = [];
-        
+
         // Mark as setting up listeners
         isListeningRef.current = true;
-        
+
         // --------------------------------------------------------------------
         // 1️⃣  Event Listener Setup Strategy
         // --------------------------------------------------------------------
@@ -582,7 +583,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
                 if (!extractedSessionInfo) {
                   const projectId = projectPath.replace(/[^a-zA-Z0-9]/g, '-');
                   setExtractedSessionInfo({ sessionId: msg.session_id, projectId });
-                  
+
                   // Save session data for restoration
                   SessionPersistenceService.saveSession(
                     msg.session_id,
@@ -606,10 +607,10 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           try {
             // Don't process if component unmounted
             if (!isMountedRef.current) return;
-            
+
             let message: ClaudeStreamMessage;
             let rawPayload: string;
-            
+
             if (typeof payload === 'string') {
               // Tauri mode: payload is a JSON string
               rawPayload = payload;
@@ -619,7 +620,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
               message = payload;
               rawPayload = JSON.stringify(payload);
             }
-            
+
             console.log('[ClaudeCodeSession] handleStreamMessage - message type:', message.type);
 
             // Store raw JSONL
@@ -703,31 +704,31 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           setIsLoading(false);
           hasActiveSessionRef.current = false;
           isListeningRef.current = false; // Reset listening state
-          
+
           // Track enhanced session stopped metrics when session completes
           if (effectiveSession && claudeSessionId) {
             const sessionStartTimeValue = messages.length > 0 ? messages[0].timestamp || Date.now() : Date.now();
             const duration = Date.now() - sessionStartTimeValue;
             const metrics = sessionMetrics.current;
-            const timeToFirstMessage = metrics.firstMessageTime 
-              ? metrics.firstMessageTime - sessionStartTime.current 
+            const timeToFirstMessage = metrics.firstMessageTime
+              ? metrics.firstMessageTime - sessionStartTime.current
               : undefined;
             const idleTime = Date.now() - metrics.lastActivityTime;
             const avgResponseTime = metrics.toolExecutionTimes.length > 0
               ? metrics.toolExecutionTimes.reduce((a, b) => a + b, 0) / metrics.toolExecutionTimes.length
               : undefined;
-            
+
             trackEvent.enhancedSessionStopped({
               // Basic metrics
               duration_ms: duration,
               messages_count: messages.length,
               reason: success ? 'completed' : 'error',
-              
+
               // Timing metrics
               time_to_first_message_ms: timeToFirstMessage,
               average_response_time_ms: avgResponseTime,
               idle_time_ms: idleTime,
-              
+
               // Interaction metrics
               prompts_sent: metrics.promptsSent,
               tools_executed: metrics.toolsExecuted,
@@ -735,25 +736,25 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
               files_created: metrics.filesCreated,
               files_modified: metrics.filesModified,
               files_deleted: metrics.filesDeleted,
-              
+
               // Content metrics
               total_tokens_used: totalTokens,
               code_blocks_generated: metrics.codeBlocksGenerated,
               errors_encountered: metrics.errorsEncountered,
-              
+
               // Session context
-              model: metrics.modelChanges.length > 0 
-                ? metrics.modelChanges[metrics.modelChanges.length - 1].to 
+              model: metrics.modelChanges.length > 0
+                ? metrics.modelChanges[metrics.modelChanges.length - 1].to
                 : 'sonnet',
               has_checkpoints: metrics.checkpointCount > 0,
               checkpoint_count: metrics.checkpointCount,
               was_resumed: metrics.wasResumed,
-              
+
               // Agent context (if applicable)
               agent_type: undefined, // TODO: Pass from agent execution
               agent_name: undefined, // TODO: Pass from agent execution
               agent_success: success,
-              
+
               // Stop context
               stop_source: 'completed',
               final_state: success ? 'success' : 'failed',
@@ -789,7 +790,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           if (queuedPromptsRef.current.length > 0) {
             const [nextPrompt, ...remainingPrompts] = queuedPromptsRef.current;
             setQueuedPrompts(remainingPrompts);
-            
+
             // Small delay to ensure UI updates
             setTimeout(() => {
               handleSendPrompt(nextPrompt.prompt, nextPrompt.model);
@@ -827,19 +828,19 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           }
         };
         setMessages(prev => [...prev, userMessage]);
-        
+
         // Update session metrics
         sessionMetrics.current.promptsSent += 1;
         sessionMetrics.current.lastActivityTime = Date.now();
         if (!sessionMetrics.current.firstMessageTime) {
           sessionMetrics.current.firstMessageTime = Date.now();
         }
-        
+
         // Track model changes
-        const lastModel = sessionMetrics.current.modelChanges.length > 0 
+        const lastModel = sessionMetrics.current.modelChanges.length > 0
           ? sessionMetrics.current.modelChanges[sessionMetrics.current.modelChanges.length - 1].to
           : (sessionMetrics.current.wasResumed ? 'sonnet' : model); // Default to sonnet if resumed
-        
+
         if (lastModel !== model) {
           sessionMetrics.current.modelChanges.push({
             from: lastModel,
@@ -847,14 +848,14 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
             timestamp: Date.now()
           });
         }
-        
+
         // Track enhanced prompt submission
         const codeBlockMatches = prompt.match(/```[\s\S]*?```/g) || [];
         const hasCode = codeBlockMatches.length > 0;
         const conversationDepth = messages.filter(m => m.user_message).length;
         const sessionAge = sessionStartTime.current ? Date.now() - sessionStartTime.current : 0;
         const wordCount = prompt.split(/\s+/).filter(word => word.length > 0).length;
-        
+
         trackEvent.enhancedPromptSubmitted({
           prompt_length: prompt.length,
           model: model,
@@ -914,8 +915,8 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
         markdown += `## Assistant\n\n`;
         for (const content of msg.message.content || []) {
           if (content.type === "text") {
-            const textContent = typeof content.text === 'string' 
-              ? content.text 
+            const textContent = typeof content.text === 'string'
+              ? content.text
               : (content.text?.text || JSON.stringify(content.text || content));
             markdown += `${textContent}\n\n`;
           } else if (content.type === "tool_use") {
@@ -930,8 +931,8 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
         markdown += `## User\n\n`;
         for (const content of msg.message.content || []) {
           if (content.type === "text") {
-            const textContent = typeof content.text === 'string' 
-              ? content.text 
+            const textContent = typeof content.text === 'string'
+              ? content.text
               : (content.text?.text || JSON.stringify(content.text));
             markdown += `${textContent}\n\n`;
           } else if (content.type === "tool_result") {
@@ -974,7 +975,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
     // Ensure timeline reloads to highlight current checkpoint
     setTimelineVersion((v) => v + 1);
   };
-  
+
   const handleCheckpointCreated = () => {
     // Update checkpoint count in session metrics
     sessionMetrics.current.checkpointCount += 1;
@@ -982,35 +983,35 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
 
   const handleCancelExecution = async () => {
     if (!claudeSessionId || !isLoading) return;
-    
+
     try {
       const sessionStartTime = messages.length > 0 ? messages[0].timestamp || Date.now() : Date.now();
       const duration = Date.now() - sessionStartTime;
-      
+
       await api.cancelClaudeExecution(claudeSessionId);
-      
+
       // Calculate metrics for enhanced analytics
       const metrics = sessionMetrics.current;
-      const timeToFirstMessage = metrics.firstMessageTime 
-        ? metrics.firstMessageTime - sessionStartTime.current 
+      const timeToFirstMessage = metrics.firstMessageTime
+        ? metrics.firstMessageTime - sessionStartTime.current
         : undefined;
       const idleTime = Date.now() - metrics.lastActivityTime;
       const avgResponseTime = metrics.toolExecutionTimes.length > 0
         ? metrics.toolExecutionTimes.reduce((a, b) => a + b, 0) / metrics.toolExecutionTimes.length
         : undefined;
-      
+
       // Track enhanced session stopped
       trackEvent.enhancedSessionStopped({
         // Basic metrics
         duration_ms: duration,
         messages_count: messages.length,
         reason: 'user_stopped',
-        
+
         // Timing metrics
         time_to_first_message_ms: timeToFirstMessage,
         average_response_time_ms: avgResponseTime,
         idle_time_ms: idleTime,
-        
+
         // Interaction metrics
         prompts_sent: metrics.promptsSent,
         tools_executed: metrics.toolsExecuted,
@@ -1018,45 +1019,45 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
         files_created: metrics.filesCreated,
         files_modified: metrics.filesModified,
         files_deleted: metrics.filesDeleted,
-        
+
         // Content metrics
         total_tokens_used: totalTokens,
         code_blocks_generated: metrics.codeBlocksGenerated,
         errors_encountered: metrics.errorsEncountered,
-        
+
         // Session context
-        model: metrics.modelChanges.length > 0 
-          ? metrics.modelChanges[metrics.modelChanges.length - 1].to 
+        model: metrics.modelChanges.length > 0
+          ? metrics.modelChanges[metrics.modelChanges.length - 1].to
           : 'sonnet', // Default to sonnet
         has_checkpoints: metrics.checkpointCount > 0,
         checkpoint_count: metrics.checkpointCount,
         was_resumed: metrics.wasResumed,
-        
+
         // Agent context (if applicable)
         agent_type: undefined, // TODO: Pass from agent execution
         agent_name: undefined, // TODO: Pass from agent execution
         agent_success: undefined, // TODO: Pass from agent execution
-        
+
         // Stop context
         stop_source: 'user_button',
         final_state: 'cancelled',
         has_pending_prompts: queuedPrompts.length > 0,
         pending_prompts_count: queuedPrompts.length,
       });
-      
+
       // Clean up listeners
       unlistenRefs.current.forEach(unlisten => unlisten());
       unlistenRefs.current = [];
-      
+
       // Reset states
       setIsLoading(false);
       hasActiveSessionRef.current = false;
       isListeningRef.current = false;
       setError(null);
-      
+
       // Clear queued prompts
       setQueuedPrompts([]);
-      
+
       // Add a message indicating the session was cancelled
       const cancelMessage: ClaudeStreamMessage = {
         type: "system",
@@ -1067,7 +1068,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
       setMessages(prev => [...prev, cancelMessage]);
     } catch (err) {
       console.error("Failed to cancel execution:", err);
-      
+
       // Even if backend fails, we should update UI to reflect stopped state
       // Add error message but still stop the UI loading state
       const errorMessage: ClaudeStreamMessage = {
@@ -1077,11 +1078,11 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
         timestamp: new Date().toISOString()
       };
       setMessages(prev => [...prev, errorMessage]);
-      
+
       // Clean up listeners anyway
       unlistenRefs.current.forEach(unlisten => unlisten());
       unlistenRefs.current = [];
-      
+
       // Reset states to allow user to continue
       setIsLoading(false);
       hasActiveSessionRef.current = false;
@@ -1108,11 +1109,11 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
 
   const handleConfirmFork = async () => {
     if (!forkCheckpointId || !forkSessionName.trim() || !effectiveSession) return;
-    
+
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const newSessionId = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
       await api.forkFromCheckpoint(
         forkCheckpointId,
@@ -1122,11 +1123,11 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
         newSessionId,
         forkSessionName
       );
-      
+
       // Open the new forked session
       // You would need to implement navigation to the new session
       console.log("Forked to new session:", newSessionId);
-      
+
       setShowForkDialog(false);
       setForkCheckpointId(null);
       setForkSessionName("");
@@ -1168,16 +1169,16 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
   // Cleanup event listeners and track mount state
   useEffect(() => {
     isMountedRef.current = true;
-    
+
     return () => {
       console.log('[ClaudeCodeSession] Component unmounting, cleaning up listeners');
       isMountedRef.current = false;
       isListeningRef.current = false;
-      
+
       // Track session completion with engagement metrics
       if (effectiveSession) {
         trackEvent.sessionCompleted();
-        
+
         // Track session engagement
         const sessionDuration = sessionStartTime.current ? Date.now() - sessionStartTime.current : 0;
         const messageCount = messages.filter(m => m.user_message).length;
@@ -1188,14 +1189,14 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
             tools.forEach((tool: any) => toolsUsed.add(tool.name));
           }
         });
-        
+
         // Calculate engagement score (0-100)
-        const engagementScore = Math.min(100, 
-          (messageCount * 10) + 
-          (toolsUsed.size * 5) + 
+        const engagementScore = Math.min(100,
+          (messageCount * 10) +
+          (toolsUsed.size * 5) +
           (sessionDuration > 300000 ? 20 : sessionDuration / 15000) // 5+ min session gets 20 points
         );
-        
+
         trackEvent.sessionEngagement({
           session_duration_ms: sessionDuration,
           messages_sent: messageCount,
@@ -1204,11 +1205,11 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           engagement_score: Math.round(engagementScore)
         });
       }
-      
+
       // Clean up listeners
       unlistenRefs.current.forEach(unlisten => unlisten());
       unlistenRefs.current = [];
-      
+
       // Clear checkpoint manager when session ends
       if (effectiveSession) {
         api.clearCheckpointManager(effectiveSession.id).catch(err => {
@@ -1250,8 +1251,8 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
                   top: virtualItem.start,
                 }}
               >
-                <StreamMessage 
-                  message={message} 
+                <StreamMessage
+                  message={message}
                   streamMessages={messages}
                   onLinkDetected={handleLinkDetected}
                 />
@@ -1293,7 +1294,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
   if (showPreview && isPreviewMaximized) {
     return (
       <AnimatePresence>
-        <motion.div 
+        <motion.div
           className="fixed inset-0 z-50 bg-background"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -1352,7 +1353,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
             <div className="h-full flex flex-col max-w-6xl mx-auto px-6">
               {projectPathInput}
               {messagesList}
-              
+
               {isLoading && messages.length === 0 && (
                 <div className="flex items-center justify-center h-full">
                   <div className="flex items-center gap-3">
@@ -1407,7 +1408,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-xs font-medium text-muted-foreground">#{index + 1}</span>
                           <span className="text-xs px-1.5 py-0.5 bg-primary/10 text-primary rounded">
-                            {queuedPrompt.model === "opus" ? "Opus" : "Sonnet"}
+                            {modelDisplayName(queuedPrompt.model)}
                           </span>
                         </div>
                         <p className="text-sm line-clamp-2 break-words">{queuedPrompt.prompt}</p>
@@ -1458,7 +1459,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
                           top: 0,
                           behavior: 'smooth'
                         });
-                        
+
                         // After smooth scroll completes, trigger a small scroll to ensure rendering
                         setTimeout(() => {
                           if (parentRef.current) {
@@ -1656,7 +1657,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
-                
+
                 {/* Timeline Content */}
                 <div className="flex-1 overflow-y-auto p-4">
                   <TimelineNavigator
@@ -1685,7 +1686,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
               Create a new session branch from the selected checkpoint.
             </DialogDescription>
           </DialogHeader>
-          
+
           <div className="space-y-4 py-4">
             <div className="space-y-2">
               <Label htmlFor="fork-name">New Session Name</Label>
@@ -1707,7 +1708,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
               />
             </div>
           </div>
-          
+
           <DialogFooter>
             <Button
               variant="outline"

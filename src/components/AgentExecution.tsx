@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  ArrowLeft, 
-  Play, 
-  StopCircle, 
+import {
+  ArrowLeft,
+  Play,
+  StopCircle,
   Terminal,
   AlertCircle,
   Loader2,
@@ -34,6 +34,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { HooksEditor } from "./HooksEditor";
 import { useTrackEvent, useComponentMetrics, useFeatureAdoptionTracking } from "@/hooks";
 import { useTabState } from "@/hooks/useTabState";
+import { modelDisplayName } from "@/lib/models";
 
 interface AgentExecutionProps {
   /**
@@ -77,7 +78,7 @@ export interface ClaudeStreamMessage {
 
 /**
  * AgentExecution component for running CC agents
- * 
+ *
  * @example
  * <AgentExecution agent={agent} onBack={() => setView('list')} />
  */
@@ -92,19 +93,19 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
   const [task, setTask] = useState(agent.default_task || "");
   const [model, setModel] = useState(agent.model || "sonnet");
   const [isRunning, setIsRunning] = useState(false);
-  
+
   // Get tab state functions
   const { updateTabStatus } = useTabState();
   const [messages, setMessages] = useState<ClaudeStreamMessage[]>([]);
   const [rawJsonlOutput, setRawJsonlOutput] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [copyPopoverOpen, setCopyPopoverOpen] = useState(false);
-  
+
   // Analytics tracking
   const trackEvent = useTrackEvent();
   useComponentMetrics('AgentExecution');
   const agentFeatureTracking = useFeatureAdoptionTracking(`agent_${agent.name || 'custom'}`);
-  
+
   // Hooks configuration state
   const [isHooksDialogOpen, setIsHooksDialogOpen] = useState(false);
 
@@ -118,7 +119,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
   const [elapsedTime, setElapsedTime] = useState(0);
   const [hasUserScrolled, setHasUserScrolled] = useState(false);
   const [isFullscreenModalOpen, setIsFullscreenModalOpen] = useState(false);
-  
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -139,12 +140,12 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
       // Skip empty user messages
       if (message.type === "user" && message.message) {
         if (message.isMeta) return false;
-        
+
         const msg = message.message;
         if (!msg.content || (Array.isArray(msg.content) && msg.content.length === 0)) {
           return false;
         }
-        
+
         // Check if user message has visible content by checking its parts
         if (Array.isArray(msg.content)) {
           let hasVisibleContent = false;
@@ -160,13 +161,13 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                 for (let i = index - 1; i >= 0; i--) {
                   const prevMsg = messages[i];
                   if (prevMsg.type === 'assistant' && prevMsg.message?.content && Array.isArray(prevMsg.message.content)) {
-                    const toolUse = prevMsg.message.content.find((c: any) => 
+                    const toolUse = prevMsg.message.content.find((c: any) =>
                       c.type === 'tool_use' && c.id === content.tool_use_id
                     );
                     if (toolUse) {
                       const toolName = toolUse.name?.toLowerCase();
                       const toolsWithWidgets = [
-                        'task', 'edit', 'multiedit', 'todowrite', 'ls', 'read', 
+                        'task', 'edit', 'multiedit', 'todowrite', 'ls', 'read',
                         'glob', 'bash', 'write', 'grep'
                       ];
                       if (toolsWithWidgets.includes(toolName) || toolUse.name?.startsWith('mcp__')) {
@@ -177,14 +178,14 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                   }
                 }
               }
-              
+
               if (!willBeSkipped) {
                 hasVisibleContent = true;
                 break;
               }
             }
           }
-          
+
           if (!hasVisibleContent) {
             return false;
           }
@@ -257,7 +258,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
         clearInterval(elapsedTimeIntervalRef.current);
       }
     }
-    
+
     return () => {
       if (elapsedTimeIntervalRef.current) {
         clearInterval(elapsedTimeIntervalRef.current);
@@ -298,32 +299,32 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
       setMessages([]);
       setRawJsonlOutput([]);
       setRunId(null);
-      
+
       // Clear any existing listeners
       unlistenRefs.current.forEach(unlisten => unlisten());
       unlistenRefs.current = [];
-      
+
       // Execute the agent and get the run ID
       const executionRunId = await api.executeAgent(agent.id!, projectPath, task, model);
       console.log("Agent execution started with run ID:", executionRunId);
       setRunId(executionRunId);
-      
+
       // Track agent execution start
       trackEvent.agentStarted({
         agent_type: agent.name || 'custom',
         agent_name: agent.name,
         has_custom_prompt: task !== agent.default_task
       });
-      
+
       // Track feature adoption
       agentFeatureTracking.trackUsage();
-      
+
       // Set up event listeners with run ID isolation
       const outputUnlisten = await listen<string>(`agent-output:${executionRunId}`, (event) => {
         try {
           // Store raw JSONL
           setRawJsonlOutput(prev => [...prev, event.payload]);
-          
+
           // Parse and display
           const message = JSON.parse(event.payload) as ClaudeStreamMessage;
           setMessages(prev => [...prev, message]);
@@ -335,7 +336,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
       const errorUnlisten = await listen<string>(`agent-error:${executionRunId}`, (event) => {
         console.error("Agent error:", event.payload);
         setError(event.payload);
-        
+
         // Track agent error
         trackEvent.agentError({
           error_type: 'runtime_error',
@@ -451,11 +452,11 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
         return;
       }
     }
-    
+
     // Clean up listeners but don't stop the actual agent process
     unlistenRefs.current.forEach(unlisten => unlisten());
     unlistenRefs.current = [];
-    
+
     // Navigate back
     onBack();
   };
@@ -469,7 +470,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
   const handleCopyAsMarkdown = async () => {
     let markdown = `# Agent Execution: ${agent.name}\n\n`;
     markdown += `**Task:** ${task}\n`;
-    markdown += `**Model:** ${model === 'opus' ? 'Claude 4 Opus' : 'Claude 4 Sonnet'}\n`;
+    markdown += `**Model:** ${modelDisplayName(model)}\n`;
     markdown += `**Date:** ${new Date().toISOString()}\n\n`;
     markdown += `---\n\n`;
 
@@ -553,7 +554,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
               <div>
                 <h1 className="text-heading-1">{agent.name}</h1>
                 <p className="mt-1 text-body-small text-muted-foreground">
-                  {isRunning ? 'Running' : messages.length > 0 ? 'Complete' : 'Ready'} • {model === 'opus' ? 'Claude 4 Opus' : 'Claude 4 Sonnet'}
+                  {isRunning ? 'Running' : messages.length > 0 ? 'Complete' : 'Ready'} • {modelDisplayName(model)}
                 </p>
               </div>
             </div>
@@ -571,7 +572,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
             </div>
           </div>
         </div>
-        
+
         {/* Configuration Section */}
         <div className="p-6 border-b border-border">
           <div className="max-w-4xl mx-auto space-y-4">
@@ -600,8 +601,8 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                   transition={{ duration: 0.15 }}
                   className={cn(
                     "flex-1 px-4 py-3 rounded-md border transition-all",
-                    model === "sonnet" 
-                      ? "border-primary bg-primary/10 text-primary" 
+                    model === "sonnet"
+                      ? "border-primary bg-primary/10 text-primary"
                       : "border-border hover:border-primary/50 hover:bg-accent",
                     isRunning && "opacity-50 cursor-not-allowed"
                   )}
@@ -617,12 +618,12 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                       )}
                     </div>
                     <div className="text-left">
-                      <div className="text-body-small font-medium">Claude 4 Sonnet</div>
+                      <div className="text-body-small font-medium">Sonnet</div>
                       <div className="text-caption text-muted-foreground">Faster, efficient</div>
                     </div>
                   </div>
                 </motion.button>
-                
+
                 <motion.button
                   type="button"
                   onClick={() => !isRunning && setModel("opus")}
@@ -630,8 +631,8 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                   transition={{ duration: 0.15 }}
                   className={cn(
                     "flex-1 px-4 py-3 rounded-md border transition-all",
-                    model === "opus" 
-                      ? "border-primary bg-primary/10 text-primary" 
+                    model === "opus"
+                      ? "border-primary bg-primary/10 text-primary"
                       : "border-border hover:border-primary/50 hover:bg-accent",
                     isRunning && "opacity-50 cursor-not-allowed"
                   )}
@@ -647,7 +648,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                       )}
                     </div>
                     <div className="text-left">
-                      <div className="text-body-small font-medium">Claude 4 Opus</div>
+                      <div className="text-body-small font-medium">Opus</div>
                       <div className="text-caption text-muted-foreground">More capable</div>
                     </div>
                   </div>
@@ -726,7 +727,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
         {/* Scrollable Output Display */}
         <div className="flex-1 overflow-hidden">
           <div className="w-full max-w-5xl mx-auto h-full">
-            <div 
+            <div
               ref={scrollContainerRef}
               className="h-full overflow-y-auto p-6 space-y-8"
               onScroll={() => {
@@ -734,7 +735,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                 if (!hasUserScrolled) {
                   setHasUserScrolled(true);
                 }
-                
+
                 // If user scrolls back to bottom, re-enable auto-scroll
                 if (isAtBottom()) {
                   setHasUserScrolled(false);
@@ -787,7 +788,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                   })}
                 </AnimatePresence>
               </div>
-              
+
               <div ref={messagesEndRef} />
               </div>
             </div>
@@ -868,7 +869,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
 
           {/* Modal Content */}
           <div className="flex-1 overflow-hidden p-6">
-            <div 
+            <div
               ref={fullscreenScrollRef}
               className="h-full overflow-y-auto space-y-8"
               onScroll={() => {
@@ -876,7 +877,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                 if (!hasUserScrolled) {
                   setHasUserScrolled(true);
                 }
-                
+
                 // If user scrolls back to bottom, re-enable auto-scroll
                 if (isAtBottom()) {
                   setHasUserScrolled(false);
@@ -928,7 +929,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                   })}
                 </AnimatePresence>
               </div>
-              
+
               <div ref={fullscreenMessagesEndRef} />
             </div>
           </div>
@@ -936,8 +937,8 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
       )}
 
       {/* Hooks Configuration Dialog */}
-      <Dialog 
-        open={isHooksDialogOpen} 
+      <Dialog
+        open={isHooksDialogOpen}
         onOpenChange={setIsHooksDialogOpen}
       >
         <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col gap-0 p-0">
@@ -947,7 +948,7 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
               Configure hooks that run before, during, and after tool executions
             </DialogDescription>
           </div>
-          
+
           <Tabs value={activeHooksTab} onValueChange={setActiveHooksTab} className="flex-1 flex flex-col overflow-hidden">
             <div className="px-6 pt-4">
               <TabsList className="grid w-full grid-cols-2 h-auto p-1">
@@ -959,12 +960,12 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                 </TabsTrigger>
               </TabsList>
             </div>
-            
+
             <TabsContent value="project" className="flex-1 overflow-auto px-6 pb-6 mt-0">
               <div className="space-y-4 pt-4">
                 <div className="rounded-lg bg-muted/50 p-3">
                   <p className="text-caption text-muted-foreground">
-                    Project hooks are stored in <code className="font-mono text-xs bg-background px-1.5 py-0.5 rounded">.claude/settings.json</code> and 
+                    Project hooks are stored in <code className="font-mono text-xs bg-background px-1.5 py-0.5 rounded">.claude/settings.json</code> and
                     are committed to version control, allowing team members to share configurations.
                   </p>
                 </div>
@@ -975,12 +976,12 @@ export const AgentExecution: React.FC<AgentExecutionProps> = ({
                 />
               </div>
             </TabsContent>
-            
+
             <TabsContent value="local" className="flex-1 overflow-auto px-6 pb-6 mt-0">
               <div className="space-y-4 pt-4">
                 <div className="rounded-lg bg-muted/50 p-3">
                   <p className="text-caption text-muted-foreground">
-                    Local hooks are stored in <code className="font-mono text-xs bg-background px-1.5 py-0.5 rounded">.claude/settings.local.json</code> and 
+                    Local hooks are stored in <code className="font-mono text-xs bg-background px-1.5 py-0.5 rounded">.claude/settings.local.json</code> and
                     are not committed to version control, perfect for personal preferences.
                   </p>
                 </div>

@@ -51,7 +51,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
   const [showSlashCommandsSettings, setShowSlashCommandsSettings] = useState(false);
   const [forkCheckpointId, setForkCheckpointId] = useState<string | null>(null);
   const [forkSessionName, setForkSessionName] = useState("");
-  const [queuedPrompts, setQueuedPrompts] = useState<Array<{ id: string; prompt: string; model: "sonnet" | "opus" }>>([]);
+  const [queuedPrompts, setQueuedPrompts] = useState<Array<{ id: string; prompt: string; model: string }>>([]);
   const [showPreview, setShowPreview] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isPreviewMaximized, setIsPreviewMaximized] = useState(false);
@@ -97,7 +97,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
       multiple: false,
       title: "Select Project Directory"
     });
-    
+
     if (selected && typeof selected === 'string') {
       setProjectPath(selected);
       setError(null);
@@ -106,7 +106,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
   };
 
   // Handle sending prompts
-  const handleSendPrompt = useCallback(async (prompt: string, model: "sonnet" | "opus") => {
+  const handleSendPrompt = useCallback(async (prompt: string, model: string) => {
     console.log('[TRACE] handleSendPrompt called:');
     console.log('[TRACE]   prompt length:', prompt.length);
     console.log('[TRACE]   model:', model);
@@ -114,7 +114,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
     console.log('[TRACE]   isStreaming:', isStreaming);
     console.log('[TRACE]   isFirstPrompt:', isFirstPrompt);
     console.log('[TRACE]   claudeSessionId:', claudeSessionId);
-    
+
     if (!projectPath || !prompt.trim()) {
       console.log('[TRACE] Aborting - no project path or empty prompt');
       return;
@@ -131,7 +131,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
     try {
       console.log('[TRACE] Clearing error and starting prompt execution');
       setError(null);
-      
+
       if (isFirstPrompt) {
         console.log('[TRACE] First prompt - calling api.executeClaudeCode');
         await api.executeClaudeCode(projectPath, prompt, model);
@@ -156,7 +156,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
 
     const nextPrompt = queuedPrompts[0];
     setQueuedPrompts(prev => prev.slice(1));
-    
+
     await handleSendPrompt(nextPrompt.prompt, nextPrompt.model);
   }, [queuedPrompts, isStreaming, handleSendPrompt]);
 
@@ -165,7 +165,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
     if (!isStreaming && queuedPrompts.length > 0) {
       processQueueTimeoutRef.current = setTimeout(processQueuedPrompts, 500);
     }
-    
+
     return () => {
       if (processQueueTimeoutRef.current) {
         clearTimeout(processQueueTimeoutRef.current);
@@ -192,7 +192,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
           if (msg.type === 'user') {
             return `## User\n\n${msg.message || ''}`;
           } else if (msg.type === 'assistant' && msg.message?.content) {
-            const content = Array.isArray(msg.message.content) 
+            const content = Array.isArray(msg.message.content)
               ? msg.message.content.map((item: any) => {
                   if (typeof item === 'string') return item;
                   if (item.type === 'text') return item.text;
@@ -205,7 +205,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
         })
         .filter(Boolean)
         .join('\n\n---\n\n');
-      
+
       await navigator.clipboard.writeText(markdown);
       setCopyPopoverOpen(false);
       console.log("Session output copied as Markdown");
@@ -405,7 +405,7 @@ export const ClaudeCodeSession: React.FC<ClaudeCodeSessionProps> = ({
               <Button variant="outline" onClick={() => setShowForkDialog(false)}>
                 Cancel
               </Button>
-              <Button 
+              <Button
                 onClick={handleConfirmFork}
                 disabled={!forkSessionName.trim()}
               >

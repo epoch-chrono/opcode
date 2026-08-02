@@ -25,6 +25,7 @@ import { formatISOTimestamp } from '@/lib/date-utils';
 import { open as openDialog, save } from '@tauri-apps/plugin-dialog';
 import { invoke } from '@tauri-apps/api/core';
 import { GitHubAgentBrowser } from '@/components/GitHubAgentBrowser';
+import { modelDisplayName } from "@/lib/models";
 
 interface AgentsModalProps {
   open: boolean;
@@ -53,7 +54,7 @@ export const AgentsModal: React.FC<AgentsModalProps> = ({ open, onOpenChange }) 
   // Refresh running agents periodically
   useEffect(() => {
     if (!open) return;
-    
+
     const interval = setInterval(() => {
       loadRunningAgents();
     }, 3000); // Refresh every 3 seconds
@@ -86,7 +87,7 @@ export const AgentsModal: React.FC<AgentsModalProps> = ({ open, onOpenChange }) 
         created_at: run.created_at,
         project_path: run.project_path,
       } as AgentRunWithMetrics));
-      
+
       setRunningAgents(agentRuns);
     } catch (error) {
       console.error('Failed to load running agents:', error);
@@ -96,28 +97,28 @@ export const AgentsModal: React.FC<AgentsModalProps> = ({ open, onOpenChange }) 
   const handleRunAgent = async (agent: Agent) => {
     // Open directory picker for project path
     const { open } = await import('@tauri-apps/plugin-dialog');
-    
+
     try {
       const projectPath = await open({
         directory: true,
         multiple: false,
         title: `Select project directory for ${agent.name}`
       });
-      
+
       if (!projectPath) {
         // User cancelled
         return;
       }
-      
+
       // Create a new agent execution tab
       const tabId = `agent-exec-${agent.id}-${Date.now()}`;
-      
+
       // Close modal
       onOpenChange(false);
-      
+
       // Dispatch event to open agent execution in the new tab with project path
-      window.dispatchEvent(new CustomEvent('open-agent-execution', { 
-        detail: { agent, tabId, projectPath } 
+      window.dispatchEvent(new CustomEvent('open-agent-execution', {
+        detail: { agent, tabId, projectPath }
       }));
     } catch (error) {
       console.error('Failed to run agent:', error);
@@ -163,7 +164,7 @@ export const AgentsModal: React.FC<AgentsModalProps> = ({ open, onOpenChange }) 
           extensions: ['json']
         }]
       });
-      
+
       if (filePath) {
         const agent = await api.importAgentFromFile(filePath as string);
         loadAgents(); // Refresh list
@@ -189,7 +190,7 @@ export const AgentsModal: React.FC<AgentsModalProps> = ({ open, onOpenChange }) 
           extensions: ['json']
         }]
       });
-      
+
       if (filePath) {
         await invoke('write_file', { path: filePath, content: JSON.stringify(exportData, null, 2) });
         setToast({ message: "Agent exported successfully", type: "success" });
@@ -378,7 +379,7 @@ export const AgentsModal: React.FC<AgentsModalProps> = ({ open, onOpenChange }) 
                               <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
                                 <span>Started: {formatISOTimestamp(run.created_at)}</span>
                                 <Badge variant="outline" className="text-xs">
-                                  {run.model === 'opus' ? 'Claude 4 Opus' : 'Claude 4 Sonnet'}
+                                  {modelDisplayName(run.model)}
                                 </Badge>
                               </div>
                             </div>

@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Maximize2, 
-  Minimize2, 
-  Copy, 
-  RefreshCw, 
-  RotateCcw, 
+import {
+  Maximize2,
+  Minimize2,
+  Copy,
+  RefreshCw,
+  RotateCcw,
   ChevronDown,
   Bot,
   Clock,
@@ -27,6 +27,7 @@ import { formatISOTimestamp } from '@/lib/date-utils';
 import { AGENT_ICONS } from './CCAgents';
 import type { ClaudeStreamMessage } from './AgentExecution';
 import { useTabState } from '@/hooks/useTabState';
+import { modelDisplayName } from "@/lib/models";
 
 interface AgentRunOutputViewerProps {
   /**
@@ -45,17 +46,17 @@ interface AgentRunOutputViewerProps {
 
 /**
  * AgentRunOutputViewer - Modal component for viewing agent execution output
- * 
+ *
  * @example
  * <AgentRunOutputViewer
  *   run={agentRun}
  *   onClose={() => setSelectedRun(null)}
  * />
  */
-export function AgentRunOutputViewer({ 
-  agentRunId, 
+export function AgentRunOutputViewer({
+  agentRunId,
   tabId,
-  className 
+  className
 }: AgentRunOutputViewerProps) {
   const { updateTabTitle, updateTabStatus } = useTabState();
   const [run, setRun] = useState<AgentRunWithMetrics | null>(null);
@@ -67,11 +68,11 @@ export function AgentRunOutputViewer({
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
   const [copyPopoverOpen, setCopyPopoverOpen] = useState(false);
   const [hasUserScrolled, setHasUserScrolled] = useState(false);
-  
+
   // Track whether we're in the initial load phase
   const isInitialLoadRef = useRef(true);
   const hasSetupListenersRef = useRef(false);
-  
+
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const outputEndRef = useRef<HTMLDivElement>(null);
   const fullscreenScrollRef = useRef<HTMLDivElement>(null);
@@ -115,7 +116,7 @@ export function AgentRunOutputViewer({
         setLoading(false);
       }
     };
-    
+
     if (agentRunId) {
       loadAgentRun();
     }
@@ -173,16 +174,16 @@ export function AgentRunOutputViewer({
         try {
           const history = await api.loadAgentSessionHistory(run.session_id);
           console.log('[AgentRunOutputViewer] Successfully loaded JSONL history:', history.length, 'messages');
-          
+
           // Convert history to messages format
           const loadedMessages: ClaudeStreamMessage[] = history.map(entry => ({
             ...entry,
             type: entry.type || "assistant"
           }));
-          
+
           setMessages(loadedMessages);
           setRawJsonlOutput(history.map(h => JSON.stringify(h)));
-          
+
           // Update cache
           setCachedOutput(run.id, {
             output: history.map(h => JSON.stringify(h)).join('\n'),
@@ -190,19 +191,19 @@ export function AgentRunOutputViewer({
             lastUpdated: Date.now(),
             status: run.status
           });
-          
+
           // Set up live event listeners for running sessions
           if (run.status === 'running') {
             console.log('[AgentRunOutputViewer] Setting up live listeners for running session');
             setupLiveEventListeners();
-            
+
             try {
               await api.streamSessionOutput(run.id);
             } catch (streamError) {
               console.warn('[AgentRunOutputViewer] Failed to start streaming, will poll instead:', streamError);
             }
           }
-          
+
           return;
         } catch (err) {
           console.warn('[AgentRunOutputViewer] Failed to load from JSONL:', err);
@@ -216,11 +217,11 @@ export function AgentRunOutputViewer({
       console.log('[AgentRunOutputViewer] Using getSessionOutput fallback');
       const rawOutput = await api.getSessionOutput(run.id);
       console.log('[AgentRunOutputViewer] Received raw output:', rawOutput.length, 'characters');
-      
+
       // Parse JSONL output into messages
       const jsonlLines = rawOutput.split('\n').filter(line => line.trim());
       setRawJsonlOutput(jsonlLines);
-      
+
       const parsedMessages: ClaudeStreamMessage[] = [];
       for (const line of jsonlLines) {
         try {
@@ -232,7 +233,7 @@ export function AgentRunOutputViewer({
       }
       console.log('[AgentRunOutputViewer] Parsed', parsedMessages.length, 'messages from output');
       setMessages(parsedMessages);
-      
+
       // Update cache
       setCachedOutput(run.id, {
         output: rawOutput,
@@ -240,12 +241,12 @@ export function AgentRunOutputViewer({
         lastUpdated: Date.now(),
         status: run.status
       });
-      
+
       // Set up live event listeners for running sessions
       if (run.status === 'running') {
         console.log('[AgentRunOutputViewer] Setting up live listeners for running session (fallback)');
         setupLiveEventListeners();
-        
+
         try {
           await api.streamSessionOutput(run.id);
         } catch (streamError) {
@@ -263,7 +264,7 @@ export function AgentRunOutputViewer({
   // Set up live event listeners for running sessions
   const setupLiveEventListeners = async () => {
     if (!run?.id || hasSetupListenersRef.current) return;
-    
+
     try {
       // Clean up existing listeners
       unlistenRefs.current.forEach(unlisten => unlisten());
@@ -271,7 +272,7 @@ export function AgentRunOutputViewer({
 
       // Mark that we've set up listeners
       hasSetupListenersRef.current = true;
-      
+
       // After setup, we're no longer in initial load
       // Small delay to ensure any pending messages are processed
       setTimeout(() => {
@@ -286,10 +287,10 @@ export function AgentRunOutputViewer({
             console.log('[AgentRunOutputViewer] Skipping message during initial load');
             return;
           }
-          
+
           // Store raw JSONL
           setRawJsonlOutput(prev => [...prev, event.payload]);
-          
+
           // Parse and display
           const message = JSON.parse(event.payload) as ClaudeStreamMessage;
           setMessages(prev => [...prev, message]);
@@ -330,7 +331,7 @@ export function AgentRunOutputViewer({
     if (!run) return;
     let markdown = `# Agent Execution: ${run.agent_name}\n\n`;
     markdown += `**Task:** ${run.task}\n`;
-    markdown += `**Model:** ${run.model === 'opus' ? 'Claude 4 Opus' : 'Claude 4 Sonnet'}\n`;
+    markdown += `**Model:** ${modelDisplayName(run.model)}\n`;
     markdown += `**Date:** ${formatISOTimestamp(run.created_at)}\n`;
     if (run.metrics?.duration_ms) markdown += `**Duration:** ${(run.metrics.duration_ms / 1000).toFixed(2)}s\n`;
     if (run.metrics?.total_tokens) markdown += `**Total Tokens:** ${run.metrics.total_tokens}\n`;
@@ -399,16 +400,16 @@ export function AgentRunOutputViewer({
     try {
       // Call the API to kill the agent session
       const success = await api.killAgentSession(run.id);
-      
+
       if (success) {
         console.log(`[AgentRunOutputViewer] Successfully stopped agent session ${run.id}`);
         setToast({ message: 'Agent execution stopped', type: 'success' });
-        
+
         // Clean up listeners
         unlistenRefs.current.forEach(unlisten => unlisten());
         unlistenRefs.current = [];
         hasSetupListenersRef.current = false;
-        
+
         // Add a message indicating execution was stopped
         const stopMessage: ClaudeStreamMessage = {
           type: "result",
@@ -422,10 +423,10 @@ export function AgentRunOutputViewer({
           }
         };
         setMessages(prev => [...prev, stopMessage]);
-        
+
         // Update the tab status
         updateTabStatus(tabId, 'idle');
-        
+
         // Refresh the output to get updated status
         await loadOutput(true);
       } else {
@@ -434,9 +435,9 @@ export function AgentRunOutputViewer({
       }
     } catch (err) {
       console.error('[AgentRunOutputViewer] Failed to stop agent:', err);
-      setToast({ 
-        message: `Failed to stop execution: ${err instanceof Error ? err.message : 'Unknown error'}`, 
-        type: 'error' 
+      setToast({
+        message: `Failed to stop execution: ${err instanceof Error ? err.message : 'Unknown error'}`,
+        type: 'error'
       });
     }
   };
@@ -451,7 +452,7 @@ export function AgentRunOutputViewer({
   // Load output on mount
   useEffect(() => {
     if (!run?.id) return;
-    
+
     // Check cache immediately for instant display
     const cached = getCachedOutput(run!.id);
     if (cached) {
@@ -459,7 +460,7 @@ export function AgentRunOutputViewer({
       setRawJsonlOutput(cachedJsonlLines);
       setMessages(cached.messages);
     }
-    
+
     // Then load fresh data
     loadOutput();
   }, [run?.id]);
@@ -566,7 +567,7 @@ export function AgentRunOutputViewer({
                   </p>
                   <div className="flex items-center gap-3 text-xs text-muted-foreground mt-2">
                     <Badge variant="outline" className="text-xs">
-                      {run.model === 'opus' ? 'Claude 4 Opus' : 'Claude 4 Sonnet'}
+                      {modelDisplayName(run.model)}
                     </Badge>
                     <div className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
@@ -678,7 +679,7 @@ export function AgentRunOutputViewer({
                 <p>No output available yet</p>
               </div>
             ) : (
-              <div 
+              <div
                 ref={scrollAreaRef}
                 className="h-full overflow-y-auto p-4 space-y-2"
                 onScroll={handleScroll}
@@ -778,7 +779,7 @@ export function AgentRunOutputViewer({
               </Button>
             </div>
           </div>
-          <div 
+          <div
             ref={fullscreenScrollRef}
             className="flex-1 overflow-y-auto p-6"
             onScroll={handleScroll}
@@ -826,4 +827,4 @@ export function AgentRunOutputViewer({
   );
 }
 
-export default AgentRunOutputViewer; 
+export default AgentRunOutputViewer;
