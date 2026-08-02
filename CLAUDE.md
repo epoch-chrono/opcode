@@ -160,6 +160,17 @@ wrong answer here:
   report at all, logged in or anonymous. Verify a finding against the SARIF the
   CI actually produced (`gh run download <id> --name semgrep-sarif`), not
   against a local scan.
+- **`// nosemgrep` does not close the GitHub alert.** It stops the *next* scan
+  from re-flagging the line and marks the SARIF result `suppressions:
+  [{kind: inSource}]` — confirmed present in the uploaded SARIF — but GitHub
+  still opens a code-scanning alert for it regardless. It doesn't block merges
+  here (`alerts_threshold` on the ruleset is `errors`, and these are warnings),
+  but it does leave a reviewed false positive sitting in the open-alerts list
+  looking untriaged. Close the loop with `gh api -X PATCH
+  repos/.../code-scanning/alerts/<n> -f state=dismissed -f
+  dismissed_reason="false positive" -f dismissed_comment="..."` — the comment
+  is where the reasoning lives, same discipline as an `osv-scanner.toml`
+  exception.
 
 `build-macos.yml` runs only on a release tag: it imports an Apple certificate,
 and this fork has no Actions secrets, so it fails anywhere else.
