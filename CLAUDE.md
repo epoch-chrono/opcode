@@ -71,6 +71,11 @@ file snapshots), `src-tauri/src/process/registry.rs` (tracks spawned processes),
 
 Several components exist twice. Editing the wrong copy is silent and wasteful:
 
+- **`Topbar.tsx` is not mounted at all.** `App.tsx:390` has its render commented out —
+  navigation moved to `CustomTitlebar.tsx`, which is what `App.tsx:381` actually
+  renders. Anything added to `Topbar` compiles, ships, and never appears; Vite even
+  tree-shakes it out of the bundle, so the built app looks untouched. Put chrome in
+  `CustomTitlebar.tsx`. Verify with `rg -n 'Topbar' src/App.tsx` before editing.
 - `src/App.tsx` (monolith) vs `src/components/App.cleaned.tsx` (tab-delegating variant)
 - `UsageDashboard.tsx` (adds caching/memoisation) vs `UsageDashboard.original.tsx`
 - `ClaudeCodeSession.tsx` vs `ClaudeCodeSession.refactored.tsx`
