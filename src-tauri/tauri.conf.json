@@ -74,7 +74,7 @@
     ],
     "resources": [],
     "externalBin": [],
-    "copyright": "© 2025 Asterisk. All rights reserved.",
+    "copyright": "© 2025 Asterisk · © 2026 epoch-chrono · AGPL-3.0",
     "category": "DeveloperTool",
     "shortDescription": "GUI app and Toolkit for Claude Code",
     "longDescription": "opcode is a comprehensive GUI application and toolkit for working with Claude Code, providing an intuitive interface for AI-assisted development.",
