@@ -8,6 +8,12 @@ This changelog covers the epoch-chrono fork. Upstream history lives in
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-08-02
+
+First version number of this fork. Upstream stopped at 0.2.1; the features below
+are not in it, so continuing to report 0.2.1 would have claimed a parity that does
+not exist. No release tag is cut here — see the note at the foot of this section.
+
 ### Security
 
 - Web-server mode required no authentication: `/ws/claude` had no token, no
@@ -47,7 +53,8 @@ This changelog covers the epoch-chrono fork. Upstream history lives in
 - The model picker offers Haiku, Sonnet, Opus and Fable, plus a free-text field for
   any other id `claude --model` accepts. These are aliases, not pinned IDs, so the
   labels cannot go stale the way the previous "Claude 4 Sonnet" did — it ran
-  Sonnet 5.
+  Sonnet 5. The same list drives the agent pickers, so creating or running an agent
+  is no longer limited to two models while a session had four.
 - Security guardrails: `pre-commit` hooks, a blocking `security.yml` (gitleaks +
   osv-scanner over both lockfiles) and an advisory `quality-gates.yml`.
   See [ADR-0003](docs/adr/0003-security-guardrails.md).
@@ -77,6 +84,18 @@ This changelog covers the epoch-chrono fork. Upstream history lives in
   commented out in `App.tsx` — navigation moved to `CustomTitlebar.tsx` — so the
   feature compiled, shipped, and was tree-shaken out of the bundle, leaving a
   build indistinguishable from one without it.
+- `ccs` was resolved through `PATH`, which a GUI application on macOS does not
+  inherit from the shell. Launched from Raycast the app received a `PATH` with no
+  mise shims, so it behaved as though CCS were not installed: the selector did not
+  render, and — worse — a stored profile silently fell back to `~/.claude`, so the
+  app read a different account's data with no error. Absolute locations are now
+  searched when `PATH` fails.
+- The About panel claimed "© 2025 Asterisk. All rights reserved.", which named the
+  wrong year, omitted this fork, and contradicted the AGPL-3.0 licence the project
+  ships under. The upstream notice is kept, as that licence requires, with this
+  fork's added alongside it.
+- The NFO credits carried the version as a string literal; it now comes from
+  `getVersion()` and cannot drift from the manifests.
 
 ### Removed
 
@@ -86,3 +105,12 @@ This changelog covers the epoch-chrono fork. Upstream history lives in
 - `bun.lockb` — pre-1.2 binary lockfile, stale since `bun.lock` was added.
 - `@types/sharp` — deprecated stub, unused, and the last thing pulling a
   vulnerable `sharp` 0.34 into the bun tree.
+
+### Note on tagging
+
+The version is set in the manifests but **no `v0.3.0` release tag is cut**.
+`build-macos.yml` triggers on release tags and imports an Apple signing
+certificate; this repository has no Actions secrets, so the tag would start a
+workflow that fails by construction. `.github/actionlint.yaml` also still
+registers the retired `macos-13` runner, which the Intel leg has no host to
+schedule on. Both need resolving before the first tagged release.
