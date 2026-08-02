@@ -22,6 +22,21 @@ This changelog covers the epoch-chrono fork. Upstream history lives in
 - Both scan steps now parse their own SARIF before uploading. Findings do not
   fail the job; an unwritten report does. Uploading nothing would register as a
   clean scan.
+- The Semgrep step summary read `result.level`, which Semgrep does not emit — it
+  carries severity on the rule, under
+  `tool.driver.rules[].defaultConfiguration.level`. Every one of the 41 findings
+  was therefore labelled `?`, hiding which three were errors. The summary now
+  resolves through the rule table and sorts errors first.
+
+### Fixed
+
+- `release.yml` passed `secrets: inherit` to both reusable build workflows.
+  That hands them every secret the repository has regardless of what they
+  declare: `build-linux.yml` declares none at all and was receiving the Apple
+  signing material. `build-macos.yml` now receives exactly the seven secrets it
+  declares under `workflow_call`, and `build-linux.yml` receives none. The
+  current cost is zero because this fork has no Actions secrets — which is
+  precisely why it is worth fixing before the first release tag adds them.
 
 ### Security
 

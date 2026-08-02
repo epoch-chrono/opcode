@@ -17,14 +17,30 @@ permissions:
   contents: read
 
 jobs:
-  # Build jobs for each platform
+  # Build jobs for each platform.
+  #
+  # Neither of these inherits secrets. `secrets: inherit` hands a reusable
+  # workflow every secret the repository has, whether it declares them or not —
+  # build-linux.yml declares none at all, so it was receiving the Apple signing
+  # material for no reason. The cost is currently zero because this fork has no
+  # Actions secrets, which is exactly why it is worth fixing now: the first
+  # release tag is what adds them.
   build-linux:
     uses: ./.github/workflows/build-linux.yml
-    secrets: inherit
 
   build-macos:
     uses: ./.github/workflows/build-macos.yml
-    secrets: inherit
+    # The seven secrets build-macos.yml declares under workflow_call, and
+    # nothing else. Adding one there means adding it here too — that visibility
+    # is the point.
+    secrets:
+      APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+      APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
 
 
   # Create release after all builds complete
@@ -61,32 +77,38 @@ jobs:
           path: artifacts
 
       - name: Prepare release assets
+        # Same rule as "Determine version" above, which this step was not
+        # following: the version reaches the script through env, never through
+        # ${{ }}. Expressions are substituted into the script text before the
+        # shell runs, and this value derives from a tag name — so a tag crafted
+        # with a command substitution in it would execute here.
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p release-assets
 
           # Linux artifacts
           if [ -d "artifacts/linux-x86_64" ]; then
-            cp artifacts/linux-x86_64/*.deb release-assets/opcode_${{ steps.version.outputs.version }}_linux_x86_64.deb || true
-            cp artifacts/linux-x86_64/*.AppImage release-assets/opcode_${{ steps.version.outputs.version }}_linux_x86_64.AppImage || true
+            cp artifacts/linux-x86_64/*.deb "release-assets/opcode_${VERSION}_linux_x86_64.deb" || true
+            cp artifacts/linux-x86_64/*.AppImage "release-assets/opcode_${VERSION}_linux_x86_64.AppImage" || true
           fi
 
           # macOS artifacts
           if [ -d "artifacts/macos-universal" ]; then
-            cp artifacts/macos-universal/opcode.dmg release-assets/opcode_${{ steps.version.outputs.version }}_macos_universal.dmg || true
-            cp artifacts/macos-universal/opcode.app.zip release-assets/opcode_${{ steps.version.outputs.version }}_macos_universal.app.tar.gz || true
+            cp artifacts/macos-universal/opcode.dmg "release-assets/opcode_${VERSION}_macos_universal.dmg" || true
+            cp artifacts/macos-universal/opcode.app.zip "release-assets/opcode_${VERSION}_macos_universal.app.tar.gz" || true
           fi
 
           # Create source code archives
           # Clean version without 'v' prefix for archive names
-          CLEAN_VERSION="${{ steps.version.outputs.version }}"
-          CLEAN_VERSION="${CLEAN_VERSION#v}"
+          CLEAN_VERSION="${VERSION#v}"
 
           # Create source code archives (excluding .git and other unnecessary files)
           echo "Creating source code archives..."
 
           # Create a clean export of the repository
-          git archive --format=tar.gz --prefix=opcode-${CLEAN_VERSION}/ -o release-assets/opcode-${CLEAN_VERSION}.tar.gz HEAD
-          git archive --format=zip --prefix=opcode-${CLEAN_VERSION}/ -o release-assets/opcode-${CLEAN_VERSION}.zip HEAD
+          git archive --format=tar.gz --prefix="opcode-${CLEAN_VERSION}/" -o "release-assets/opcode-${CLEAN_VERSION}.tar.gz" HEAD
+          git archive --format=zip --prefix="opcode-${CLEAN_VERSION}/" -o "release-assets/opcode-${CLEAN_VERSION}.zip" HEAD
 
           # Generate signatures for all files
           cd release-assets

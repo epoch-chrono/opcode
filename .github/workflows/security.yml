@@ -55,14 +55,30 @@ jobs:
           except Exception as exc:
               print(f'### Semgrep: no readable report — {exc}')
               raise SystemExit(0)
-          results = [r for run in data.get('runs', []) for r in run.get('results', [])]
-          print(f'### Semgrep: {len(results)} findings')
-          for r in results:
-              loc = (r.get('locations') or [{}])[0].get('physicalLocation', {})
-              path = loc.get('artifactLocation', {}).get('uri', '')
-              line = loc.get('region', {}).get('startLine', '')
-              level = r.get('level', '?')
-              msg = (r.get('message', {}).get('text') or '')[:80]
+
+          rows = []
+          for run in data.get('runs', []):
+              # Semgrep leaves result.level unset and carries the severity on the
+              # rule instead, so this resolves through the driver's rule table.
+              # Reading result.level alone labels every finding '?' and hides
+              # which ones are errors — which is the whole point of the summary.
+              rules = {r.get('id'): r for r in run.get('tool', {}).get('driver', {}).get('rules', [])}
+              for r in run.get('results', []):
+                  rule = rules.get(r.get('ruleId'), {})
+                  level = r.get('level') or rule.get('defaultConfiguration', {}).get('level') or 'note'
+                  loc = (r.get('locations') or [{}])[0].get('physicalLocation', {})
+                  rows.append((
+                      level,
+                      loc.get('artifactLocation', {}).get('uri', ''),
+                      loc.get('region', {}).get('startLine', ''),
+                      (r.get('message', {}).get('text') or '')[:80],
+                  ))
+
+          order = {'error': 0, 'warning': 1, 'note': 2}
+          rows.sort(key=lambda row: (order.get(row[0], 3), row[1], row[2]))
+          errors = sum(1 for row in rows if row[0] == 'error')
+          print(f'### Semgrep: {len(rows)} findings ({errors} error)')
+          for level, path, line, msg in rows:
               print(f'- **[{level}]** `{path}:{line}` — {msg}')
           PY
 
