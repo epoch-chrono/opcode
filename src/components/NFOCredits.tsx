@@ -4,6 +4,7 @@ import { X, Volume2, VolumeX, Github } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { getVersion } from "@tauri-apps/api/app";
 import asteriskLogo from "@/assets/nfo/asterisk-logo.png";
 import keygennMusic from "@/assets/nfo/opcode-nfo.ogg";
 
@@ -26,6 +27,15 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [isMuted, setIsMuted] = useState(false);
   const [scrollPosition, setScrollPosition] = useState(0);
+  // Read from the bundle rather than hardcoded: the version was written here by
+  // hand and had already drifted from tauri.conf.json's idea of it once.
+  const [version, setVersion] = useState<string | null>(null);
+
+  useEffect(() => {
+    getVersion()
+      .then(setVersion)
+      .catch((err) => console.error("Failed to read the app version:", err));
+  }, []);
 
   // Initialize and autoplay audio muted then unmute
   useEffect(() => {
@@ -84,7 +94,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
 
   // Credits content
   const creditsContent = [
-    { type: "header", text: "opcode v0.2.1" },
+    { type: "header", text: version ? `opcode v${version}` : "opcode" },
     { type: "subheader", text: "[ A STRATEGIC PROJECT BY ASTERISK ]" },
     { type: "spacer" },
     { type: "section", title: "━━━ CREDITS ━━━" },
