@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 interface QueuedPrompt {
   id: string;
   prompt: string;
-  model: "sonnet" | "opus";
+  model: string;
 }
 
 interface PromptQueueProps {
@@ -39,7 +39,7 @@ export const PromptQueue: React.FC<PromptQueueProps> = React.memo(({
             {queuedPrompts.length}
           </Badge>
         </div>
-        
+
         <div className="space-y-2 max-h-32 overflow-y-auto">
           <AnimatePresence mode="popLayout">
             {queuedPrompts.map((queuedPrompt, index) => (
@@ -58,14 +58,14 @@ export const PromptQueue: React.FC<PromptQueueProps> = React.memo(({
                     <Zap className="h-3.5 w-3.5 text-amber-500" />
                   )}
                 </div>
-                
+
                 <div className="flex-1 min-w-0">
                   <p className="text-sm truncate">{queuedPrompt.prompt}</p>
                   <span className="text-xs text-muted-foreground">
                     {queuedPrompt.model === "opus" ? "Opus" : "Sonnet"}
                   </span>
                 </div>
-                
+
                 <Button
                   variant="ghost"
                   size="icon"

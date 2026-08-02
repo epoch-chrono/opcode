@@ -12,7 +12,7 @@ import {
   Lightbulb,
   Cpu,
   Rocket,
-  
+
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import { FilePicker } from "./FilePicker";
 import { SlashCommandPicker } from "./SlashCommandPicker";
 import { ImagePreview } from "./ImagePreview";
 import { type FileEntry, type SlashCommand } from "@/lib/api";
+import { MODELS as MODEL_LIST, modelShortName, type ModelInfo } from "@/lib/models";
 
 // Conditional import for Tauri webview window
 let tauriGetCurrentWebviewWindow: any;
@@ -41,7 +42,7 @@ interface FloatingPromptInputProps {
   /**
    * Callback when prompt is sent
    */
-  onSend: (prompt: string, model: "sonnet" | "opus") => void;
+  onSend: (prompt: string, model: string) => void;
   /**
    * Whether the input is loading
    */
@@ -53,7 +54,7 @@ interface FloatingPromptInputProps {
   /**
    * Default model to select
    */
-  defaultModel?: "sonnet" | "opus";
+  defaultModel?: string;
   /**
    * Project path for file picker
    */
@@ -155,7 +156,7 @@ const ThinkingModeIndicator: React.FC<{ level: number; color?: string }> = ({ le
     if (barIndex > level) return "bg-muted";
     return "bg-primary";
   };
-  
+
   return (
     <div className="flex items-center gap-0.5">
       {[1, 2, 3, 4].map((i) => (
@@ -172,37 +173,28 @@ const ThinkingModeIndicator: React.FC<{ level: number; color?: string }> = ({ le
   );
 };
 
-type Model = {
-  id: "sonnet" | "opus";
-  name: string;
-  description: string;
-  icon: React.ReactNode;
-  shortName: string;
-  color: string;
-};
+/** The shared alias list, given the icon and colour this component renders with. */
+type Model = ModelInfo & { icon: React.ReactNode; color: string };
 
-const MODELS: Model[] = [
-  {
-    id: "sonnet",
-    name: "Claude 4 Sonnet",
-    description: "Faster, efficient for most tasks",
-    icon: <Zap className="h-3.5 w-3.5" />,
-    shortName: "S",
-    color: "text-primary"
-  },
-  {
-    id: "opus",
-    name: "Claude 4 Opus",
-    description: "More capable, better for complex tasks",
-    icon: <Zap className="h-3.5 w-3.5" />,
-    shortName: "O",
-    color: "text-primary"
-  }
-];
+const MODELS: Model[] = MODEL_LIST.map((m) => ({
+  ...m,
+  icon: <Zap className="h-3.5 w-3.5" />,
+  color: "text-primary",
+}));
+
+/** Shown when the model is a pinned ID typed into the free-text field. */
+const customModel = (id: string): Model => ({
+  id,
+  name: id,
+  description: "Custom model ID",
+  icon: <Zap className="h-3.5 w-3.5" />,
+  shortName: modelShortName(id),
+  color: "text-primary",
+});
 
 /**
  * FloatingPromptInput component - Fixed position prompt input with model picker
- * 
+ *
  * @example
  * const promptRef = useRef<FloatingPromptInputRef>(null);
  * <FloatingPromptInput
@@ -225,7 +217,7 @@ const FloatingPromptInputInner = (
   ref: React.Ref<FloatingPromptInputRef>,
 ) => {
   const [prompt, setPrompt] = useState("");
-  const [selectedModel, setSelectedModel] = useState<"sonnet" | "opus">(defaultModel);
+  const [selectedModel, setSelectedModel] = useState<string>(defaultModel);
   const [selectedThinkingMode, setSelectedThinkingMode] = useState<ThinkingMode>("auto");
   const [isExpanded, setIsExpanded] = useState(false);
   const [modelPickerOpen, setModelPickerOpen] = useState(false);
@@ -287,50 +279,50 @@ const FloatingPromptInputInner = (
   // Extract image paths from prompt text
   const extractImagePaths = (text: string): string[] => {
     console.log('[extractImagePaths] Input text length:', text.length);
-    
+
     // Updated regex to handle both quoted and unquoted paths
     // Pattern 1: @"path with spaces or data URLs" - quoted paths
     // Pattern 2: @path - unquoted paths (continues until @ or end)
     const quotedRegex = /@"([^"]+)"/g;
     const unquotedRegex = /@([^@\n\s]+)/g;
-    
+
     const pathsSet = new Set<string>(); // Use Set to ensure uniqueness
-    
+
     // First, extract quoted paths (including data URLs)
     let matches = Array.from(text.matchAll(quotedRegex));
     console.log('[extractImagePaths] Quoted matches:', matches.length);
-    
+
     for (const match of matches) {
       const path = match[1]; // No need to trim, quotes preserve exact path
       console.log('[extractImagePaths] Processing quoted path:', path.startsWith('data:') ? 'data URL' : path);
-      
+
       // For data URLs, use as-is; for file paths, convert to absolute
-      const fullPath = path.startsWith('data:') 
-        ? path 
+      const fullPath = path.startsWith('data:')
+        ? path
         : (path.startsWith('/') ? path : (projectPath ? `${projectPath}/${path}` : path));
-      
+
       if (isImageFile(fullPath)) {
         pathsSet.add(fullPath);
       }
     }
-    
+
     // Remove quoted mentions from text to avoid double-matching
     let textWithoutQuoted = text.replace(quotedRegex, '');
-    
+
     // Then extract unquoted paths (typically file paths)
     matches = Array.from(textWithoutQuoted.matchAll(unquotedRegex));
     console.log('[extractImagePaths] Unquoted matches:', matches.length);
-    
+
     for (const match of matches) {
       const path = match[1].trim();
       // Skip if it looks like a data URL fragment (shouldn't happen with proper quoting)
       if (path.includes('data:')) continue;
-      
+
       console.log('[extractImagePaths] Processing unquoted path:', path);
-      
+
       // Convert relative path to absolute if needed
       const fullPath = path.startsWith('/') ? path : (projectPath ? `${projectPath}/${path}` : path);
-      
+
       if (isImageFile(fullPath)) {
         pathsSet.add(fullPath);
       }
@@ -347,7 +339,7 @@ const FloatingPromptInputInner = (
     const imagePaths = extractImagePaths(prompt);
     console.log('[useEffect] Setting embeddedImages to:', imagePaths);
     setEmbeddedImages(imagePaths);
-    
+
     // Auto-resize on prompt change (handles paste, programmatic changes, etc.)
     if (textareaRef.current && !isExpanded) {
       textareaRef.current.style.height = 'auto';
@@ -448,7 +440,7 @@ const FloatingPromptInputInner = (
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newValue = e.target.value;
     const newCursorPosition = e.target.selectionStart || 0;
-    
+
     // Auto-resize textarea based on content
     if (textareaRef.current && !isExpanded) {
       // Reset height to auto to get the actual scrollHeight
@@ -463,9 +455,9 @@ const FloatingPromptInputInner = (
     // Check if / was just typed at the beginning of input or after whitespace
     if (newValue.length > prompt.length && newValue[newCursorPosition - 1] === '/') {
       // Check if it's at the start or after whitespace
-      const isStartOfCommand = newCursorPosition === 1 || 
+      const isStartOfCommand = newCursorPosition === 1 ||
         (newCursorPosition > 1 && /\s/.test(newValue[newCursorPosition - 2]));
-      
+
       if (isStartOfCommand) {
         console.log('[FloatingPromptInput] / detected for slash command');
         setShowSlashCommandPicker(true);
@@ -613,7 +605,7 @@ const FloatingPromptInputInner = (
     // Simply insert the command syntax
     const beforeSlash = prompt.substring(0, slashPosition);
     const afterCursor = prompt.substring(cursorPosition);
-    
+
     if (command.accepts_arguments) {
       // Insert command with placeholder for arguments
       const newPrompt = `${beforeSlash}${command.full_command} `;
@@ -757,7 +749,7 @@ const FloatingPromptInputInner = (
     for (const item of items) {
       if (item.type.startsWith('image/')) {
         e.preventDefault();
-        
+
         // Get the image blob
         const blob = item.getAsFile();
         if (!blob) continue;
@@ -767,13 +759,13 @@ const FloatingPromptInputInner = (
           const reader = new FileReader();
           reader.onload = () => {
             const base64Data = reader.result as string;
-            
+
             // Add the base64 data URL directly to the prompt
             setPrompt(currentPrompt => {
               // Use the data URL directly as the image reference
               const mention = `@"${base64Data}"`;
               const newPrompt = currentPrompt + (currentPrompt.endsWith(' ') || currentPrompt === '' ? '' : ' ') + mention + ' ';
-              
+
               // Focus the textarea and move cursor to end
               setTimeout(() => {
                 const target = isExpanded ? expandedTextareaRef.current : textareaRef.current;
@@ -784,7 +776,7 @@ const FloatingPromptInputInner = (
               return newPrompt;
             });
           };
-          
+
           reader.readAsDataURL(blob);
         } catch (error) {
           console.error('Failed to paste image:', error);
@@ -810,7 +802,7 @@ const FloatingPromptInputInner = (
   const handleRemoveImage = (index: number) => {
     // Remove the corresponding @mention from the prompt
     const imagePath = embeddedImages[index];
-    
+
     // For data URLs, we need to handle them specially since they're always quoted
     if (imagePath.startsWith('data:')) {
       // Simply remove the exact quoted data URL
@@ -819,11 +811,11 @@ const FloatingPromptInputInner = (
       setPrompt(newPrompt);
       return;
     }
-    
+
     // For file paths, use the original logic
     const escapedPath = imagePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const escapedRelativePath = imagePath.replace(projectPath + '/', '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    
+
     // Create patterns for both quoted and unquoted mentions
     const patterns = [
       // Quoted full path
@@ -844,7 +836,72 @@ const FloatingPromptInputInner = (
     setPrompt(newPrompt.trim());
   };
 
-  const selectedModelData = MODELS.find(m => m.id === selectedModel) || MODELS[0];
+  // Falls back to a synthesised entry rather than MODELS[0]: a custom ID must not
+  // be displayed under the name of an alias it is not.
+  const selectedModelData =
+    MODELS.find(m => m.id === selectedModel) || customModel(selectedModel);
+
+  // Rendered by both the expanded picker and the compact one. They used to be two
+  // copies of the same JSX; keeping one means the free-text field cannot end up in
+  // only one of them.
+  const modelPickerContent = (
+    <div className="w-[300px] p-1">
+      {MODELS.map((model) => (
+        <button
+          key={model.id}
+          onClick={() => {
+            setSelectedModel(model.id);
+            setModelPickerOpen(false);
+          }}
+          className={cn(
+            "w-full flex items-start gap-3 p-3 rounded-md transition-colors text-left",
+            "hover:bg-accent",
+            selectedModel === model.id && "bg-accent"
+          )}
+        >
+          <div className="mt-0.5">
+            <span className={model.color}>{model.icon}</span>
+          </div>
+          <div className="flex-1 space-y-1">
+            <div className="font-medium text-sm">{model.name}</div>
+            <div className="text-xs text-muted-foreground">{model.description}</div>
+          </div>
+        </button>
+      ))}
+
+      {/*
+        The aliases above always resolve to the newest model in each family, which
+        is why they never go stale. A pinned ID does not, so it belongs here rather
+        than in the list: anything `claude --model` accepts works, including IDs of
+        API providers reached through a CCS profile.
+      */}
+      <div className="border-t mt-1 pt-2 px-1 pb-1 space-y-1">
+        <label htmlFor="custom-model-id" className="block text-xs text-muted-foreground px-2">
+          Or enter a model ID
+        </label>
+        <input
+          id="custom-model-id"
+          type="text"
+          defaultValue={MODELS.some(m => m.id === selectedModel) ? "" : selectedModel}
+          placeholder="claude-opus-5"
+          spellCheck={false}
+          autoComplete="off"
+          onKeyDown={(e) => {
+            if (e.key !== "Enter") return;
+            e.preventDefault();
+            const value = e.currentTarget.value.trim();
+            if (!value) return;
+            setSelectedModel(value);
+            setModelPickerOpen(false);
+          }}
+          className={cn(
+            "w-full rounded-md border bg-background px-2 py-1.5 text-xs",
+            "focus:outline-none focus:ring-1 focus:ring-ring"
+          )}
+        />
+      </div>
+    </div>
+  );
 
   return (
     <TooltipProvider>
@@ -929,36 +986,7 @@ const FloatingPromptInputInner = (
                           {selectedModelData.name}
                         </Button>
                       }
-                      content={
-                        <div className="w-[300px] p-1">
-                          {MODELS.map((model) => (
-                            <button
-                              key={model.id}
-                              onClick={() => {
-                                setSelectedModel(model.id);
-                                setModelPickerOpen(false);
-                              }}
-                              className={cn(
-                                "w-full flex items-start gap-3 p-3 rounded-md transition-colors text-left",
-                                "hover:bg-accent",
-                                selectedModel === model.id && "bg-accent"
-                              )}
-                            >
-                              <div className="mt-0.5">
-                                <span className={model.color}>
-                                  {model.icon}
-                                </span>
-                              </div>
-                              <div className="flex-1 space-y-1">
-                                <div className="font-medium text-sm">{model.name}</div>
-                                <div className="text-xs text-muted-foreground">
-                                  {model.description}
-                                </div>
-                              </div>
-                            </button>
-                          ))}
-                        </div>
-                      }
+                      content={modelPickerContent}
                       open={modelPickerOpen}
                       onOpenChange={setModelPickerOpen}
                       align="start"
@@ -981,8 +1009,8 @@ const FloatingPromptInputInner = (
                                 <span className={THINKING_MODES.find(m => m.id === selectedThinkingMode)?.color}>
                                   {THINKING_MODES.find(m => m.id === selectedThinkingMode)?.icon}
                                 </span>
-                                <ThinkingModeIndicator 
-                                  level={THINKING_MODES.find(m => m.id === selectedThinkingMode)?.level || 0} 
+                                <ThinkingModeIndicator
+                                  level={THINKING_MODES.find(m => m.id === selectedThinkingMode)?.level || 0}
                                 />
                               </Button>
                             </TooltipTrigger>
@@ -1112,36 +1140,7 @@ const FloatingPromptInputInner = (
                         </TooltipContent>
                       </Tooltip>
                   }
-                content={
-                  <div className="w-[300px] p-1">
-                    {MODELS.map((model) => (
-                      <button
-                        key={model.id}
-                        onClick={() => {
-                          setSelectedModel(model.id);
-                          setModelPickerOpen(false);
-                        }}
-                        className={cn(
-                          "w-full flex items-start gap-3 p-3 rounded-md transition-colors text-left",
-                          "hover:bg-accent",
-                          selectedModel === model.id && "bg-accent"
-                        )}
-                      >
-                        <div className="mt-0.5">
-                          <span className={model.color}>
-                            {model.icon}
-                          </span>
-                        </div>
-                        <div className="flex-1 space-y-1">
-                          <div className="font-medium text-sm">{model.name}</div>
-                          <div className="text-xs text-muted-foreground">
-                            {model.description}
-                          </div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                }
+                content={modelPickerContent}
                 open={modelPickerOpen}
                 onOpenChange={setModelPickerOpen}
                 align="start"

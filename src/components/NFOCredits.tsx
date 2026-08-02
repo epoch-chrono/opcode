@@ -17,7 +17,7 @@ interface NFOCreditsProps {
 /**
  * NFO Credits component - Displays a keygen/crack style credits window
  * with auto-scrolling text, retro fonts, and background music
- * 
+ *
  * @example
  * <NFOCredits onClose={() => setShowNFO(false)} />
  */
@@ -26,7 +26,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [isMuted, setIsMuted] = useState(false);
   const [scrollPosition, setScrollPosition] = useState(0);
-  
+
   // Initialize and autoplay audio muted then unmute
   useEffect(() => {
     const audio = new Audio(keygennMusic);
@@ -50,7 +50,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
       }
     };
   }, []);
-  
+
   // Handle mute toggle
   const toggleMute = () => {
     if (audioRef.current) {
@@ -58,16 +58,16 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
       setIsMuted(!isMuted);
     }
   };
-  
+
   // Start auto-scrolling
   useEffect(() => {
     const scrollInterval = setInterval(() => {
       setScrollPosition(prev => prev + 1);
     }, 30); // Smooth scrolling speed
-    
+
     return () => clearInterval(scrollInterval);
   }, []);
-  
+
   // Apply scroll position
   useEffect(() => {
     if (scrollRef.current) {
@@ -81,14 +81,14 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
       }
     }
   }, [scrollPosition]);
-  
+
   // Credits content
   const creditsContent = [
     { type: "header", text: "opcode v0.2.1" },
     { type: "subheader", text: "[ A STRATEGIC PROJECT BY ASTERISK ]" },
     { type: "spacer" },
     { type: "section", title: "━━━ CREDITS ━━━" },
-    { type: "credit", role: "POWERED BY", name: "Anthropic Claude 4" },
+    { type: "credit", role: "POWERED BY", name: "Anthropic Claude" },
     { type: "credit", role: "CLAUDE CODE", name: "The Ultimate Coding Assistant" },
     { type: "credit", role: "MCP PROTOCOL", name: "Model Context Protocol" },
     { type: "spacer" },
@@ -106,7 +106,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
     { type: "text", content: "To everyone who believed in this project" },
     { type: "spacer" },
     { type: "ascii", content: `
-     ▄▄▄· .▄▄ · ▄▄▄▄▄▄▄▄ .▄▄▄  ▪  .▄▄ · ▄ •▄ 
+     ▄▄▄· .▄▄ · ▄▄▄▄▄▄▄▄ .▄▄▄  ▪  .▄▄ · ▄ •▄
     ▐█ ▀█ ▐█ ▀. •██  ▀▄.▀·▀▄ █·██ ▐█ ▀. █▌▄▌▪
     ▄█▀▀█ ▄▀▀▀█▄ ▐█.▪▐▀▀▪▄▐▀▀▄ ▐█·▄▀▀▀█▄▐▀▀▄·
     ▐█ ▪▐▌▐█▄▪▐█ ▐█▌·▐█▄▄▌▐█•█▌▐█▌▐█▄▪▐█▐█.█▌
@@ -119,7 +119,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
     { type: "spacer" },
     { type: "spacer" },
   ];
-  
+
   return (
     <AnimatePresence>
       <motion.div
@@ -129,11 +129,11 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
         className="fixed inset-0 z-50 flex items-center justify-center"
       >
         {/* Backdrop with blur */}
-        <div 
+        <div
           className="absolute inset-0 bg-black/80 backdrop-blur-md"
           onClick={onClose}
         />
-        
+
         {/* NFO Window */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -188,7 +188,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                 </Button>
               </div>
             </div>
-            
+
             {/* NFO Content */}
             <div className="relative h-[calc(100%-40px)] bg-background overflow-hidden">
               {/* Asterisk Logo Section (Fixed at top) */}
@@ -200,9 +200,9 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                     await openUrl("https://asterisk.so");
                   }}
                 >
-                  <img 
-                    src={asteriskLogo} 
-                    alt="Asterisk" 
+                  <img
+                    src={asteriskLogo}
+                    alt="Asterisk"
                     className="h-20 w-auto mx-auto filter brightness-0 invert opacity-90"
                   />
                 </button>
@@ -210,9 +210,9 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                   A strategic project by Asterisk
                 </div>
               </div>
-              
+
               {/* Scrolling Credits */}
-              <div 
+              <div
                 ref={scrollRef}
                 className="absolute inset-0 top-32 overflow-hidden"
                 style={{ fontFamily: "'Courier New', monospace" }}
@@ -222,8 +222,8 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                     switch (item.type) {
                       case "header":
                         return (
-                          <div 
-                            key={index} 
+                          <div
+                            key={index}
                             className="text-foreground text-3xl font-bold text-center mb-2 tracking-widest"
                           >
                             {item.text}
@@ -231,8 +231,8 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                         );
                       case "subheader":
                         return (
-                          <div 
-                            key={index} 
+                          <div
+                            key={index}
                             className="text-muted-foreground text-lg text-center mb-8 tracking-wide"
                           >
                             {item.text}
@@ -240,8 +240,8 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                         );
                       case "section":
                         return (
-                          <div 
-                            key={index} 
+                          <div
+                            key={index}
                             className="text-foreground text-xl font-bold text-center my-6 tracking-wider"
                           >
                             {item.title}
@@ -249,8 +249,8 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                         );
                       case "credit":
                         return (
-                          <div 
-                            key={index} 
+                          <div
+                            key={index}
                             className="flex justify-between items-center mb-2 text-foreground"
                           >
                             <span className="text-sm text-muted-foreground">{item.role}:</span>
@@ -259,8 +259,8 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                         );
                       case "text":
                         return (
-                          <div 
-                            key={index} 
+                          <div
+                            key={index}
                             className="text-muted-foreground text-center text-sm mb-2"
                           >
                             {item.content}
@@ -268,8 +268,8 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                         );
                       case "ascii":
                         return (
-                          <pre 
-                            key={index} 
+                          <pre
+                            key={index}
                             className="text-foreground text-xs text-center my-6 leading-tight opacity-80"
                           >
                             {item.content}
@@ -283,7 +283,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                   })}
                 </div>
               </div>
-              
+
               {/* Subtle Scanlines Effect */}
               <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-foreground/[0.02] to-transparent animate-scanlines" />
@@ -294,4 +294,4 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
       </motion.div>
     </AnimatePresence>
   );
-}; 
+};
